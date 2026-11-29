@@ -43,7 +43,21 @@ contract, and land the change with the consumers in view.
   that in every awake state, and ship first (#290, 7 Nov 2026). AI bit 12 (`0x1000`) was the PDM
   microphone, never fitted; since 26 Nov 2026 it is `SELF_TEST_AI_CONFIG_DAMAGED`: CONFIG.TXT was
   damaged or unreadable at boot, the counters restarted and a new image folder was started. Set for
-  that wake only. ww-hardware's `selfTest.h` and the app's label must follow (#297).
+  that wake only here; since ww-hardware 0.30.64 the BLE processor keeps it until an acknowledged
+  LoRaWAN uplink has carried it or the app sends `selftest ack <bits>` (ww-hardware #83,
+  [ww-mobile-app#589](https://github.com/wildlifeai/ww-mobile-app/issues/589)). ww-hardware's
+  `selfTest.h` and the app's label match it (#297).
+* **`Error: going to sleep, try again.`** is the reply to `capture`, `light`, `setop`, `setdid`,
+  `setgps` and `md` between the AI processor starting to prepare for sleep and its "Sleep" message
+  (#296, #207). The app matches the text, with `Error: no captures until after the first sleep`
+  (`SLEEP_REFUSAL` in ww-mobile-app `commandRegistry.ts`), and sends the command again after
+  "Sleep"; the BLE processor reports any `Error` reply to a LoRaWAN settings downlink to the server
+  as rejected. Keep both texts.
+* **The BLE processor holds app commands that meet a wake or a sleep** (ww-hardware #88, 0.30.64):
+  one that arrives during the wake, before `selftest` and `setutc` are done, is sent once the wake
+  is over, and one that crosses "Sleep" is sent again once, after the BLE processor wakes the AI
+  processor. It relies on "Sleep" being the last message before DPD (#296), and does not take the
+  unprompted final `selfTest` (bit 15) as a reply.
 
 **The "Sleep" message has a size limit.** At sleep the AI processor sends every op parameter to
 the BLE processor in one "Sleep" message (`if_task.c`), at most 244 bytes. Typical is about 110

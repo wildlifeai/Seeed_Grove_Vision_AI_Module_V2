@@ -39,6 +39,23 @@ the fact is not enough, the timing has to be built in.
   before streaming. And when asking for a RESET press, act only on a `Cold boot`: the hand
   reaching for the button can set off a motion wake first, and the press then kills a
   transfer already running (30 Sep 2026).
+* **Only a boot that prints `Cold boot` opens the bootloader's 30 ms window**: power-on, RESET,
+  the watchdog reset after `reset` + `dpd`, or the BLE processor resetting the AI processor. A
+  wake from DPD (timer, motion, or the BLE processor waking it for a command) has no window, so
+  the stream only types `1`s into the console. While the stream runs, the AI processor does not
+  answer the BLE processor either (#285): `setutc` goes unanswered, and the BLE processor reports
+  `AI processor not responding` and drops the next command, including an `AI reset` sent to start
+  a flash (29 Nov 2026).
+* **To cold-reset the AI processor with no hand at the board, send `reset` from the app** (no
+  `AI ` prefix) and disconnect. The BLE processor restarts once the phone has gone and any LoRaWAN
+  join attempt has ended (10 s and 2 min on 29 Nov 2026), and resets the AI processor as it boots
+  (ww-hardware 0.30.60 and later), which the stream catches. The camera then advertises only
+  after its middle button is pressed.
+* **A RESET press resets the AI processor twice** with ww-hardware 0.30.60 and later: the BLE
+  processor restarts too and resets the AI processor about 2 s later, which cuts off a transfer
+  already started. Keep streaming for 4 s after the first catch and catch the second start if it
+  comes, as `_Tools/bench_daemon.py` does (27 Nov 2026). `_Tools/ww500_ship_check.py` does not
+  do this yet.
 * **To score a model on fixed frames, `nnfiles <folder>`** runs it on raw 640x480 frames from the
   SD card and writes `RESULTS.CSV` (scores and ms per frame); `_Tools/nnfiles_prepare.py` makes
   the frames. Runbook `_Documentation/nn_files_bench.md`. Not while the app transfers a file.
@@ -114,10 +131,11 @@ the fact is not enough, the timing has to be built in.
   the Engineer Console, the second sending a follow-up command a set time after the first.
 * **The app's Motion Detection test leaves op9 (LED brightness) and op13 (flash LED) at the
   test's values** (ww-mobile-app #387). Check `AI getop -1` after it and put them back.
-* **Bench drivers from 2 Oct 2026** (`2026-10-02_todo_rebench/`): `bench_daemon.py` holds
-  both consoles open, logs them with timestamps and runs a command file (type, catch the
-  next boot, flash both images, wait for a regex); `merge3.py` merges the Himax, nRF and app
-  logs into one timeline. Each carries its own usage notes.
+* **Bench drivers**: `_Tools/bench_daemon.py` holds both consoles open, logs them with
+  timestamps and runs a command file (type, catch the next boot, flash both images, wait for a
+  regex). The 2 Oct 2026 copy in `2026-10-02_todo_rebench/` misses the second reset above.
+  `merge3.py` there merges the Himax, nRF and app logs into one timeline. Each carries its own
+  usage notes.
 
 Windows shell, unrelated to the hardware but the same class of silent failure:
 

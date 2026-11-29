@@ -32,3 +32,4 @@ Also, as an experiment, I will start naming branches with the date I create them
 | 5 Nov 2026   | 261105_NN_threshold | Op 16 as a % probability, double softmax fixed (#270, #287, PR #289) |
 | 6 Nov 2026   | 261106_lorawanPing  | LoRaWAN health message: `sdused` command, selftest bit 15 provisional (#290) |
 | 25 Nov 2026  | 261125_countersLost | A variety of fixes, not new functionality: AI processor issues found during the BLE processor LoRaWAN work (counters lost after /RST, clock), and issues raised by Victor |
+| 29 Nov 2026  | 261129_benchAndContracts | Docs only: X-Modem lessons and `_Tools/bench_daemon.py` (second reset), contracts for bit 12, the going-to-sleep reply and ww-hardware #88, #298 in config_file.md |

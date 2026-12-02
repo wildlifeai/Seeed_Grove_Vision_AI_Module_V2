@@ -13,10 +13,10 @@
 - **Why.** The CLI task blocked for ever on the I2C TX semaphore, so a BLE processor command never got
   its reply. The IF task waits for that reply with no time limit.
 - **Cause of the lost semaphore:** not proven. The start of the fault was not logged.
-- **State.** Fixes 1 to 4 coded in the AI processor firmware, not built or benched. Fix 5, on the BLE
-  processor, needs a decision.
+- **State.** Fixes 1 to 4 benched on both images, HM0360 and RP3, all pass (PR #308). Fix 5, on the BLE processor, is
+  provisional: [ww-hardware #96](https://github.com/wildlifeai/ww-hardware/issues/96).
 - **Diagnostics added** so that a repeat shows the cause: who holds the semaphore, a stuck summary, an
-  error log on the SD card (`/MANIFEST/ERRORS.CSV`), and a `simfault` test command. Not built or benched.
+  error log on the SD card (`/MANIFEST/ERRORS.CSV`), and a `simfault` test command. Benched with the fixes.
 
 ## Symptoms
 
@@ -221,3 +221,23 @@ HM0360 image: the 6 s wait, the board name and `ERRORS.CSV`.
 `log`, `crc`, `sem` and `noreply` entry, CRLF line endings. Every row parses as exactly five fields (checked
 with a CSV reader), including the rows whose fault text contains commas. Looks right in a spreadsheet
 (Charles). Pass.
+
+### RP3 image, 3 December 2026
+
+Logs [logs/ai3.txt](logs/ai3.txt), [logs/ai4.txt](logs/ai4.txt) and [logs/ble4.txt](logs/ble4.txt). Build
+`WW500_C02 11:46:37 Dec 3 2026`, RP3 (IMX708) image, branch `261202_errorRecovery` at `6bc05213`. As
+before, the BLE processor's own `sdused` in each wake took the fault, not the later `ver`.
+
+| Test | Result |
+|---|---|
+| Normal use (`ai3`, `capture 1 1`) | Boots, wakes, NN, captures and sleeps, with no `Error log:` lines and no stuck report. Pass |
+| `simfault log RP3 test 1` | Row `...,WW500_C02,11:46:37 Dec  3 2026,RP3,"RP3 test 1"` saved. Pass |
+| `simfault crc` | `sdused` treated as corrupted, logged and saved. Normal sleep; the next two `ver` replied. Pass |
+| `simfault sem` | The `sdused` reply waited 6 s, the entry names `CLI reply` as the last taker, the card was remounted for the write. The next `ver` replied at once, with no "not responding". Pass |
+| `simfault noreply` | Hang as in the field: `ver` got no reply, the BLE processor reported "not responding" (2 in a row, self-test 0x0002). Stuck summary after 30 s (semaphore free, CLI task idle), card remounted, entry saved. Ended by `reset` on the BLE processor, whose boot pulsed /RST. Pass |
+
+No 60 s repeat of the stuck summary: typing `states` at the console restarted the inactivity timer, as
+expected. `ERRORS.CSV` was not read back from the card this time.
+
+The first boot of this image found a different hang, a jammed camera I2C bus, written up separately:
+[CLAUDE_camera_i2c_hang.md](CLAUDE_camera_i2c_hang.md).

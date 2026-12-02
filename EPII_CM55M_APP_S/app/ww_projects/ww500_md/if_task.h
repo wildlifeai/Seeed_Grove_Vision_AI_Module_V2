@@ -157,4 +157,15 @@ void ifTask_resetDownloadTiming(void);
 // the next one; bleTime is from signalling a binary packet to the BLE processor reading it
 void ifTask_getDownloadTiming(ifTask_timeStat_t * aiTime, ifTask_timeStat_t * bleTime);
 
+// Permission to send a message to the BLE processor (xI2CTxSemaphore). Take and give through these, so that the
+// stuck summary can say who last took and gave it (2 Dec 2026). 'who' must be a string constant
+bool ifTask_takeI2cTx(const char * who, uint32_t waitMs);
+void ifTask_giveI2cTx(const char * who);
+// Describes xI2CTxSemaphore: free or taken, and who last took and gave it
+void ifTask_describeI2cTx(char * buf, size_t bufLen);
+
+// Fault simulation, for the 'simfault' command
+void ifTask_simSkipGive(void);
+void ifTask_simCrcFail(void);
+
 #endif /* APP_WW_PROJECTS_WW500_MD_IF_TASK_H_ */

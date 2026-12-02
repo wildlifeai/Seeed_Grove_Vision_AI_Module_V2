@@ -1,0 +1,4 @@
+2026-12-02T04:50:44Z 17:45:07 Dec  2 2026 HM0360 123 test
+2026-12-02T04:51:07Z 17:45:07 Dec  2 2026 HM0360 I2C message from the BLE processor failed its CRC (type 1, length 6): ignored
+2026-12-02T04:51:52Z 17:45:07 Dec  2 2026 HM0360 CLI reply to 'sdused' waited 10000ms for the I2C TX semaphore, sent anyway. Semaphore taken. Last taken by CLI reply 10s ago, last given by IF task: message read 10s ago
+2026-12-02T04:52:48Z 17:45:07 Dec  2 2026 HM0360 Stuck: IF task in 'I2C RX State' for 30s. Last BLE command 'sdused' 30s ago. I2C TX semaphore free. Last taken by CLI reply 30s ago, last given by IF task: message read 30s ago. CLI task: Idle

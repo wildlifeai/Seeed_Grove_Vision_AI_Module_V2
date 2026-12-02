@@ -1,0 +1,7 @@
+UTC time,Board,Build,Camera,Fault
+2026-12-02T05:34:21Z,WW500_C02,18:20:49 Dec  2 2026,HM0360,"123"
+2026-12-02T05:35:34Z,WW500_C02,18:20:49 Dec  2 2026,HM0360,"123 'abc' and 'ddd' ok?"
+2026-12-02T05:35:43Z,WW500_C02,18:20:49 Dec  2 2026,HM0360,"I2C message from the BLE processor failed its CRC (type 1, length 6): ignored"
+2026-12-02T05:36:16Z,WW500_C02,18:20:49 Dec  2 2026,HM0360,"CLI reply to 'sdused' waited 6000ms for the I2C TX semaphore, sent anyway. Semaphore taken. Last taken by CLI reply 6s ago, last given by IF task: message read 6s ago"
+2026-12-02T05:37:47Z,WW500_C02,18:20:49 Dec  2 2026,HM0360,"Stuck: IF task in 'I2C RX State' for 30s. Last BLE command 'sdused' 30s ago. I2C TX semaphore free. Last taken by CLI reply 30s ago, last given by IF task: message read 30s ago. CLI task: Idle"
+2026-12-02T05:38:46Z,WW500_C02,18:20:49 Dec  2 2026,HM0360,"a, b, c "

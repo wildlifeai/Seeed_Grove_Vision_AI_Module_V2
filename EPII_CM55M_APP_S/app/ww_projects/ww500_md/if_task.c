@@ -17,6 +17,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 // FreeRTOS kernel includes.
 #include "FreeRTOS.h"
@@ -51,6 +52,8 @@
 #include "barrier.h"
 #include "selfTest.h"
 #include "preview.h"
+#include "CLI-commands.h"
+#include "error_log.h"
 
 /*************************************** Definitions *******************************************/
 
@@ -136,6 +139,13 @@
 // Size of the deferred event queue: events we can't deal with in the current state (deferEvent())
 #define DEFERRED_EVENTS_MAX 4
 
+// Diagnostics for a stuck IF task (field hang, 2 Dec 2026: see the 2026-12-02_errorRecovery development report).
+// 'Inactivity' means every task has been idle for the whole period, so 'Inactivity' while not IDLE, this long after
+// entering the state, means the device wants to sleep and something is stopping it.
+#define STUCK_MS			30000	// longer than any legitimate stay: the CLI reply wait (6 s), the transfer period (15 s)
+#define STUCK_REPEAT_MS		60000	// the console summary is repeated this often while stuck
+#define LAST_COMMAND_LEN	40		// characters kept of the last command from the BLE processor
+
 #define DBG_EVT_IICS_CMD_LOG 1
 #if DBG_EVT_IICS_CMD_LOG
     // Suppressed by consoleQuiet(): during a file receive (upload) or a binary send (download). The
@@ -184,7 +194,7 @@ static void i2csRxReadyEvent(void *param);
 static void i2csErrorEvent(void *param);
 
 // Three functions which convert the I2C module callbacks into non-ISR context calls.
-static void i2cTransmissionComplete(void);
+static void i2cTransmissionComplete(const char * who);
 static void i2cRxDataReady(void);
 static void i2cError(void);
 
@@ -201,6 +211,10 @@ static void deferEvent(APP_MSG_T rxMessage, const char *when);
 static void discardEvent(APP_MSG_T msg, const char *why);
 static void dropDeferredInactivity(void);
 static void discardDeferredEvents(const char *why);
+static void checkStuck(void);
+static void printStuckSummary(uint32_t inStateMs);
+static uint32_t secondsSince(TickType_t tick);
+static const char * taskStateName(eTaskState state);
 
 // I2C slave address and callbacks - used for initialisation only
 I2CCOMM_CFG_T gI2CCOMM_cfg = {
@@ -216,6 +230,9 @@ extern QueueHandle_t     xCliTaskQueue;
 extern QueueHandle_t     xFatTaskQueue;
 extern Barrier_t startupBarrier;  // Object that calls a function when all tasks are ready
 extern Barrier_t shutdownBarrier;  // Object that calls a function when all tasks are ready to shut down
+// The tasks and their state functions, for the stuck summary (filled in by app_main())
+extern internal_state_t internalStates[NUMBEROFTASKS];
+extern uint8_t numTasksRegistered;
 
 /*************************************** Local variables *******************************************/
 
@@ -253,6 +270,26 @@ uint8_t gRead_buf[WW130_MAX_RBUF_SIZE];
 // See deferEvent(). Was a single slot until 3 Nov 2026, where a later event overwrote an earlier one.
 static APP_MSG_T deferredEvents[DEFERRED_EVENTS_MAX];
 static uint8_t deferredCount = 0;
+
+// Who last took and gave xI2CTxSemaphore, and when (ifTask_takeI2cTx(), ifTask_giveI2cTx()), for the stuck summary.
+// Each name must be a string constant
+static const char * i2cTxTaker = "none";
+static TickType_t i2cTxTakeTick = 0;
+static const char * i2cTxGiver = "start-up";
+static TickType_t i2cTxGiveTick = 0;
+
+// The last command from the BLE processor, and when it arrived, for the stuck summary
+static char lastBleCommand[LAST_COMMAND_LEN] = "none";
+static TickType_t lastBleCommandTick = 0;
+
+// When the IF task entered its current state, and whether this stay has been reported as stuck (checkStuck())
+static TickType_t stateEnteredTick = 0;
+static bool stuckReported = false;
+static TickType_t stuckReportTick = 0;
+
+// Fault simulation, for the 'simfault' command
+static volatile bool simSkipGive = false;	// the next end of a message to the BLE processor keeps xI2CTxSemaphore
+static volatile bool simCrcFail = false;	// the next message from the BLE processor is treated as a CRC failure
 
 // Strings for each of these states. Values must match APP_TASK1_STATE_E in task1.h
 const char * ifTaskStateString[APP_IF_STATE_NUMSTATES] = {
@@ -522,13 +559,22 @@ static void i2csErrorEvent(void *param) {
  *
  * This readies us for a new command from the master
  */
-static void i2cTransmissionComplete(void) {
+static void i2cTransmissionComplete(const char * who) {
 
 	dbg_evt_iics_cmd("I2C transmission complete.\n");
 
+	if (simSkipGive) {
+		// 'simfault sem': lose the semaphore, as in the field hang of 2 Dec 2026
+		simSkipGive = false;
+		XP_LT_RED;
+		xprintf("simfault: I2C TX semaphore not given back (%s)\n", who);
+		XP_WHITE;
+		return;
+	}
+
 	// Release the I2C semaphore - the CLI task may be waiting on this before processing
 	// further commands (including transfer of multiple chunks of JPEG file data).
-	xSemaphoreGive(xI2CTxSemaphore);
+	ifTask_giveI2cTx(who);
 
     // NOTE: the slave receiver is now re-armed in the i2csTxDoneEvent() callback the
     // moment the master finishes reading our ACK, closing the task-scheduling window
@@ -572,21 +618,39 @@ static void i2cRxDataReady(void) {
 
 	crcOK = crc16_ccitt_validate(gRead_buf, I2CCOMM_HEADER_SIZE + length + I2CCOMM_CHECKSUM_SIZE );
 
+	if (simCrcFail) {
+		// 'simfault crc'
+		simCrcFail = false;
+		crcOK = false;
+		XP_LT_RED;
+		xprintf("simfault: this message is treated as a CRC failure\n");
+		XP_WHITE;
+	}
+
 	// Now overwrite the checksum with 0 so the payload becomes a string
 	gRead_buf[I2CCOMM_HEADER_SIZE + length] = '\0';
 
+	// The caller has moved us to APP_IF_STATE_I2C_RX, where we wait for the CLI task's reply. Every message that gets
+	// no reply must return us to IDLE. I2C_RX has no timeout, so a message left there blocks the IF task for ever:
+	// 'Inactivity' is deferred every period and the device never sleeps (field hang, 2 Dec 2026).
 	if  ((feature != WW130_CMD_FEATURE) || (cmd >= AI_PROCESSOR_MSG_END)) {
-		xprintf("Received feature=%d cmd=%d length=%d \n", feature, cmd, length);
-		xprintf("Command is not recognised\n");
+		errorLog_add("I2C message from the BLE processor not recognised (feature %d, type %d, length %d): ignored",
+				feature, cmd, length);
+		if_task_state = APP_IF_STATE_IDLE;
+		clear_read_buf_header();
+		hx_lib_i2ccomm_enable_read(iic_id, (unsigned char *) gRead_buf, WW130_MAX_RBUF_SIZE);
 		return;
 	}
 
 //	xprintf("Received feature=%d cmd=%d (%s) length=%d '%s' CRC %s\n",
 //			feature, cmd, cmdString[cmd], length, (char * ) payload, crcOK ? "OK" : "failed");
 
-	// Check the CRC
+	// Check the CRC. Ignore a corrupted message: the BLE processor gets no reply and times out.
 	if(!crcOK) {
-		// TODO this is probably not adequate. Check!
+		errorLog_add("I2C message from the BLE processor failed its CRC (type %d, length %d): ignored", cmd, length);
+		if_task_state = APP_IF_STATE_IDLE;
+		clear_read_buf_header();
+		hx_lib_i2ccomm_enable_read(iic_id, (unsigned char *) gRead_buf, WW130_MAX_RBUF_SIZE);
 		return;
 	}
 
@@ -596,18 +660,23 @@ static void i2cRxDataReady(void) {
 	case AI_PROCESSOR_MSG_TX_STRING:
 		// I2C master has sent a string. We assume it is a command to execute
 		xprintf("MKL62BA command received: '%s'\n", (char * ) payload);
+		strncpy(lastBleCommand, (char *) payload, LAST_COMMAND_LEN - 1);
+		lastBleCommand[LAST_COMMAND_LEN - 1] = '\0';
+		lastBleCommandTick = xTaskGetTickCount();
 		// Now see if we can send this to the CLI task for processing
 		send_msg.msg_event = APP_MSG_CLITASK_RXI2C;
 		send_msg.msg_data = (uint32_t) payload;
 
 		if(xQueueSend( xCliTaskQueue , (void *) &send_msg , __QueueSendTicksToWait) != pdTRUE) {
-			dbg_printf(DBG_LESS_INFO, "send_msg=0x%x fail\r\n", send_msg.msg_event);
+			errorLog_add("CLI task queue full: command '%s' from the BLE processor ignored", lastBleCommand);
+			if_task_state = APP_IF_STATE_IDLE;	// no reply will come
 		}
 		break;
 
 	case AI_PROCESSOR_MSG_RX_STRING:
 		// I2C master has requested a string.
 		//i2cs_slave_if_send_string((char *) returnMessage);	// prepare to send buffer to the master
+		if_task_state = APP_IF_STATE_IDLE;	// no reply will come
 		break;
 
 	case AI_PROCESSOR_MSG_FILE_START: {
@@ -808,6 +877,7 @@ static void i2cRxDataReady(void) {
 	case AI_PROCESSOR_MSG_RX_BINARY:
 	default:
 		// nothing defined yet
+		if_task_state = APP_IF_STATE_IDLE;	// no reply will come
 		break;
 	}
 
@@ -1209,7 +1279,7 @@ static APP_MSG_DEST_T  handleEventForStateI2CTx(APP_MSG_T rxMessage) {
 			dlBinaryInFlight = false;
 		}
 
-		i2cTransmissionComplete();
+		i2cTransmissionComplete("IF task: message read");
 		if_task_state = APP_IF_STATE_IDLE;
 
 		if (!lastMessageSent) {
@@ -1282,7 +1352,7 @@ static APP_MSG_DEST_T  handleEventForStateI2CTx(APP_MSG_T rxMessage) {
 		dlBinaryInFlight = false;
 		dlTxDoneValid = false;
 
-		i2cTransmissionComplete();
+		i2cTransmissionComplete("IF task: message not read");
 		if_task_state = APP_IF_STATE_IDLE;
 
 		if (lastMessageSent) {
@@ -1533,6 +1603,16 @@ static APP_MSG_DEST_T flagUnexpectedEvent(APP_MSG_T rxMessage) {
 	}
 	XP_WHITE;
 
+	// A message to the BLE processor (a CLI reply, or from another task) was sent by a task that took xI2CTxSemaphore.
+	// Dropping it without giving the semaphore back blocks the CLI task for ever on its next reply: the console and
+	// I2C commands die, the IF task waits in I2C_RX and the device never sleeps (field hang, 2 Dec 2026).
+	if ((event == APP_MSG_IFTASK_MSG_TO_MASTER) ||
+			((event >= APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE) && (event <= APP_MSG_IFTASK_I2CCOMM_CLI_BINARY_CONTINUES))) {
+		ifTask_giveI2cTx("IF task: unexpected event dropped");
+		errorLog_add("IF task dropped event 0x%04x in '%s': I2C TX semaphore released", event,
+				ifTaskStateString[if_task_state]);
+	}
+
 	// If non-null then our task sends another message to another task
 	return sendMsg;
 }
@@ -1603,7 +1683,7 @@ static void discardEvent(APP_MSG_T msg, const char *why) {
 
 	if ((event == APP_MSG_IFTASK_MSG_TO_MASTER) ||
 			((event >= APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE) && (event <= APP_MSG_IFTASK_I2CCOMM_CLI_BINARY_CONTINUES))) {
-		xSemaphoreGive(xI2CTxSemaphore);
+		ifTask_giveI2cTx("IF task: event discarded");
 	}
 }
 
@@ -1637,6 +1717,100 @@ static void discardDeferredEvents(const char *why) {
 		discardEvent(deferredEvents[i], why);
 	}
 	deferredCount = 0;
+}
+
+/**
+ * @brief Reports the IF task as stuck, if it has been out of IDLE too long while the device is idle.
+ *
+ * Called when 'Inactivity' arrives in a state other than IDLE. 'Inactivity' means every task has been idle for
+ * the whole period, so a long stay out of IDLE then means the device wants to sleep and something stops it.
+ * The first time in a stay: the console summary and an ERRORS.CSV entry. After that the console summary only,
+ * every STUCK_REPEAT_MS. Added for the field hang of 2 Dec 2026 (2026-12-02_errorRecovery).
+ */
+static void checkStuck(void) {
+	TickType_t now = xTaskGetTickCount();
+	uint32_t inStateMs = (uint32_t) (((now - stateEnteredTick) * 1000) / configTICK_RATE_HZ);
+	char semaphore[120];
+
+	if (inStateMs < STUCK_MS) {
+		return;
+	}
+
+	if (!stuckReported) {
+		stuckReported = true;
+		stuckReportTick = now;
+		printStuckSummary(inStateMs);
+		ifTask_describeI2cTx(semaphore, sizeof(semaphore));
+		errorLog_add("Stuck: IF task in '%s' for %us. Last BLE command '%s' %us ago. I2C TX semaphore %s. CLI task: %s",
+				ifTaskStateString[if_task_state], (unsigned) (inStateMs / 1000),
+				lastBleCommand, (unsigned) secondsSince(lastBleCommandTick),
+				semaphore, cli_getStateString());
+	}
+	else if ((now - stuckReportTick) >= pdMS_TO_TICKS(STUCK_REPEAT_MS)) {
+		stuckReportTick = now;
+		printStuckSummary(inStateMs);
+	}
+}
+
+/**
+ * @brief Prints what the IF task is waiting for, the I2C TX semaphore, and the state of each task.
+ *
+ * @param inStateMs how long the IF task has been in its current state
+ */
+static void printStuckSummary(uint32_t inStateMs) {
+	char semaphore[120];
+	TaskHandle_t task;
+
+	ifTask_describeI2cTx(semaphore, sizeof(semaphore));
+
+	XP_LT_RED;
+	xprintf("\n**** IF task stuck ****\n");
+	XP_WHITE;
+	xprintf("IF task in '%s' for %us\n", ifTaskStateString[if_task_state], (unsigned) (inStateMs / 1000));
+	xprintf("Last BLE processor command '%s', %us ago\n", lastBleCommand, (unsigned) secondsSince(lastBleCommandTick));
+	xprintf("I2C TX semaphore %s\n", semaphore);
+	xprintf("Deferred events (%d):", deferredCount);
+	for (uint8_t i = 0; i < deferredCount; i++) {
+		xprintf(" 0x%04x", deferredEvents[i].msg_event);
+	}
+	xprintf("\n");
+
+	xprintf("Task       FreeRTOS   Stack free  Task state\n");
+	for (uint8_t i = 0; i < numTasksRegistered; i++) {
+		task = internalStates[i].task_id;
+		xprintf("%-10s %-10s %10u  %s\n", pcTaskGetName(task), taskStateName(eTaskGetState(task)),
+				(unsigned) uxTaskGetStackHighWaterMark(task), internalStates[i].stateString());
+	}
+	XP_LT_RED;
+	xprintf("****\n");
+	XP_WHITE;
+}
+
+/**
+ * @brief Seconds from a tick count to now.
+ *
+ * @param tick the earlier tick count
+ * @return whole seconds since then
+ */
+static uint32_t secondsSince(TickType_t tick) {
+	return (uint32_t) ((xTaskGetTickCount() - tick) / configTICK_RATE_HZ);
+}
+
+/**
+ * @brief A FreeRTOS task state as a word.
+ *
+ * @param state from eTaskGetState()
+ * @return the name, e.g. "Blocked"
+ */
+static const char * taskStateName(eTaskState state) {
+	switch (state) {
+	case eRunning:		return "Running";
+	case eReady:		return "Ready";
+	case eBlocked:		return "Blocked";
+	case eSuspended:	return "Suspended";
+	case eDeleted:		return "Deleted";
+	default:			return "Invalid";
+	}
 }
 
 /**
@@ -1783,7 +1957,7 @@ static void vIfTask(void *pvParameters) {
 				XP_BROWN;
 				xprintf("BLE processor unresponsive - not sending message to master\n");
 				XP_WHITE;
-				xSemaphoreGive(xI2CTxSemaphore);
+				ifTask_giveI2cTx("IF task: BLE processor unresponsive");
 				continue;
 			}
 
@@ -1793,7 +1967,7 @@ static void vIfTask(void *pvParameters) {
 				XP_BROWN;
 				xprintf("Busy (state '%s') - dropping message to master\n", ifTaskStateString[if_task_state]);
 				XP_WHITE;
-				xSemaphoreGive(xI2CTxSemaphore);
+				ifTask_giveI2cTx("IF task: busy, message dropped");
 				continue;
 			}
 
@@ -1802,6 +1976,11 @@ static void vIfTask(void *pvParameters) {
 			// ignore it in every state, not only IDLE (it was logged as unhandled in 'I2C TX State' every wake).
 			if (event == APP_MSG_IFTASK_AWAKE) {
 				continue;
+			}
+
+			// Stuck diagnostics (2 Dec 2026). The event is still handled (deferred) below
+			if ((event == APP_MSG_IFTASK_INACTIVITY) && (if_task_state != APP_IF_STATE_IDLE)) {
+				checkStuck();
 			}
 
 			// switch on state - and call individual event handling functions
@@ -1837,6 +2016,11 @@ static void vIfTask(void *pvParameters) {
 				// should not happen
 				txMessage = flagUnexpectedEvent(rxMessage);
 				break;
+			}
+
+			if (old_state != if_task_state) {
+				stateEnteredTick = xTaskGetTickCount();
+				stuckReported = false;
 			}
 
 			if ((old_state != if_task_state) && !consoleQuiet()) {
@@ -2506,4 +2690,64 @@ void ifTask_allTasksReady(void) {
 	}
 }
 
+/**
+ * @brief Takes xI2CTxSemaphore, the permission to send a message to the BLE processor, and notes who took it.
+ *
+ * The note is for the stuck summary (checkStuck()). Added 2 Dec 2026.
+ *
+ * @param who    the taker, for the summary. Must be a string constant
+ * @param waitMs the longest wait
+ * @return true if taken, false on timeout
+ */
+bool ifTask_takeI2cTx(const char * who, uint32_t waitMs) {
+	if (xSemaphoreTake(xI2CTxSemaphore, pdMS_TO_TICKS(waitMs)) != pdTRUE) {
+		return false;
+	}
+	i2cTxTaker = who;
+	i2cTxTakeTick = xTaskGetTickCount();
+	return true;
+}
 
+/**
+ * @brief Gives xI2CTxSemaphore back, and notes who gave it.
+ *
+ * Task context only.
+ *
+ * @param who the giver, for the summary. Must be a string constant
+ */
+void ifTask_giveI2cTx(const char * who) {
+	i2cTxGiver = who;
+	i2cTxGiveTick = xTaskGetTickCount();
+	xSemaphoreGive(xI2CTxSemaphore);
+}
+
+/**
+ * @brief Describes xI2CTxSemaphore: free or taken, and who last took and gave it, and when.
+ *
+ * @param buf    output, e.g. "taken. Last taken by CLI reply 40s ago, last given by IF task: message read 41s ago"
+ * @param bufLen size of buf
+ */
+void ifTask_describeI2cTx(char * buf, size_t bufLen) {
+	snprintf(buf, bufLen, "%s. Last taken by %s %us ago, last given by %s %us ago",
+			(uxSemaphoreGetCount(xI2CTxSemaphore) > 0) ? "free" : "taken",
+			i2cTxTaker, (unsigned) secondsSince(i2cTxTakeTick),
+			i2cTxGiver, (unsigned) secondsSince(i2cTxGiveTick));
+}
+
+/**
+ * @brief Fault simulation: the next end of a message to the BLE processor does not give xI2CTxSemaphore back.
+ *
+ * For 'simfault sem'. The next reply then waits I2C_TX_WAIT_MS (CLI-commands.c) and is sent anyway.
+ */
+void ifTask_simSkipGive(void) {
+	simSkipGive = true;
+}
+
+/**
+ * @brief Fault simulation: the next message from the BLE processor is treated as a CRC failure.
+ *
+ * For 'simfault crc'. The message is ignored and logged, and the BLE processor gets no reply.
+ */
+void ifTask_simCrcFail(void) {
+	simCrcFail = true;
+}

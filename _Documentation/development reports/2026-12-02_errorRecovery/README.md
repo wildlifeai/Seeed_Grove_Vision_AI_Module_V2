@@ -9,7 +9,8 @@
 
 **Open.** A camera hung: the AI processor stayed awake for ever with a dead console, and the BLE
 processor reported it as not responding. Diagnosed from the code. AI processor fixes and diagnostics are
-coded and benched on the HM0360 image (all pass); the RP3 image is still to build. Nothing committed.
+benched on the HM0360 image (all pass) and committed, PR #308; the RP3 image is still to bench. Review again
+after some field time.
 
 ## In short
 
@@ -32,7 +33,8 @@ coded and benched on the HM0360 image (all pass); the RP3 image is still to buil
 - **For decision:** should the BLE processor pulse /RST after repeated failures? It only detects
   and reports today (ww-hardware #69).
 
-Branch `261202_errorRecovery`, from `261125_countersLost` at `8e891fb7`.
+Branch `261202_errorRecovery`, from `261125_countersLost` at `8e891fb7`. Committed 2 December 2026;
+[PR #308](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/pull/308).
 
 ## Documents
 

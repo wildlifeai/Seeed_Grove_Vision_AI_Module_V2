@@ -87,6 +87,7 @@
 #include "ae.h"
 #include "rtc_cal.h"	// the RTC calibration, measured if due before DPD (#245)
 #include "if_task.h"	// ifTask_isBleUnresponsive(): whether to wait for setutc (#56)
+#include "error_log.h"
 
 /*************************************** Definitions *******************************************/
 
@@ -242,7 +243,6 @@ static uint32_t bmp_create_gray8_header(uint8_t *buf,  uint32_t width, uint32_t 
 extern QueueHandle_t xFatTaskQueue;
 extern QueueHandle_t xIfTaskQueue;
 
-extern SemaphoreHandle_t xI2CTxSemaphore;
 extern Barrier_t shutdownBarrier;
 
 
@@ -2569,8 +2569,11 @@ void sendMsgToMaster(char *str) {
 	// Wait till previous I2C comms transmission is done.
 	// Bounded wait: if the I2C pipeline is stuck the message is only telemetry,
 	// and blocking here forever would stop this task ever signalling sleep.
-	if (xSemaphoreTake(xI2CTxSemaphore, pdMS_TO_TICKS(3000)) != pdTRUE) {
-		xprintf("I2C busy - not sending message to master\n");
+	if (!ifTask_takeI2cTx("image task message", 3000)) {
+		char semaphore[120];
+
+		ifTask_describeI2cTx(semaphore, sizeof(semaphore));
+		xprintf("I2C busy - not sending message to master. I2C TX semaphore %s\n", semaphore);
 		return;
 	}
 
@@ -2584,7 +2587,10 @@ void sendMsgToMaster(char *str) {
     send_msg.msg_event = APP_MSG_IFTASK_MSG_TO_MASTER;
 
     if (xQueueSend(xIfTaskQueue, (void *)&send_msg, __QueueSendTicksToWait) != pdTRUE) {
-        xprintf("send_msg=0x%x fail\r\n", send_msg.msg_event);
+        // The IF task will never see it, so give the semaphore back here. Otherwise the CLI task blocks for ever
+        // on its next reply (field hang, 2 Dec 2026)
+        ifTask_giveI2cTx("image task: queue send failed");
+        errorLog_add("IF task queue full: message to the BLE processor dropped: '%s'", msgToMasterTx);
     }
 }
 

@@ -68,6 +68,16 @@ Verified on the bench (details and serial evidence in
   printing `ASSERT failed: <file>:<line>` first (`assert` forces one). Both need a **clean
   build** after `FreeRTOSConfig.h` or `WW_ASSERT_RESETS` changes, as the kernel is compiled with
   them.
+* **A hung AI processor can stay awake for ever with the watchdog still fed** (2 Dec 2026,
+  `2026-12-02_errorRecovery`). If a message to the BLE processor loses the I2C TX semaphore, the CLI
+  task blocks on its next reply, the IF task waits in I2C RX, and 'Inactivity' is deferred every
+  period: no sleep, no console input, and the BLE processor reports "not responding" while pulsing
+  WAKE, which an awake AI processor ignores. Only `reset` on the BLE processor (its boot pulses /RST)
+  or a power cycle ends it. The CLI now waits at most 6 s, and a stuck IF task (out of IDLE 30 s with
+  'Inactivity' arriving) prints `**** IF task stuck ****` and writes a row to `/MANIFEST/ERRORS.CSV`.
+  Read that file first on a camera back from the field. Take and give the semaphore only through
+  `ifTask_takeI2cTx()` / `ifTask_giveI2cTx()`, and give it back on every path that drops a message.
+  `simfault` reproduces it on the bench.
 * **`capture` and `light` are refused between a cold boot and the first sleep** (13 Oct 2026):
   `Error: no captures until after the first sleep.` A cold boot follows power-on, RESET,
   `reset`, `switchslot` and a firmware update. To capture from a script: let the board sleep

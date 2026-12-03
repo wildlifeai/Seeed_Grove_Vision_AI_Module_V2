@@ -31,6 +31,10 @@
 // a save never leaves CONFIG.TXT empty or half written. In the same folder as CONFIG.TXT
 #define STATE_FILE_TMP "CONFIG.TMP"
 
+// The log of rare faults (error_log.c), one CSV row per fault so that it opens in a spreadsheet. In the same folder
+// as CONFIG.TXT (2 Dec 2026, 2026-12-02_errorRecovery)
+#define ERROR_LOG_FILE "ERRORS.CSV"
+
 #define CONFIG_DIR "/MANIFEST"
 #define CAPTURE_DIR "IMAGES"
 #define MEDIA_DIR "/MEDIA"

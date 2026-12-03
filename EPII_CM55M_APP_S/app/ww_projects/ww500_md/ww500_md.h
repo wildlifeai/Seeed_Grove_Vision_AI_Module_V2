@@ -50,8 +50,10 @@ extern "C" {
 #define NUMBEROFTASKS	5
 
 
-// For cold boot go straight to sleep
-#define INACTIVITYTIMEOUTCB 1000
+// For cold boot go soon to sleep. Was 1000 ms until #305 (3 Dec 2026): the app's Update software resets the AI
+// processor after installing the first image, and sends the second about 2.5 s after the cold boot. With 1000 ms
+// the sleep had already started and the file was refused. Cold boots are rare (power-on, reset), so the cost is small.
+#define INACTIVITYTIMEOUTCB 5000
 // Use an extended period if the user starts to use the console, for debugging
 #define INACTIVITYTIMEOUTCLI 60000
 

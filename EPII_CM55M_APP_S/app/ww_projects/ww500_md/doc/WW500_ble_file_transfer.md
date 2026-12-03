@@ -111,6 +111,23 @@ matches the app's own silence budget: both ends now tolerate the same
 worst-case gap, so a renegotiation stall is a pause, not a death. An
 abandoned session costs one delayed DPD entry, nothing more.
 
+When a session ends, the inactivity period goes back to its earlier value
+(op 8), but never below 10 s (`FILERX_AFTER_SESSION_INACTIVITY_MS`) until
+the next DPD. This keeps the AI processor awake for the app's next file:
+Update software sends several, and with op 8 restored at once a gap of
+more than a second met a device already going to sleep (#305).
+
+After a cold boot the AI processor stays awake 5 s after its last activity
+(`INACTIVITYTIMEOUTCB`, 1 s until #305). Update software installs the first
+image, resets the AI processor, and sends the second image to the newly
+booted image about 2.5 s later.
+
+A FILE_START that arrives once the AI processor has started to go to sleep
+is refused at once with `ftx err 6`, the same error as a failed open, and
+the console says "going to sleep". The save state has unmounted the card,
+so the file could not be written anyway. The app sends the file again
+after "Sleep", which wakes the AI processor.
+
 ### 6. Slot-label robustness (`camera_switch.c`)
 
 Seen once in the field: after a dual-image firmware update the freshly

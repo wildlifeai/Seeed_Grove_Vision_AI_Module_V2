@@ -46,6 +46,7 @@
 
 #include "crc16_ccitt.h"
 #include "fileRx.h"
+#include "image_task.h"
 #include "inactivity.h"
 #include "ww500_md.h"
 #include "exif_utc.h"
@@ -135,6 +136,12 @@
 // pause, not a death. Cost of the larger value: one delayed DPD entry after
 // an abandoned session, nothing more.
 #define FILERX_SESSION_INACTIVITY_MS 15000
+
+// The least inactivity period once a file receive session ends, so the app's next file (Update software sends
+// several) arrives while we are fully awake. With op 8 (1000 ms) restored at once, a gap of more than a second
+// between files met a device already going to sleep, and the next file was refused (#305). Applies until DPD:
+// the next wake starts again from op 8.
+#define FILERX_AFTER_SESSION_INACTIVITY_MS 10000
 
 // Size of the deferred event queue: events we can't deal with in the current state (deferEvent())
 #define DEFERRED_EVENTS_MAX 4
@@ -424,14 +431,20 @@ static bool consoleQuiet(void) {
 }
 
 /**
- * Restore the inactivity period saved when the file receive session started.
+ * Restore the inactivity period saved when the file receive session started, but no less than
+ * FILERX_AFTER_SESSION_INACTIVITY_MS, so the app's next file does not meet a device going to sleep (#305).
  *
  * Called at every session end point: file close (success or error) and
  * open failure. Safe to call when no extension is in force.
  */
 static void restoreInactivityPeriod(void) {
 	if (inactivityExtended) {
-		inactivity_setPeriod(savedInactivityPeriod);
+		uint32_t period = savedInactivityPeriod;
+
+		if (period < FILERX_AFTER_SESSION_INACTIVITY_MS) {
+			period = FILERX_AFTER_SESSION_INACTIVITY_MS;
+		}
+		inactivity_setPeriod(period);
 		inactivityExtended = false;
 	}
 	// Session over — re-enable the verbose per-packet console logging.
@@ -700,6 +713,23 @@ static void i2cRxDataReady(void) {
 		                   | ((uint32_t)payload[3] << 24);
 
 		const char *filename = (const char *)&payload[4];
+
+		if (image_isGoingToSleep()) {
+			// The save state before sleep unmounts the card, so the file would be refused anyway, but only once the
+			// FatFS task reached it, about 4 s later (#305). Refuse now, with the error the app already handles (it
+			// sends the file again after "Sleep"). This is the file transfer's version of the #207 check that
+			// refuses other commands (CLI-commands.c).
+			char errStr[16];
+
+			XP_LT_RED;
+			xprintf("FileTX: going to sleep - refusing '%s'\n", filename);
+			XP_WHITE;
+			snprintf(errStr, sizeof(errStr), "ftx err %d", (int)FILERX_ERR_FILE_OPEN);
+			sendI2CMessage((uint8_t *)errStr, AI_PROCESSOR_MSG_RX_STRING, strlen(errStr));
+			if_task_state = APP_IF_STATE_I2C_TX;
+			rearmI2C = false;
+			break;
+		}
 
 		fileRx_result_t result = fileRx_start(filename, totalSize);
 

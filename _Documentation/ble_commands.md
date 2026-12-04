@@ -242,7 +242,7 @@ Some might be useful in due course, such as those for navigating the file system
    `AI light` reply `Error: no captures until after the first sleep.` if the AI processor has
    cold-booted and not yet been through DPD. A cold boot follows power-on, RESET, `AI reset`,
    `AI switchslot` and a firmware update. The AI processor sleeps by itself after the inactivity
-   period (op 8), and the next command wakes it. They also reply `Error: going to sleep, try again.`
+   period (5 s after a cold boot, op 8 after a wake), and the next command wakes it. They also reply `Error: going to sleep, try again.`
    in the few seconds between the AI processor starting to prepare for sleep and its "Sleep"
    message (#296, 25 November 2026). Send the command again after "Sleep" and it wakes the AI processor.
    `AI setop`, `AI setdid`, `AI setgps` and `AI md` give the same reply in that time, as the settings

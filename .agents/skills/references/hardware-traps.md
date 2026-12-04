@@ -15,7 +15,10 @@ Verified on the bench (details and serial evidence in
   auto-switch): they execute at the next sleep and the following boot classifies as a
   **cold** boot (PMU wakeup registers read zero). A `setop 8` does not shorten an
   inactivity countdown already running, so after raising op 8 for a session, follow the
-  reboot command with `dpd` or wait out the old period.
+  reboot command with `dpd` or wait out the old period. A cold boot ignores op 8 and sleeps
+  after `INACTIVITYTIMEOUTCB` (5 s, 1 s before #305), so raising op 8 does not keep the
+  AI processor awake after a reset: the app's Update software resets between its two images
+  and lost the second to this (3 Dec 2026, `2026-12-03_fileTransferFix`).
 * **Any character typed on the console keeps the AI processor awake for 60 s**, whatever
   op8 says (`CLI-commands.c`, every RX char sets `INACTIVITYTIMEOUTCLI`). So a tool that
   types at the device (e.g. `live_view.py`) holds it awake, and `setop 8` cannot make it

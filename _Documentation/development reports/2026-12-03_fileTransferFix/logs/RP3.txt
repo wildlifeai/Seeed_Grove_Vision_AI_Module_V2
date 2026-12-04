@@ -1,0 +1,980 @@
+1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+slot flash_offset 0x00000000
+HX_DSP_FLAG 1
+jump_addr=0x10000000
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+**** WW500 MD. (WW500_C02) Built: 19:34:23 Dec  3 2026 ****
+
+Git branch: '261203_fileTransferFix' 734e8e5f-dirty
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+Wakeup_event = 0x0000, WakeupEvt1 = 0x0001 WAKE signal
+PCA9574 present at 0x20
+DEBUG: ledFlashSelectLED(0)
+Initialised LED Flash
+Camera: RP v3 (IMX708)
+Enabling RP SENSOR_ENABLE
+HM0360 present at 0x24
+Main camera present at 0x1a
+Disabling RP SENSOR_ENABLE
+### Warm Boot ###
+Woke at 2026:12:03 06:53:40
+BLE wake
+Initialising FreeRTOS tasks
+Created task 'CLI' Priority 4
+Created task 'IFTask' Priority 3
+Created task 'IMAGE' Priority 2
+Created task 'FAT' Priority 1
+FreeRTOS scheduler started.
+Starting CLI Task
+
+Enter 'help' to view a list of available commands.
+cmd> Starting IFTask
+I2C slave instance 0 configured at address 0x62
+I2C buffers have 256 bytes, payload is 244
+Inter-processor interrupt pulse short
+
+IF Task received event 'FreeRTOS Initialised' (0x0710). Rx data = 0x00000000
+Sending 31 bytes: Header 4, payload 25, checksum 2 'Wake 2026-12-03T06:53:40Z'
+000: 80 04 19 00 57 61 6b 65  20 32 30 32 36 2d 31 32 ....Wake 2026-12
+010: 2d 30 33 54 30 36 3a 35  33 3a 34 30 5a 8a c3    -03T06:53:40Z..
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+Starting FatFS Task
+Flash ID 0xEF initialised
+Fast-start record: seq 240 loaded (32 ops, 0 extra camera registers)
+Starting Image Task
+Image 2304 x 1296. Raw buffer 460800. JPEG buffer 115860. JPEG compression x4
+Enabling RP SENSOR_ENABLE
+Initialising IMX708 at 0x1a (p.u. delay 10ms)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000000c
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+Mounting FatFS on SD card AE: restored exposure 698 gain code 0
+WD1[340a6a20], WD2_J[340a6a20], WD3_RAW[34036220], JPAuto[340361a0]
+sensor_type: 15
+DEBUG: ledFlashBrightness(5%) [brbits = 0x0]
+DEBUG: ledFlashSelectLED(0)
+[LS] In ledFlashSetFlashModeFromOpParam with 0 Mode 0
+DEBUG: ledFlashDisable()
+Model file name in flash is '20V1.TFL'
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 08 00 73 65 6c 66  74 65 73 74 38 a9       ....selftest8.
+MKL62BA command received: 'selftest'
+selfTest 8000
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 8000'
+000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 38 30 30 ....selfTest 800
+010: 30 fa 7b                                         0.{
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+Initialising NN with 2412/ETHOS-U 2411 library. Arena size 524288
+Ethos-U55 device initialised
+Looking for model '20V1.TFL' in flash or SD card
+Model file name in flash is '20V1.TFL'
+Flash already contains model '20V1.TFL'; loading from flash.
+There are 2 classes (2)
+Initialised neural network.
+NN Initialisation took 21ms
+
+Image sensor and data path initialised for camera RP v3
+  Camera system enabled.
+  Neural network enabled.
+  Flash LED(s) in use: 0
+  Flash brightness: 5%
+  Flash is currently not armed.
+  Flash duration 100ms
+  MD sampling: 1000ms.
+  Timelapse disabled.
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000006f
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 1b 00 73 65 74 75  74 63 20 32 30 32 36 2d ....setutc 2026-
+010: 31 32 2d 30 33 54 30 36  3a 35 34 3a 30 30 5a 10 12-03T06:54:00Z.
+020: 47                                               G
+MKL62BA command received: 'setutc 2026-12-03T06:54:00Z'
+RTC set to 2026-12-03T06:54:00Z
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 37 bytes: Header 4, payload 31, checksum 2 'RTC set to 2026-12-03T06:54:00Z'
+000: 80 04 1f 00 52 54 43 20  73 65 74 20 74 6f 20 32 ....RTC set to 2
+010: 30 32 36 2d 31 32 2d 30  33 54 30 36 3a 35 34 3a 026-12-03T06:54:
+020: 30 30 5a 69 a5                                   00Zi.
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000000dc
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+OK
+Directory '/MANIFEST' exists
+SD card initialised. CWD is '0:/'
+Loading configuration: CWD is '0:/MANIFEST'
+'CONFIG.TXT' found. (Next image #99), camera enabled. Flash brightness 5
+Retaining existing images directory (47 <= 100) '/MEDIA/03a37154/IMAGES.000'
+Directory '/MEDIA/03a37154/IMAGES.000' exists
+FatFs setup took 229ms
+Inactivity period set at 1000ms
+
+IF Task received event 'Awake' (0x070f). Rx data = 0x00000000
+Fast-start record: seq 240 matches CONFIG.TXT
+
+IF Task received event 'Final selfTest' (0x0711). Rx data = 0x00000000
+Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 0000'
+000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 30 30 30 ....selfTest 000
+010: 30 7f b8                                         0..
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000010e
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 05 00 72 65 73 65  74 a2 cf                ....reset..
+MKL62BA command received: 'reset'
+Forcing reset soon.
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 25 bytes: Header 4, payload 19, checksum 2 'Forcing reset soon.'
+000: 80 04 13 00 46 6f 72 63  69 6e 67 20 72 65 73 65 ....Forcing rese
+010: 74 20 73 6f 6f 6e 2e 1f  d8                      t soon...
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000171
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 06 00 73 64 75 73  65 64 b7 16             ....sdused..
+MKL62BA command received: 'sdused'
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+FatFS Task received event 'Get SD used' (0x0909). Rx data = 0x00000000
+sdused 1
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 14 bytes: Header 4, payload 8, checksum 2 'sdused 1'
+000: 80 04 08 00 73 64 75 73  65 64 20 31 65 03       ....sdused 1e.
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000001d4
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+Inactive for 1000ms
+IMAGE Task received event 'Image Event Inactivity' (0x0a00). Rx data = 0x00000000
+IMAGE Task state changed from 'Init' (1) to 'Save State' (5)
+IMAGE task sending event 0x0904. Rx data = 0x00000000
+
+
+FatFS Task received event 'Save State' (0x0904). Rx data = 0x00000000
+Saved state to SD card. Image sequence number = 99
+Fast-start record: unchanged (seq 240)
+IMAGE Task received event 'Image Event Disk Write Complete' (0x0a06). Rx data = 0x00000000
+RTC out by -1s: not set (limit 600s)
+Image task ready to sleep.
+
+IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+Sending 121 bytes: Header 4, payload 115, checksum 2 'Sleep 99 99 13 39 188 3 1000 0 1000 5 1 1000 100 0 20 1 57 2 0 47 0 2 50 65 0 0 0 286 326 1 110 1 15 4 0 0 0 698 0 '
+000: 80 04 73 00 53 6c 65 65  70 20 39 39 20 39 39 20 ..s.Sleep 99 99
+010: 31 33 20 33 39 20 31 38  38 20 33 20 31 30 30 30 13 39 188 3 1000
+020: 20 30 20 31 30 30 30 20  35 20 31 20 31 30 30 30  0 1000 5 1 1000
+030: 20 31 30 30 20 30 20 32  30 20 31 20 35 37 20 32  100 0 20 1 57 2
+040: 20 30 20 34 37 20 30 20  32 20 35 30 20 36 35 20  0 47 0 2 50 65
+050: 30 20 30 20 30 20 32 38  36 20 33 32 36 20 31 20 0 0 0 286 326 1
+060: 31 31 30 20 31 20 31 35  20 34 20 30 20 30 20 30 110 1 15 4 0 0 0
+070: 20 36 39 38 20 30 20 a6  2e                       698 0 ..
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+IMAGE Task state changed from 'Save State' (5) to 'Uninitialised' (0)
+
+FatFS task sending event 0x0a06. Tx data = 0x00000000
+
+IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+Deferring event 0x070e
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000009cd
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+Dropping event 0x070e: the Sleep message was read
+IF task ready to sleep.
+DEBUG: ledFlashDisable()
+HM0360 MD sensitivity 2
+Preparing HM0360 for MD:   HM0360 Motion Detection on! 1000ms frame interval, sensitivity 2, wake threshold 4 cells
+   Interval of 1000ms gives sleep count = 0x8030
+   Changing mode from 2 to 2 with nFrames=1, sleepTime=1000 sleepCount = 0x8030
+ No LED flashes.
+>>> Reset by watchdog
+
+hx_drv_watchdog_start
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+Please input any key to enter X-Modem mode in 30 ms
+waiting input key...
+slot flash_offset 0x00000000
+New MemDesp himax_sec_SB_image_process PASS
+set_memory_s_ns
+HX_DSP_FLAG 1
+jump_addr=0x10000000
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+**** WW500 MD. (WW500_C02) Built: 19:34:23 Dec  3 2026 ****
+
+Git branch: '261203_fileTransferFix' 734e8e5f-dirty
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+Wakeup_event = 0x0000, WakeupEvt1 = 0x0000 Cold boot
+PCA9574 present at 0x20
+DEBUG: ledFlashSelectLED(0)
+Initialised LED Flash
+
+### Cold Boot ###
+FreeRTOS tickless idle is enabled. configMAX_PRIORITIES = 5
+Camera: RP v3 (IMX708)
+Enabling RP SENSOR_ENABLE
+HM0360 present at 0x24
+Main camera present at 0x1a
+Disabling RP SENSOR_ENABLE
+Initialising FreeRTOS tasks
+Created task 'CLI' Priority 4
+Created task 'IFTask' Priority 3
+Created task 'IMAGE' Priority 2
+Created task 'FAT' Priority 1
+FreeRTOS scheduler started.
+Starting CLI Task
+
+Enter 'help' to view a list of available commands.
+cmd> Starting IFTask
+I2C slave instance 0 configured at address 0x62
+I2C buffers have 256 bytes, payload is 244
+Inter-processor interrupt pulse short
+Starting FatFS Task
+Flash ID 0xEF initialised
+Fast-start record: seq 240 loaded (32 ops, 0 extra camera registers)
+Starting Image Task
+Image 2304 x 1296. Raw buffer 460800. JPEG buffer 115860. JPEG compression x4
+Enabling RP SENSOR_ENABLE
+Initialising IMX708 at 0x1a (p.u. delay 10ms)
+Mounting FatFS on SD card AE: restored exposure 698 gain code 0
+WD1[340a6a20], WD2_J[340a6a20], WD3_RAW[34036220], JPAuto[340361a0]
+sensor_type: 15
+DEBUG: ledFlashBrightness(5%) [brbits = 0x0]
+DEBUG: ledFlashSelectLED(0)
+[LS] In ledFlashSetFlashModeFromOpParam with 0 Mode 0
+DEBUG: ledFlashDisable()
+Initialising HM0360 at 0x24 for MD only.
+   Inhibiting MD
+   Changing mode from 2 to 0 with nFrames=0, sleepTime=0 sleepCount = 0xffff
+HM0360 registers initialised for MD.
+Model file name in flash is '20V1.TFL'
+Initialising NN with 2412/ETHOS-U 2411 library. Arena size 524288
+Ethos-U55 device initialised
+Looking for model '20V1.TFL' in flash or SD card
+Meta data found in flash
+000: 4c 42 41 4c 00 00 00 00  02 00 14 00 6e 6f 20 70 LBAL........no p
+010: 65 72 73 6f 6e 00 00 00  00 00 00 00 00 00 00 00 erson...........
+020: 70 65 72 73 6f 6e 00 00  00 00 00 00 00 00 00 00 person..........
+030: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+040: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+050: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+060: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+070: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+080: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+090: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0a0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0b0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0c0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0d0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0e0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0f0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+100: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+110: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+120: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+130: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+140: 00 00 00 00 00 00 00 00  00 00 00 00 32 30 56 31 ............20V1
+150: 2e 54 46 4c 00 00 00 00  00 00 00 00             .TFL........
+Magic: 0x4c41424c Model '20V1.TFL' has 2 labels of 20 bytes:
+0 = 'no person'
+1 = 'person'
+Model file name in flash is '20V1.TFL'
+Flash already contains model '20V1.TFL'; loading from flash.
+TFLM Ethos-U55 Model Fingerprint
+---------------------------------
+Schema version : 3 (expected 3)
+Subgraphs      : 1
+Operators      : 1
+  Op 0: CUSTOM (ethos-u), weight bytes: 250576
+Input tensor   : i8 [1,96,96,1], scale 0.007843138, zero point -1
+                 'input'
+Output tensor  : i8 [1,2], scale 1/256, zero point -128
+                 'MobilenetV1/Predictions/Reshape_1_cpu'
+Output values  : probabilities (softmax quantization, scale 1/256, zero point -128). Percent = (value + 128) / 2.56
+Total weight bytes : 250612
+---------------------------------
+There are 2 classes (2)
+Initialised neural network.
+NN Initialisation took 50ms
+
+Image sensor and data path initialised for camera RP v3
+  Camera system enabled.
+  Neural network enabled.
+  Flash LED(s) in use: 0
+  Flash brightness: 5%
+  Flash is currently not armed.
+  Flash duration 100ms
+  MD sampling: 1000ms.
+  Timelapse disabled.
+OK
+Directory '/MANIFEST' exists
+SD card initialised. CWD is '0:/'
+Loading configuration: CWD is '0:/MANIFEST'
+'CONFIG.TXT' found. (Next image #99), camera enabled. Flash brightness 5
+Retaining existing images directory (47 <= 100) '/MEDIA/03a37154/IMAGES.000'
+Directory '/MEDIA/03a37154/IMAGES.000' exists
+FatFs setup took 338ms
+Inactivity period set at 1000ms
+
+IF Task received event 'Awake' (0x070f). Rx data = 0x00000000
+Fast-start record: seq 240 matches CONFIG.TXT
+
+IF Task received event 'FreeRTOS Initialised' (0x0710). Rx data = 0x00000000
+Sending 31 bytes: Header 4, payload 25, checksum 2 'Wake 2024-01-01T00:00:02Z'
+000: 80 04 19 00 57 61 6b 65  20 32 30 32 34 2d 30 31 ....Wake 2024-01
+010: 2d 30 31 54 30 30 3a 30  30 3a 30 32 5a bf 51    -01T00:00:02Z.Q
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000549
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 08 00 73 65 6c 66  74 65 73 74 38 a9       ....selftest8.
+MKL62BA command received: 'selftest'
+selfTest 0000
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 0000'
+000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 30 30 30 ....selfTest 000
+010: 30 7f b8                                         0..
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000005ad
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 1b 00 73 65 74 75  74 63 20 32 30 32 36 2d ....setutc 2026-
+010: 31 32 2d 30 33 54 30 36  3a 35 34 3a 30 35 5a ef 12-03T06:54:05Z.
+020: b2                                               .
+MKL62BA command received: 'setutc 2026-12-03T06:54:05Z'
+RTC set to 2026-12-03T06:54:05Z (was out by 92213643s)
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 60 bytes: Header 4, payload 54, checksum 2 'RTC set to 2026-12-03T06:54:05Z (was out by 92213643s)'
+000: 80 04 36 00 52 54 43 20  73 65 74 20 74 6f 20 32 ..6.RTC set to 2
+010: 30 32 36 2d 31 32 2d 30  33 54 30 36 3a 35 34 3a 026-12-03T06:54:
+020: 30 35 5a 20 28 77 61 73  20 6f 75 74 20 62 79 20 05Z (was out by
+030: 39 32 32 31 33 36 34 33  73 29 ba d5             92213643s)..
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000611
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 06 00 73 64 75 73  65 64 b7 16             ....sdused..
+MKL62BA command received: 'sdused'
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+FatFS Task received event 'Get SD used' (0x0909). Rx data = 0x00000000
+sdused 1
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 14 bytes: Header 4, payload 8, checksum 2 'sdused 1'
+000: 80 04 08 00 73 64 75 73  65 64 20 31 65 03       ....sdused 1e.
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000678
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+Inactive for 1000ms
+IMAGE Task received event 'Image Event Inactivity' (0x0a00). Rx data = 0x00000000
+IMAGE Task state changed from 'Init' (1) to 'Save State' (5)
+IMAGE task sending event 0x0904. Rx data = 0x00000000
+
+
+FatFS Task received event 'Save State' (0x0904). Rx data = 0x00000000
+Saved state to SD card. Image sequence number = 99
+Fast-start record: unchanged (seq 240)
+IMAGE Task received event 'Image Event Disk Write Complete' (0x0a06). Rx data = 0x00000000
+RTC was out by 92213643s: set to 2026-12-03T06:54:07Z (took 1098ms)
+RTC calibration: -45532 ppm (-4.55 %), saved
+Image task ready to sleep.
+
+IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+Sending 121 bytes: Header 4, payload 115, checksum 2 'Sleep 99 99 13 40 188 3 1000 0 1000 5 1 1000 100 0 20 1 57 2 0 47 0 2 50 65 0 0 0 286 326 1 110 1 15 4 0 0 0 698 0 '
+000: 80 04 73 00 53 6c 65 65  70 20 39 39 20 39 39 20 ..s.Sleep 99 99
+010: 31 33 20 34 30 20 31 38  38 20 33 20 31 30 30 30 13 40 188 3 1000
+020: 20 30 20 31 30 30 30 20  35 20 31 20 31 30 30 30  0 1000 5 1 1000
+030: 20 31 30 30 20 30 20 32  30 20 31 20 35 37 20 32  100 0 20 1 57 2
+040: 20 30 20 34 37 20 30 20  32 20 35 30 20 36 35 20  0 47 0 2 50 65
+050: 30 20 30 20 30 20 32 38  36 20 33 32 36 20 31 20 0 0 0 286 326 1
+060: 31 31 30 20 31 20 31 35  20 34 20 30 20 30 20 30 110 1 15 4 0 0 0
+070: 20 36 39 38 20 30 20 b3  cf                       698 0 ..
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+IMAGE Task state changed from 'Save State' (5) to 'Uninitialised' (0)
+
+FatFS task sending event 0x0a06. Tx data = 0x00000000
+
+IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+Deferring event 0x070e
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00001dd8
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+Dropping event 0x070e: the Sleep message was read
+IF task ready to sleep.
+DEBUG: ledFlashDisable()
+HM0360 MD sensitivity 2
+Preparing HM0360 for MD:   HM0360 Motion Detection on! 1000ms frame interval, sensitivity 2, wake threshold 4 cells
+   Interval of 1000ms gives sleep count = 0x8030
+   Changing mode from 0 to 2 with nFrames=1, sleepTime=1000 sleepCount = 0x8030
+ No LED flashes.
+RTC correction -45532 ppm
+>>> Entering DPD at 2026:12:03 06:54:11
+
+No RTC wake: RTC kept running, alarm off
+
+1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+slot flash_offset 0x00000000
+HX_DSP_FLAG 1
+jump_addr=0x10000000
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+**** WW500 MD. (WW500_C02) Built: 19:34:23 Dec  3 2026 ****
+
+Git branch: '261203_fileTransferFix' 734e8e5f-dirty
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+Wakeup_event = 0x0000, WakeupEvt1 = 0x0001 WAKE signal
+PCA9574 present at 0x20
+DEBUG: ledFlashSelectLED(0)
+Initialised LED Flash
+Camera: RP v3 (IMX708)
+Enabling RP SENSOR_ENABLE
+HM0360 present at 0x24
+Main camera present at 0x1a
+Disabling RP SENSOR_ENABLE
+### Warm Boot ###
+Woke at 2026:12:03 06:54:11
+BLE wake
+Initialising FreeRTOS tasks
+Created task 'CLI' Priority 4
+Created task 'IFTask' Priority 3
+Created task 'IMAGE' Priority 2
+Created task 'FAT' Priority 1
+FreeRTOS scheduler started.
+Starting CLI Task
+
+Enter 'help' to view a list of available commands.
+cmd> Starting IFTask
+I2C slave instance 0 configured at address 0x62
+I2C buffers have 256 bytes, payload is 244
+Inter-processor interrupt pulse short
+
+IF Task received event 'FreeRTOS Initialised' (0x0710). Rx data = 0x00000000
+Sending 31 bytes: Header 4, payload 25, checksum 2 'Wake 2026-12-03T06:54:11Z'
+000: 80 04 19 00 57 61 6b 65  20 32 30 32 36 2d 31 32 ....Wake 2026-12
+010: 2d 30 33 54 30 36 3a 35  34 3a 31 31 5a 35 d6    -03T06:54:11Z5.
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+Starting FatFS Task
+Flash ID 0xEF initialised
+Fast-start record: seq 240 loaded (32 ops, 0 extra camera registers)
+Starting Image Task
+Image 2304 x 1296. Raw buffer 460800. JPEG buffer 115860. JPEG compression x4
+Enabling RP SENSOR_ENABLE
+Initialising IMX708 at 0x1a (p.u. delay 10ms)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000000c
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+Mounting FatFS on SD card AE: restored exposure 698 gain code 0
+WD1[340a6a20], WD2_J[340a6a20], WD3_RAW[34036220], JPAuto[340361a0]
+sensor_type: 15
+DEBUG: ledFlashBrightness(5%) [brbits = 0x0]
+DEBUG: ledFlashSelectLED(0)
+[LS] In ledFlashSetFlashModeFromOpParam with 0 Mode 0
+DEBUG: ledFlashDisable()
+Model file name in flash is '20V1.TFL'
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 08 00 73 65 6c 66  74 65 73 74 38 a9       ....selftest8.
+MKL62BA command received: 'selftest'
+selfTest 8000
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 8000'
+000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 38 30 30 ....selfTest 800
+010: 30 fa 7b                                         0.{
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+Initialising NN with 2412/ETHOS-U 2411 library. Arena size 524288
+Ethos-U55 device initialised
+Looking for model '20V1.TFL' in flash or SD card
+Model file name in flash is '20V1.TFL'
+Flash already contains model '20V1.TFL'; loading from flash.
+There are 2 classes (2)
+Initialised neural network.
+NN Initialisation took 21ms
+
+Image sensor and data path initialised for camera RP v3
+  Camera system enabled.
+  Neural network enabled.
+  Flash LED(s) in use: 0
+  Flash brightness: 5%
+  Flash is currently not armed.
+  Flash duration 100ms
+  MD sampling: 1000ms.
+  Timelapse disabled.
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000006e
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 1b 00 73 65 74 75  74 63 20 32 30 32 36 2d ....setutc 2026-
+010: 31 32 2d 30 33 54 30 36  3a 35 34 3a 31 32 5a 41 12-03T06:54:12ZA
+020: 15                                               .
+MKL62BA command received: 'setutc 2026-12-03T06:54:12Z'
+RTC set to 2026-12-03T06:54:12Z
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 37 bytes: Header 4, payload 31, checksum 2 'RTC set to 2026-12-03T06:54:12Z'
+000: 80 04 1f 00 52 54 43 20  73 65 74 20 74 6f 20 32 ....RTC set to 2
+010: 30 32 36 2d 31 32 2d 30  33 54 30 36 3a 35 34 3a 026-12-03T06:54:
+020: 31 32 5a 38 f7                                   12Z8.
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000000db
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+OK
+Directory '/MANIFEST' exists
+SD card initialised. CWD is '0:/'
+Loading configuration: CWD is '0:/MANIFEST'
+'CONFIG.TXT' found. (Next image #99), camera enabled. Flash brightness 5
+Retaining existing images directory (47 <= 100) '/MEDIA/03a37154/IMAGES.000'
+Directory '/MEDIA/03a37154/IMAGES.000' exists
+FatFs setup took 234ms
+Inactivity period set at 1000ms
+
+IF Task received event 'Awake' (0x070f). Rx data = 0x00000000
+Fast-start record: seq 240 matches CONFIG.TXT
+
+IF Task received event 'Final selfTest' (0x0711). Rx data = 0x00000000
+Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 0000'
+000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 30 30 30 ....selfTest 000
+010: 30 7f b8                                         0..
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000010e
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 03 00 64 70 64 7b  29                      ....dpd{)
+MKL62BA command received: 'dpd'
+Forcing DPD by clearing inactivity period
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 47 bytes: Header 4, payload 41, checksum 2 'Forcing DPD by clearing inactivity period'
+000: 80 04 29 00 46 6f 72 63  69 6e 67 20 44 50 44 20 ..).Forcing DPD
+010: 62 79 20 63 6c 65 61 72  69 6e 67 20 69 6e 61 63 by clearing inac
+020: 74 69 76 69 74 79 20 70  65 72 69 6f 64 37 fb    tivity period7.
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000171
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 06 00 73 64 75 73  65 64 b7 16             ....sdused..
+MKL62BA command received: 'sdused'
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+FatFS Task received event 'Get SD used' (0x0909). Rx data = 0x00000000
+sdused 1
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 14 bytes: Header 4, payload 8, checksum 2 'sdused 1'
+000: 80 04 08 00 73 64 75 73  65 64 20 31 65 03       ....sdused 1e.
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000001de
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+Inactive for 200ms
+IMAGE Task received event 'Image Event Inactivity' (0x0a00). Rx data = 0x00000000
+IMAGE Task state changed from 'Init' (1) to 'Save State' (5)
+IMAGE task sending event 0x0904. Rx data = 0x00000000
+
+
+FatFS Task received event 'Save State' (0x0904). Rx data = 0x00000000
+Saved state to SD card. Image sequence number = 99
+Fast-start record: unchanged (seq 240)
+IMAGE Task received event 'Image Event Disk Write Complete' (0x0a06). Rx data = 0x00000000
+RTC out by 1s: not set (limit 600s)
+Image task ready to sleep.
+
+IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+Sending 121 bytes: Header 4, payload 115, checksum 2 'Sleep 99 99 13 40 189 3 1000 0 1000 5 1 1000 100 0 20 1 57 2 0 47 0 2 50 65 0 0 0 286 326 1 110 1 15 4 0 0 0 698 0 '
+000: 80 04 73 00 53 6c 65 65  70 20 39 39 20 39 39 20 ..s.Sleep 99 99
+010: 31 33 20 34 30 20 31 38  39 20 33 20 31 30 30 30 13 40 189 3 1000
+020: 20 30 20 31 30 30 30 20  35 20 31 20 31 30 30 30  0 1000 5 1 1000
+030: 20 31 30 30 20 30 20 32  30 20 31 20 35 37 20 32  100 0 20 1 57 2
+040: 20 30 20 34 37 20 30 20  32 20 35 30 20 36 35 20  0 47 0 2 50 65
+050: 30 20 30 20 30 20 32 38  36 20 33 32 36 20 31 20 0 0 0 286 326 1
+060: 31 31 30 20 31 20 31 35  20 34 20 30 20 30 20 30 110 1 15 4 0 0 0
+070: 20 36 39 38 20 30 20 a3  a0                       698 0 ..
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+IMAGE Task state changed from 'Save State' (5) to 'Uninitialised' (0)
+
+FatFS task sending event 0x0a06. Tx data = 0x00000000
+
+IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+Deferring event 0x070e
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000006a6
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+Dropping event 0x070e: the Sleep message was read
+IF task ready to sleep.
+DEBUG: ledFlashDisable()
+HM0360 MD sensitivity 2
+Preparing HM0360 for MD:   HM0360 Motion Detection on! 1000ms frame interval, sensitivity 2, wake threshold 4 cells
+   Interval of 1000ms gives sleep count = 0x8030
+   Changing mode from 2 to 2 with nFrames=1, sleepTime=1000 sleepCount = 0x8030
+ No LED flashes.
+RTC correction -45532 ppm
+>>> Entering DPD at 2026:12:03 06:54:13
+
+No RTC wake: RTC kept running, alarm off
+
+1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+Please input any key to enter X-Modem mode in 30 ms
+waiting input key...
+slot flash_offset 0x00000000
+New MemDesp himax_sec_SB_image_process PASS
+set_memory_s_ns
+HX_DSP_FLAG 1
+jump_addr=0x10000000
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+**** WW500 MD. (WW500_C02) Built: 19:34:23 Dec  3 2026 ****
+
+Git branch: '261203_fileTransferFix' 734e8e5f-dirty
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+Wakeup_event = 0x0000, WakeupEvt1 = 0x0000 Cold boot
+PCA9574 present at 0x20
+DEBUG: ledFlashSelectLED(0)
+Initialised LED Flash
+
+### Cold Boot ###
+FreeRTOS tickless idle is enabled. configMAX_PRIORITIES = 5
+1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+Please input any key to enter X-Modem mode in 30 ms
+waiting input key...
+slot flash_offset 0x00000000
+New MemDesp himax_sec_SB_image_process PASS
+set_memory_s_ns
+HX_DSP_FLAG 1
+jump_addr=0x10000000
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+**** WW500 MD. (WW500_C02) Built: 19:34:23 Dec  3 2026 ****
+
+Git branch: '261203_fileTransferFix' 734e8e5f-dirty
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+Wakeup_event = 0x0000, WakeupEvt1 = 0x0000 Cold boot
+PCA9574 present at 0x20
+DEBUG: ledFlashSelectLED(0)
+Initialised LED Flash
+
+### Cold Boot ###
+FreeRTOS tickless idle is enabled. configMAX_PRIORITIES = 5
+Camera: RP v3 (IMX708)
+Enabling RP SENSOR_ENABLE
+HM0360 present at 0x24
+Main camera present at 0x1a
+Disabling RP SENSOR_ENABLE
+Initialising FreeRTOS tasks
+Created task 'CLI' Priority 4
+Created task 'IFTask' Priority 3
+Created task 'IMAGE' Priority 2
+Created task 'FAT' Priority 1
+FreeRTOS scheduler started.
+Starting CLI Task
+
+Enter 'help' to view a list of available commands.
+cmd> Starting IFTask
+I2C slave instance 0 configured at address 0x62
+I2C buffers have 256 bytes, payload is 244
+Inter-processor interrupt pulse short
+Starting FatFS Task
+Flash ID 0xEF initialised
+Fast-start record: seq 240 loaded (32 ops, 0 extra camera registers)
+Starting Image Task
+Image 2304 x 1296. Raw buffer 460800. JPEG buffer 115860. JPEG compression x4
+Enabling RP SENSOR_ENABLE
+Initialising IMX708 at 0x1a (p.u. delay 10ms)
+Mounting FatFS on SD card AE: restored exposure 698 gain code 0
+WD1[340a6a20], WD2_J[340a6a20], WD3_RAW[34036220], JPAuto[340361a0]
+sensor_type: 15
+DEBUG: ledFlashBrightness(5%) [brbits = 0x0]
+DEBUG: ledFlashSelectLED(0)
+[LS] In ledFlashSetFlashModeFromOpParam with 0 Mode 0
+DEBUG: ledFlashDisable()
+Initialising HM0360 at 0x24 for MD only.
+   Inhibiting MD
+   Changing mode from 2 to 0 with nFrames=0, sleepTime=0 sleepCount = 0xffff
+HM0360 registers initialised for MD.
+Model file name in flash is '20V1.TFL'
+Initialising NN with 2412/ETHOS-U 2411 library. Arena size 524288
+Ethos-U55 device initialised
+Looking for model '20V1.TFL' in flash or SD card
+Meta data found in flash
+000: 4c 42 41 4c 00 00 00 00  02 00 14 00 6e 6f 20 70 LBAL........no p
+010: 65 72 73 6f 6e 00 00 00  00 00 00 00 00 00 00 00 erson...........
+020: 70 65 72 73 6f 6e 00 00  00 00 00 00 00 00 00 00 person..........
+030: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+040: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+050: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+060: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+070: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+080: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+090: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0a0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0b0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0c0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0d0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0e0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+0f0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+100: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+110: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+120: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+130: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+140: 00 00 00 00 00 00 00 00  00 00 00 00 32 30 56 31 ............20V1
+150: 2e 54 46 4c 00 00 00 00  00 00 00 00             .TFL........
+Magic: 0x4c41424c Model '20V1.TFL' has 2 labels of 20 bytes:
+0 = 'no person'
+1 = 'person'
+Model file name in flash is '20V1.TFL'
+Flash already contains model '20V1.TFL'; loading from flash.
+TFLM Ethos-U55 Model Fingerprint
+---------------------------------
+Schema version : 3 (expected 3)
+Subgraphs      : 1
+Operators      : 1
+  Op 0: CUSTOM (ethos-u), weight bytes: 250576
+Input tensor   : i8 [1,96,96,1], scale 0.007843138, zero point -1
+                 'input'
+Output tensor  : i8 [1,2], scale 1/256, zero point -128
+                 'MobilenetV1/Predictions/Reshape_1_cpu'
+Output values  : probabilities (softmax quantization, scale 1/256, zero point -128). Percent = (value + 128) / 2.56
+Total weight bytes : 250612
+---------------------------------
+There are 2 classes (2)
+Initialised neural network.
+NN Initialisation took 50ms
+
+Image sensor and data path initialised for camera RP v3
+  Camera system enabled.
+  Neural network enabled.
+  Flash LED(s) in use: 0
+  Flash brightness: 5%
+  Flash is currently not armed.
+  Flash duration 100ms
+  MD sampling: 1000ms.
+  Timelapse disabled.
+OK
+Directory '/MANIFEST' exists
+SD card initialised. CWD is '0:/'
+Loading configuration: CWD is '0:/MANIFEST'
+'CONFIG.TXT' found. (Next image #99), camera enabled. Flash brightness 5
+Retaining existing images directory (47 <= 100) '/MEDIA/03a37154/IMAGES.000'
+Directory '/MEDIA/03a37154/IMAGES.000' exists
+FatFs setup took 464ms
+Inactivity period set at 1000ms
+
+IF Task received event 'Awake' (0x070f). Rx data = 0x00000000
+Fast-start record: seq 240 matches CONFIG.TXT
+
+IF Task received event 'FreeRTOS Initialised' (0x0710). Rx data = 0x00000000
+Sending 31 bytes: Header 4, payload 25, checksum 2 'Wake 2024-01-01T00:00:02Z'
+000: 80 04 19 00 57 61 6b 65  20 32 30 32 34 2d 30 31 ....Wake 2024-01
+010: 2d 30 31 54 30 30 3a 30  30 3a 30 32 5a bf 51    -01T00:00:02Z.Q
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000005c6
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 08 00 73 65 6c 66  74 65 73 74 38 a9       ....selftest8.
+MKL62BA command received: 'selftest'
+selfTest 0000
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 0000'
+000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 30 30 30 ....selfTest 000
+010: 30 7f b8                                         0..
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000629
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+
+IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+
+Received I2C message.
+000: 80 01 06 00 73 64 75 73  65 64 b7 16             ....sdused..
+MKL62BA command received: 'sdused'
+IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+
+FatFS Task received event 'Get SD used' (0x0909). Rx data = 0x00000000
+sdused 1
+
+IF Task received event 'String Response' (0x0703). Rx data = 0x30013c98
+Sending 14 bytes: Header 4, payload 8, checksum 2 'sdused 1'
+000: 80 04 08 00 73 64 75 73  65 64 20 31 65 03       ....sdused 1e.
+Assert inter-processor interrupt.
+IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000068f
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+Inactive for 1000ms
+IMAGE Task received event 'Image Event Inactivity' (0x0a00). Rx data = 0x00000000
+IMAGE Task state changed from 'Init' (1) to 'Save State' (5)
+IMAGE task sending event 0x0904. Rx data = 0x00000000
+
+
+FatFS Task received event 'Save State' (0x0904). Rx data = 0x00000000
+Saved state to SD card. Image sequence number = 99
+Fast-start record: unchanged (seq 240)
+IMAGE Task received event 'Image Event Disk Write Complete' (0x0a06). Rx data = 0x00000000
+RTC calibration: -45604 ppm (-4.56 %), saved
+Image task ready to sleep.
+
+IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+Sending 121 bytes: Header 4, payload 115, checksum 2 'Sleep 99 99 13 41 189 3 1000 0 1000 5 1 1000 100 0 20 1 57 2 0 47 0 2 50 65 0 0 0 286 326 1 110 1 15 4 0 0 0 698 0 '
+000: 80 04 73 00 53 6c 65 65  70 20 39 39 20 39 39 20 ..s.Sleep 99 99
+010: 31 33 20 34 31 20 31 38  39 20 33 20 31 30 30 30 13 41 189 3 1000
+020: 20 30 20 31 30 30 30 20  35 20 31 20 31 30 30 30  0 1000 5 1 1000
+030: 20 31 30 30 20 30 20 32  30 20 31 20 35 37 20 32  100 0 20 1 57 2
+040: 20 30 20 34 37 20 30 20  32 20 35 30 20 36 35 20  0 47 0 2 50 65
+050: 30 20 30 20 30 20 32 38  36 20 33 32 36 20 31 20 0 0 0 286 326 1
+060: 31 31 30 20 31 20 31 35  20 34 20 30 20 30 20 30 110 1 15 4 0 0 0
+070: 20 36 39 38 20 30 20 0f  5d                       698 0 .]
+Assert inter-processor interrupt.
+IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+IMAGE Task state changed from 'Save State' (5) to 'Uninitialised' (0)
+
+FatFS task sending event 0x0a06. Tx data = 0x00000000
+
+IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+Deferring event 0x070e
+
+IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00001662
+Inter-processor interrupt released (message read).
+I2C transmission complete.
+Dropping event 0x070e: the Sleep message was read
+IF task ready to sleep.
+DEBUG: ledFlashDisable()
+HM0360 MD sensitivity 2
+Preparing HM0360 for MD:   HM0360 Motion Detection on! 1000ms frame interval, sensitivity 2, wake threshold 4 cells
+   Interval of 1000ms gives sleep count = 0x8030
+   Changing mode from 0 to 2 with nFrames=1, sleepTime=1000 sleepCount = 0x8030
+ No LED flashes.
+RTC correction -45604 ppm
+>>> Entering DPD at 2024:01:01 00:00:07
+
+No RTC wake: RTC kept running, alarm off
+
+

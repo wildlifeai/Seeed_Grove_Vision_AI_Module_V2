@@ -122,6 +122,13 @@ Verified on the bench (details and serial evidence in
   31 Oct 2026 it is written at every sleep, card or not; before that, a `setop` with no card was
   lost after one sleep (a `setop 7 300` timelapse stopped at the first wake). When a card goes back
   in, its CONFIG.TXT overrides the record, so a change made with the card out is lost.
+* **"SD card missing" can be a card with too little supply** (5 Dec 2026). When the card does not
+  answer, MISO (PB3) reads low, so the driver takes 0x00 as the CMD0 reply and prints `Card Ready`,
+  then `Failed error = 3` after about 700 ms. An empty slot gives the same log and selftest bit 11.
+  The 3 Dec field fault was a cell fitted backwards (pack about 3 V; the card needs 2.7 V, so it
+  drops out first). Check the battery before blaming the card. Background:
+  `2026-12-03_fileTransferFix/CLAUDE_sd_card_fault.md`; #316 will improve the message, #315 and
+  ww-hardware #101 cover the low battery.
 * **The periodic AE light check only runs if something consumes it.**
   `aeCheckRequired = lightSensor_isRequired()`, which is true when the flash mode is
   `FLASH_MODE_AE` (**op34**, not op13) or automatic camera switching (op26) is on. With

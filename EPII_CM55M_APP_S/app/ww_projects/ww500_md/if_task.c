@@ -213,6 +213,7 @@ static void missingMasterExpired(xTimerHandle pxTimer);
 //static void deferPA0Pulse(uint32_t pulseWidth);
 
 static void sendI2CMessage(uint8_t * data, aiProcessor_msg_type_t messageType, uint16_t length);
+static aiProcessor_msg_type_t cliStringType(APP_MSG_T msg);
 static void reportReadyToSleep(const char *why);
 static void deferEvent(APP_MSG_T rxMessage, const char *when);
 static void discardEvent(APP_MSG_T msg, const char *why);
@@ -978,8 +979,8 @@ static void i2ccomm_write_enable(uint8_t * message, aiProcessor_msg_type_t messa
     );
 
     // if it's s atring then print it (it will be null-terminated)
-    if (messageType == AI_PROCESSOR_MSG_RX_STRING) {
-    	dbg_evt_iics_cmd(" '%s'\n", (char *) message);
+    if ((messageType == AI_PROCESSOR_MSG_RX_STRING) || (messageType == AI_PROCESSOR_MSG_RX_EVENT)) {
+    	dbg_evt_iics_cmd(" '%s' (type %d)\n", (char *) message, (int) messageType);
     }
     else {
     	dbg_evt_iics_cmd("\n");
@@ -1033,7 +1034,7 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 	event = rxMessage.msg_event;
 	data = rxMessage.msg_data;
 
-	length = rxMessage.msg_parameter;
+	length = rxMessage.msg_parameter & ~IFTASK_LINE_IS_EVENT;
 	if (length > WW130_MAX_PAYLOAD_SIZE) {
 		length = WW130_MAX_PAYLOAD_SIZE;
 	}
@@ -1075,9 +1076,9 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 
 	case APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE:
 	case APP_MSG_IFTASK_I2CCOMM_CLI_STRING_CONTINUES:
-		// Here if there are several lines from the CLI response
-		// AI_PROCESSOR_MSG_RX_STRING means the WW130 will see a "receive string" message
-		sendI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_STRING, (uint16_t) length);
+		// Here if there are several lines from the CLI response, or a reply deferred while our own message was unread.
+		// The last line is the reply (type 4), earlier ones type 12 (#314)
+		sendI2CMessage((uint8_t *) data, cliStringType(rxMessage), (uint16_t) length);
 		if_task_state = APP_IF_STATE_I2C_TX;
 		break;
 
@@ -1095,7 +1096,8 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 		// Here when this processor initiates communications with MKL62BA.
 		// This shares APP_IF_STATE_I2C_TX with MKL62BA-initiated exchanges rather
 		// than using a dedicated "slave-initiated" state - see if_task.h for why.
-		sendI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_STRING, (uint16_t) length);
+		// Unprompted, even when it follows a command (its reply has gone already): type 12 (#314)
+		sendI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_EVENT, (uint16_t) length);
 		if_task_state = APP_IF_STATE_I2C_TX;
 		break;
 
@@ -1121,7 +1123,7 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 
 		// The first message after a boot: it also finds out whether the BLE processor is there (see BLE_PROBE_TIME)
 		bleProbePending = true;
-		sendI2CMessage((uint8_t *) message, AI_PROCESSOR_MSG_RX_STRING, strlen(message) );
+		sendI2CMessage((uint8_t *) message, AI_PROCESSOR_MSG_RX_EVENT, strlen(message) );	// unprompted (#314)
 		if_task_state = APP_IF_STATE_I2C_TX;
 		break;
 
@@ -1146,7 +1148,7 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 			snprintf(&message[next], sizeof(message) - next, "%d ", fatfs_getOperationalParameter(i));
 		}
 
-		sendI2CMessage((uint8_t *) message, AI_PROCESSOR_MSG_RX_STRING, strlen(message) );
+		sendI2CMessage((uint8_t *) message, AI_PROCESSOR_MSG_RX_EVENT, strlen(message) );	// unprompted (#314)
 		if_task_state = APP_IF_STATE_I2C_TX;
 
 		break;
@@ -1160,7 +1162,7 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 			break;
 		}
 		snprintf(message, sizeof(message), "selfTest %04x", selfTest_getReplyBits());
-		sendI2CMessage((uint8_t *) message, AI_PROCESSOR_MSG_RX_STRING, strlen(message) );
+		sendI2CMessage((uint8_t *) message, AI_PROCESSOR_MSG_RX_EVENT, strlen(message) );	// unprompted (#314)
 		if_task_state = APP_IF_STATE_I2C_TX;
 		break;
 
@@ -1217,16 +1219,15 @@ static APP_MSG_DEST_T  handleEventForStateI2CRx(APP_MSG_T rxMessage) {
 
 	event = rxMessage.msg_event;
 	data = rxMessage.msg_data;
-	length = rxMessage.msg_parameter;
+	length = rxMessage.msg_parameter & ~IFTASK_LINE_IS_EVENT;
 	if (length > WW130_MAX_PAYLOAD_SIZE) {
 		length = WW130_MAX_PAYLOAD_SIZE;
 	}
 
 	switch (event) {
 	case APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE:
-		// Return this string to the WW130
-		// AI_PROCESSOR_MSG_RX_STRING means the WW130 will see a "receive string" message
-		sendI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_STRING, (uint16_t) length);
+		// Return this string to the BLE processor: the reply (type 4), or type 12 if more lines follow (#314)
+		sendI2CMessage((uint8_t *) data, cliStringType(rxMessage), (uint16_t) length);
 		if_task_state = APP_IF_STATE_I2C_TX;
 		// The WW130 should read the message then we will get a APP_MSG_IFTASK_I2CCOMM_TX event
 		// Then a call to evt_i2ccomm_tx_cb() which releases the semaphore
@@ -1841,6 +1842,23 @@ static const char * taskStateName(eTaskState state) {
 	case eDeleted:		return "Deleted";
 	default:			return "Invalid";
 	}
+}
+
+/**
+ * The message type for a line of a command's output (#314, ww-hardware #99)
+ *
+ * The last line is the reply, AI_PROCESSOR_MSG_RX_STRING (4). A line with more to follow, or one sent after the
+ * reply, is AI_PROCESSOR_MSG_RX_EVENT (12), so the BLE processor ends the command only on the reply. The CLI task
+ * marks those lines with IFTASK_LINE_IS_EVENT in msg_parameter.
+ *
+ * @param msg - an APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE or _CONTINUES message
+ * @return the message type to send it with
+ */
+static aiProcessor_msg_type_t cliStringType(APP_MSG_T msg) {
+	if ((msg.msg_parameter & IFTASK_LINE_IS_EVENT) != 0) {
+		return AI_PROCESSOR_MSG_RX_EVENT;
+	}
+	return AI_PROCESSOR_MSG_RX_STRING;
 }
 
 /**

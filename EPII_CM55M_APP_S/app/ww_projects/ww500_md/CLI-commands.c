@@ -3309,6 +3309,12 @@ static void processCommand(char *rxString) {
 			strcpy(cliOutBuffer, "Unrecognised");
 		}
 
+		// The last line of a string reply is what ends the command for the BLE processor and the app (#314,
+		// ww-hardware #98): never send it empty, which may not show in the app
+		if ((binaryLength < 0) && (xMore == pdFALSE) && (cliOutBuffer[0] == '\0')) {
+			strcpy(cliOutBuffer, "OK");
+		}
+
 		// Send back to MKL62BA - msg_data is the string
 		send_msg.msg_data = (uint32_t)cliOutBuffer;
 
@@ -3336,6 +3342,12 @@ static void processCommand(char *rxString) {
 				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE);
 				send_msg.msg_event = APP_MSG_IFTASK_I2CCOMM_CLI_STRING_CONTINUES;
 			}
+		}
+
+		if ((binaryLength < 0) && (xMore != pdFALSE)) {
+			// More lines of this command's output follow: the IF task sends this one as type 12, and only the last
+			// as the reply, type 4 (#314)
+			send_msg.msg_parameter |= IFTASK_LINE_IS_EVENT;
 		}
 
 		if (xQueueSend(xIfTaskQueue, (void *)&send_msg, __QueueSendTicksToWait) != pdTRUE) {
@@ -3509,7 +3521,8 @@ static void vCmdLineTask(void *pvParameters) {
 				// Wait till previous I2C comms transmission is done.
 				// xSemaphoreTake(xI2CTxSemaphore, portMAX_DELAY);
 				send_msg.msg_data = (uint32_t)cliOutBuffer;
-				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE);
+				// The command replied "About to ..." already: this line is extra, type 12 (#314)
+				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE) | IFTASK_LINE_IS_EVENT;
 				send_msg.msg_event = APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE;
 				if (xQueueSend(xIfTaskQueue, (void *)&send_msg, __QueueSendTicksToWait) != pdTRUE)
 				{
@@ -3546,7 +3559,8 @@ static void vCmdLineTask(void *pvParameters) {
 				// Wait till previous I2C comms transmission is done.
 				// xSemaphoreTake(xI2CTxSemaphore, portMAX_DELAY);
 				send_msg.msg_data = (uint32_t)cliOutBuffer;
-				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE);
+				// The command replied "About to ..." already: this line is extra, type 12 (#314)
+				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE) | IFTASK_LINE_IS_EVENT;
 				send_msg.msg_event = APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE;
 				if (xQueueSend(xIfTaskQueue, (void *)&send_msg, __QueueSendTicksToWait) != pdTRUE)
 				{

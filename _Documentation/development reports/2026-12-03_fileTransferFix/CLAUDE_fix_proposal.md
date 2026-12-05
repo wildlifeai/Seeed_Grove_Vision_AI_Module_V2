@@ -178,7 +178,6 @@ the SD card.
 | HM0360, after `switchslot` | 19:35:20 | 20:20:00 | `Inactivity period set at 5000ms`, `Inactive for 5000ms` |
 
 Warm boots use op 8 (1000 ms), as before. A first RP3 build (19:34:23) still showed 1000 ms on a cold boot
-([logs/RP3.txt](logs/RP3.txt)): a stale build, cured by rebuilding after `make clean`. `logs/HM0360.txt` is a copy of
-the same RP3 log, not an HM0360 one.
+([logs/RP3.txt](logs/RP3.txt)): a stale build, cured by rebuilding after `make clean`.
 
 Not benched: the full Update software flow, which needs a server build containing this change.

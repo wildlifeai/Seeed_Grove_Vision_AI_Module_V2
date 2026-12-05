@@ -90,7 +90,11 @@ typedef enum
 
 /**
  * List of messages types used for messages between the BLE prcessor and the AI processor.
- * IMPORTANT: Both processors must use the same list, in the same sequence!
+ * IMPORTANT: Both processors must use the same list, in the same sequence! (ww-hardware aiProcessor.h)
+ *
+ * Strings to the BLE processor (#314, ww-hardware #99): each command gets exactly one reply line, sent as
+ * AI_PROCESSOR_MSG_RX_STRING (4). Everything else is AI_PROCESSOR_MSG_RX_EVENT (12): lines nobody asked for, and
+ * every line of a command's output except the last. The type follows why a line is sent, not its text.
  */
 typedef enum {
     AI_PROCESSOR_MSG_NONE,           // 0
@@ -104,12 +108,19 @@ typedef enum {
     AI_PROCESSOR_MSG_FILE_START,     // 7  — begin file transfer (app → nRF52832 → HX6538)
     AI_PROCESSOR_MSG_FILE_DATA,      // 8  — file data chunk
     AI_PROCESSOR_MSG_FILE_END,       // 9  — end of file, carries CRC16-CCITT
-    AI_PROCESSOR_MSG_FILE_ACK,       // 10 — acknowledgement (HX6538 → nRF52832)
-    AI_PROCESSOR_MSG_FILE_ERROR,     // 11 — error (HX6538 → nRF52832)
+    AI_PROCESSOR_MSG_FILE_LOOPBACK,  // 10 - app to BLE processor only, echoed back over BLE; never on I2C
+    AI_PROCESSOR_MSG_RESERVED_11,    // 11 - unused, never reuse (was FILE_ERROR: errors are "ftx err <n>" strings)
+    AI_PROCESSOR_MSG_RX_EVENT,       // 12 - AI to BLE processor: an unprompted line (#314, ww-hardware #99)
 
     // This is used just to check on the end of the list
     AI_PROCESSOR_MSG_END
 } aiProcessor_msg_type_t;
+
+// Set in msg_parameter of APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE/_CONTINUES when the line is not the command's
+// reply, so the IF task sends it as AI_PROCESSOR_MSG_RX_EVENT: more lines of the output follow, or the reply has
+// already gone ('writefile', 'readfile'). Clear on the reply itself, the last line (AI_PROCESSOR_MSG_RX_STRING).
+// The rest of msg_parameter is the length.
+#define IFTASK_LINE_IS_EVENT	0x80000000u
 
 
 // Declare strings for each of these states. Values are in if_task.c

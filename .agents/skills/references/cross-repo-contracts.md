@@ -31,6 +31,14 @@ contract, and land the change with the consumers in view.
   processor releases it when the read completes, and keeps it high at least 20 ms before the next.
   The BLE processor reads on the low. It replaced a pulse read on the rising edge. Update the AI
   processor first, then the BLE processor.
+* **A reply is message type 4, everything else type 12** (#314, ww-hardware #99, 5 Dec 2026;
+  the contract's home is ww-hardware #99, owned by the BLE processor's side). Each command gets
+  exactly one type 4 line, its reply: for a command with several lines of output, the last. Every
+  other line is type 12 (`AI_PROCESSOR_MSG_RX_EVENT`): `Wake`, `Motion`, `Timer`, `Sleep`, the final
+  `selfTest`, every `sendMsgToMaster()` line, each line of output before the last, and any line after
+  the reply. The type follows why a line is sent, not its text. Values 10 and 11 are unused on I2C
+  and 11 is never reused; the enum is the same in `if_task.h` and ww-hardware's `aiProcessor.h`. A
+  command that writes nothing replies `OK`. Both processors' firmware is updated together.
 * **EXIF `DateTimeOriginal` and `CreateDate` can be absent** (#295, 27 Nov 2026): left out when
   the photo time is before 2026, whatever its source (an RTC restarted at 2024 after a reset, or a
   wrong `setutc`). Agreed by Victor; the website stores such a photo with no date. The file name

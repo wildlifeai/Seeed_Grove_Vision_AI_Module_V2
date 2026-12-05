@@ -264,6 +264,22 @@ As mentioned above, messages from the AI processor  are largely:
 * Messages mainly intended for the BLE processor - in particular "Sleep" and "Wake" messages that indicate when the AI processor
 enters and leaves DPD mode.
 
+Since #314 (ww-hardware #99, 5 Dec 2026) the message type byte tells the BLE processor which is which:
+
+* **Type 4 (`AI_PROCESSOR_MSG_RX_STRING`) is the reply to a command, and nothing else.** Each command gets exactly
+  one: for a command with several lines of output (`dir`, `help`, `type`), the last line. The `ftx ack` and
+  `ftx err` lines are the replies to the file transfer messages. A command that writes nothing replies `OK`.
+* **Type 12 (`AI_PROCESSOR_MSG_RX_EVENT`) is every other line**: `Wake`, `Motion`, `Timer`, `Sleep`, the final
+  `selfTest`, everything sent with `sendMsgToMaster()` (`NN+`, `NN-`, `Captured ...` and the telemetry), each line
+  of a command's output before the last, and any line sent after the reply (`writefile`, `readfile`).
+* The type follows why a line is sent, not its text: `selfTest <bits>` is type 4 as the reply to `selftest`, and
+  type 12 as the unprompted final self-test.
+* Binary data (`txfile` packets) is type 6, as before.
+
+In the CLI task, a line that is not the reply carries `IFTASK_LINE_IS_EVENT` in its message to the IF task, which
+then sends it as type 12. The console log shows the type after each string sent, for example
+`Sending 31 bytes: ... 'Wake 2026-12-04T21:31:16Z' (type 12)`.
+
 When the the AI processor has a message to send, it prepares data for the outgoing I2C system, and signals
 the BLE processor on `/IP_INT`. The BLE processor, as the I2C master, then reads the data from the AI processor.
 

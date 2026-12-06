@@ -8,7 +8,7 @@
 ## Status
 
 **Closed 6 December 2026.** Cause confirmed, fixed in two changes in `if_task.c`, proved on the bench with a test
-hook that forces the overlap (runs 3 and 4), and checked on both images without it (runs 5 and 6).
+hook that forces the overlap (runs 3 and 4), and checked on both images without it (runs 5 and 6). [PR #320](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/pull/320).
 
 ## In short
 
@@ -34,7 +34,7 @@ Branch `261206_AILight`, from `261205_unpromptedMsgType` at `6ff97e1b` (#314 and
 
 | Document | What it is | State |
 |---|---|---|
-| [#318](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/318) | The issue: symptoms, console extract, proposed cause and fixes, bench check | Closes with the PR |
+| [#318](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/318) | The issue: symptoms, console extract, proposed cause and fixes, bench check | Closes with [PR #320](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/pull/320) |
 | [logs/](logs) | Both processors' consoles for bench runs 1 to 6 (`aiN.txt`, `bleN.txt`) | 6 Dec |
 
 ## Cause confirmed, and the change (6 Dec)
@@ -112,4 +112,4 @@ The hook was removed after run 4.
 
 | Item | Issue | State |
 |---|---|---|
-| A command held at wake-up loses the next message to the BLE processor | [#318](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/318) | Fixed, closes with the PR |
+| A command held at wake-up loses the next message to the BLE processor | [#318](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/318) | Fixed, closes with [PR #320](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/pull/320) |

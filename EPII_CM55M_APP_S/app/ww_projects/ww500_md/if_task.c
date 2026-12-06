@@ -213,10 +213,12 @@ static void missingMasterExpired(xTimerHandle pxTimer);
 //static void deferPA0Pulse(uint32_t pulseWidth);
 
 static void sendI2CMessage(uint8_t * data, aiProcessor_msg_type_t messageType, uint16_t length);
+static void sendLockedI2CMessage(uint8_t * data, aiProcessor_msg_type_t messageType, uint16_t length);
 static aiProcessor_msg_type_t cliStringType(APP_MSG_T msg);
 static void reportReadyToSleep(const char *why);
 static void deferEvent(APP_MSG_T rxMessage, const char *when);
 static void discardEvent(APP_MSG_T msg, const char *why);
+static bool eventHoldsI2cTx(APP_MSG_EVENT_E event);
 static void dropDeferredInactivity(void);
 static void discardDeferredEvents(const char *why);
 static void checkStuck(void);
@@ -285,6 +287,12 @@ static const char * i2cTxTaker = "none";
 static TickType_t i2cTxTakeTick = 0;
 static const char * i2cTxGiver = "start-up";
 static TickType_t i2cTxGiveTick = 0;
+
+// True while the message in flight was sent by a task that took xI2CTxSemaphore (a CLI reply, a sendMsgToMaster()
+// line), so i2cTransmissionComplete() gives it back. False for the IF task's own messages (Wake, Sleep, the final
+// selfTest, ftx replies), which never took it: giving it then released the lock of a line still waiting in the
+// deferred queue, and the next line overwrote its buffer (#318)
+static bool txHoldsLock = false;
 
 // The last command from the BLE processor, and when it arrived, for the stuck summary
 static char lastBleCommand[LAST_COMMAND_LEN] = "none";
@@ -576,6 +584,13 @@ static void i2csErrorEvent(void *param) {
 static void i2cTransmissionComplete(const char * who) {
 
 	dbg_evt_iics_cmd("I2C transmission complete.\n");
+
+	if (!txHoldsLock) {
+		// The IF task's own message: it did not take xI2CTxSemaphore, so must not give it. Another task may hold it
+		// for a line that waits in the deferred queue (#318)
+		return;
+	}
+	txHoldsLock = false;
 
 	if (simSkipGive) {
 		// 'simfault sem': lose the semaphore, as in the field hang of 2 Dec 2026
@@ -1078,7 +1093,7 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 	case APP_MSG_IFTASK_I2CCOMM_CLI_STRING_CONTINUES:
 		// Here if there are several lines from the CLI response, or a reply deferred while our own message was unread.
 		// The last line is the reply (type 4), earlier ones type 12 (#314)
-		sendI2CMessage((uint8_t *) data, cliStringType(rxMessage), (uint16_t) length);
+		sendLockedI2CMessage((uint8_t *) data, cliStringType(rxMessage), (uint16_t) length);
 		if_task_state = APP_IF_STATE_I2C_TX;
 		break;
 
@@ -1087,7 +1102,7 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 	case APP_MSG_IFTASK_I2CCOMM_CLI_BINARY_CONTINUES:
 		// Return this binary data to the BLE processor
 		// AI_PROCESSOR_MSG_RX_BINARY means the BLE processor will see a "receive binary" message
-		sendI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_BINARY, (uint16_t) length);
+		sendLockedI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_BINARY, (uint16_t) length);
 		if_task_state = APP_IF_STATE_I2C_TX;
 		break;
 
@@ -1097,7 +1112,7 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 		// This shares APP_IF_STATE_I2C_TX with MKL62BA-initiated exchanges rather
 		// than using a dedicated "slave-initiated" state - see if_task.h for why.
 		// Unprompted, even when it follows a command (its reply has gone already): type 12 (#314)
-		sendI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_EVENT, (uint16_t) length);
+		sendLockedI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_EVENT, (uint16_t) length);
 		if_task_state = APP_IF_STATE_I2C_TX;
 		break;
 
@@ -1227,7 +1242,7 @@ static APP_MSG_DEST_T  handleEventForStateI2CRx(APP_MSG_T rxMessage) {
 	switch (event) {
 	case APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE:
 		// Return this string to the BLE processor: the reply (type 4), or type 12 if more lines follow (#314)
-		sendI2CMessage((uint8_t *) data, cliStringType(rxMessage), (uint16_t) length);
+		sendLockedI2CMessage((uint8_t *) data, cliStringType(rxMessage), (uint16_t) length);
 		if_task_state = APP_IF_STATE_I2C_TX;
 		// The WW130 should read the message then we will get a APP_MSG_IFTASK_I2CCOMM_TX event
 		// Then a call to evt_i2ccomm_tx_cb() which releases the semaphore
@@ -1236,7 +1251,7 @@ static APP_MSG_DEST_T  handleEventForStateI2CRx(APP_MSG_T rxMessage) {
 	case APP_MSG_IFTASK_I2CCOMM_CLI_BINARY_RESPONSE:
 		// Return this binary data to the WW130
 		// AI_PROCESSOR_MSG_RX_BINARY means the WW130 will see a "receive binary" message
-		sendI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_BINARY, (uint16_t) length);
+		sendLockedI2CMessage((uint8_t *) data, AI_PROCESSOR_MSG_RX_BINARY, (uint16_t) length);
 		if_task_state = APP_IF_STATE_I2C_TX;
 		break;
 
@@ -1712,10 +1727,21 @@ static void discardEvent(APP_MSG_T msg, const char *why) {
 	xprintf("Dropping event 0x%04x: %s\n", event, why);
 	XP_WHITE;
 
-	if ((event == APP_MSG_IFTASK_MSG_TO_MASTER) ||
-			((event >= APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE) && (event <= APP_MSG_IFTASK_I2CCOMM_CLI_BINARY_CONTINUES))) {
+	if (eventHoldsI2cTx(event)) {
 		ifTask_giveI2cTx("IF task: event discarded");
 	}
+}
+
+/**
+ * Whether an event is a message to the BLE processor whose sender took xI2CTxSemaphore: a sendMsgToMaster() line or
+ * a CLI response. The sender's buffer stays in use, and the semaphore taken, until the message has been read.
+ *
+ * @param event - the event
+ * @return true if the sender holds xI2CTxSemaphore
+ */
+static bool eventHoldsI2cTx(APP_MSG_EVENT_E event) {
+	return (event == APP_MSG_IFTASK_MSG_TO_MASTER) ||
+			((event >= APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE) && (event <= APP_MSG_IFTASK_I2CCOMM_CLI_BINARY_CONTINUES));
 }
 
 /**
@@ -1879,6 +1905,8 @@ static aiProcessor_msg_type_t cliStringType(APP_MSG_T msg) {
 static void sendI2CMessage(uint8_t * data, aiProcessor_msg_type_t messageType, uint16_t payloadLength) {
 	TickType_t sinceRelease;
 
+	txHoldsLock = false;	// sendLockedI2CMessage() sets it again (#318)
+
 	// Quiet for a download packet, verbose again for the string that ends the download (or any other message)
 	binaryTxActive = (messageType == AI_PROCESSOR_MSG_RX_BINARY);
 
@@ -1905,6 +1933,22 @@ static void sendI2CMessage(uint8_t * data, aiProcessor_msg_type_t messageType, u
 	interprocessor_interrupt_assert();	// Low: a message is waiting. Held until the BLE processor reads it.
 }
 
+/**
+ * Sends an I2C message to the BLE processor for a task that took xI2CTxSemaphore: a CLI reply or a sendMsgToMaster()
+ * line. i2cTransmissionComplete() gives the semaphore back when the message has been read (or not read).
+ *
+ * The IF task's own messages use sendI2CMessage(), so that their end does not give back a semaphore held by a line
+ * that is still waiting to be sent (#318).
+ *
+ * @param data - the message payload
+ * @param messageType - the message type, sent in the header
+ * @param payloadLength - the number of bytes in data
+ */
+static void sendLockedI2CMessage(uint8_t * data, aiProcessor_msg_type_t messageType, uint16_t payloadLength) {
+	sendI2CMessage(data, messageType, payloadLength);
+	txHoldsLock = true;
+}
+
 /********************************** FreeRTOS Task  *************************************/
 
 /**
@@ -1920,6 +1964,7 @@ static void vIfTask(void *pvParameters) {
 	const char * eventString;
 	APP_MSG_EVENT_E event;
 	uint32_t rxData;
+	BaseType_t qResult;
 
 	// One-off initialisation here...
 
@@ -2081,12 +2126,22 @@ static void vIfTask(void *pvParameters) {
 						ifTaskStateString[if_task_state], if_task_state);
 			}
 
-			// The processing functions might want us to execute a deferred message when we return to IDLE. The oldest
-			// first, one at a time, as it may start a new exchange.
+			// The processing functions might want us to execute a deferred message when we return to IDLE. One at a
+			// time, as it may start a new exchange. The oldest message whose sender holds xI2CTxSemaphore first, as a
+			// command from the BLE processor replayed ahead of it would wait for that semaphore to reply (#318); then
+			// the oldest event.
 			if ((if_task_state == APP_IF_STATE_IDLE) && (deferredCount > 0)) {
-				sendMsg = deferredEvents[0];
+				uint8_t next = 0;
+
+				for (uint8_t i = 0; i < deferredCount; i++) {
+					if (eventHoldsI2cTx(deferredEvents[i].msg_event)) {
+						next = i;
+						break;
+					}
+				}
+				sendMsg = deferredEvents[next];
 				deferredCount--;
-				memmove(&deferredEvents[0], &deferredEvents[1], deferredCount * sizeof(APP_MSG_T));
+				memmove(&deferredEvents[next], &deferredEvents[next + 1], (deferredCount - next) * sizeof(APP_MSG_T));
 				event = sendMsg.msg_event;
 				XP_BROWN;
 				xprintf("Issuing deferred event 0x%04x", event);
@@ -2098,7 +2153,17 @@ static void vIfTask(void *pvParameters) {
 				else {
 					xprintf("\n");
 				}
-				if(xQueueSend( xIfTaskQueue , (void *) &sendMsg , __QueueSendTicksToWait) != pdTRUE) {
+				// A message whose sender holds xI2CTxSemaphore goes to the front, so that a command from the BLE processor
+				// already in the queue cannot get ahead of it: in I2C_RX the message would be dropped, as the command's
+				// reply needs the semaphore (#318). Anything else to the back, as before: 'Inactivity' must not get
+				// ahead of a command, or "Sleep" goes first and the command is lost.
+				if (eventHoldsI2cTx(event)) {
+					qResult = xQueueSendToFront(xIfTaskQueue, (void *) &sendMsg, __QueueSendTicksToWait);
+				}
+				else {
+					qResult = xQueueSend(xIfTaskQueue, (void *) &sendMsg, __QueueSendTicksToWait);
+				}
+				if (qResult != pdTRUE) {
 					xprintf("IFTask sending event 0x%x failed\r\n", sendMsg.msg_event);
 				}
 				else {

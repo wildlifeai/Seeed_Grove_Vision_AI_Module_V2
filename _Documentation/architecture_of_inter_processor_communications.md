@@ -303,6 +303,16 @@ While a message waits, events the IF task can't handle yet are deferred (a queue
 and replayed in IDLE. A deferred `Inactivity` is dropped when the BLE processor reads a message, and
 anything deferred is dropped once `Sleep` has gone.
 
+A task that sends to the BLE processor (the CLI task's replies, `sendMsgToMaster()`) takes the I2C TX
+semaphore (``ifTask_takeI2cTx()``) before it fills its buffer, and the IF task gives it back when that
+message has been read. The IF task's own messages (`Wake`, `Sleep`, the final `selfTest`, `ftx` replies)
+neither take nor give it (``sendI2CMessage()`` against ``sendLockedI2CMessage()``): giving it then would free a
+buffer whose line still waits in the deferred queue, and the next line would overwrite it (#318).
+A deferred message that holds the semaphore is replayed before other deferred events, and to the front of the
+IF task's queue: a command from the BLE processor that got ahead of it would need the semaphore for its reply,
+and in I2C RX the message would be dropped. A `sendMsgToMaster()` line that arrives in I2C RX is still dropped
+(the semaphore given back), for the same reason.
+
 `/IP_INT` (PB11) is set up, pulled up, at the start of `app_main()` (``ifTask_ipIntInit()``): PB11 resets
 with a weak pull-down. At the time of writing any message is sent to the smart phone app, 
 and the messageType byte indicates either that the payload contains a string (terminated by '\0') or binary data. 

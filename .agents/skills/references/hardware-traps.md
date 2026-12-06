@@ -81,6 +81,14 @@ Verified on the bench (details and serial evidence in
   Read that file first on a camera back from the field. Take and give the semaphore only through
   `ifTask_takeI2cTx()` / `ifTask_giveI2cTx()`, and give it back on every path that drops a message.
   `simfault` reproduces it on the bench.
+* **Only a message sent for a task that took the I2C TX semaphore gives it back** (#318, 6 Dec 2026).
+  The IF task's own sends (`Wake`, `Sleep`, final `selfTest`, `ftx`) use `sendI2CMessage()`; a CLI
+  reply or `sendMsgToMaster()` line uses `sendLockedI2CMessage()`. Giving after an own send freed the
+  lock of a line still deferred, so the next line overwrote `msgToMasterTx`: lines arrived with one
+  message's length and the next one's text (`AI light` lost its result after a wake). And a deferred
+  lock-holding message replays first and to the front of the queue (`eventHoldsI2cTx()`): replayed to
+  the back, a queued BLE command got ahead and the line was dropped in I2C RX. Timing at wake rarely
+  shows either fault on the bench; force the overlap with a temporary hook (thread 2026-12-06_AILight).
 * **`capture` and `light` are refused between a cold boot and the first sleep** (13 Oct 2026):
   `Error: no captures until after the first sleep.` A cold boot follows power-on, RESET,
   `reset`, `switchslot` and a firmware update. To capture from a script: let the board sleep

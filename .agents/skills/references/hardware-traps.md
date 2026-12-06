@@ -15,7 +15,10 @@ Verified on the bench (details and serial evidence in
   auto-switch): they execute at the next sleep and the following boot classifies as a
   **cold** boot (PMU wakeup registers read zero). A `setop 8` does not shorten an
   inactivity countdown already running, so after raising op 8 for a session, follow the
-  reboot command with `dpd` or wait out the old period.
+  reboot command with `dpd` or wait out the old period. A cold boot ignores op 8 and sleeps
+  after `INACTIVITYTIMEOUTCB` (5 s, 1 s before #305), so raising op 8 does not keep the
+  AI processor awake after a reset: the app's Update software resets between its two images
+  and lost the second to this (3 Dec 2026, `2026-12-03_fileTransferFix`).
 * **Any character typed on the console keeps the AI processor awake for 60 s**, whatever
   op8 says (`CLI-commands.c`, every RX char sets `INACTIVITYTIMEOUTCLI`). So a tool that
   types at the device (e.g. `live_view.py`) holds it awake, and `setop 8` cannot make it
@@ -68,6 +71,24 @@ Verified on the bench (details and serial evidence in
   printing `ASSERT failed: <file>:<line>` first (`assert` forces one). Both need a **clean
   build** after `FreeRTOSConfig.h` or `WW_ASSERT_RESETS` changes, as the kernel is compiled with
   them.
+* **A hung AI processor can stay awake for ever with the watchdog still fed** (2 Dec 2026,
+  `2026-12-02_errorRecovery`). If a message to the BLE processor loses the I2C TX semaphore, the CLI
+  task blocks on its next reply, the IF task waits in I2C RX, and 'Inactivity' is deferred every
+  period: no sleep, no console input, and the BLE processor reports "not responding" while pulsing
+  WAKE, which an awake AI processor ignores. Only `reset` on the BLE processor (its boot pulses /RST)
+  or a power cycle ends it. The CLI now waits at most 6 s, and a stuck IF task (out of IDLE 30 s with
+  'Inactivity' arriving) prints `**** IF task stuck ****` and writes a row to `/MANIFEST/ERRORS.CSV`.
+  Read that file first on a camera back from the field. Take and give the semaphore only through
+  `ifTask_takeI2cTx()` / `ifTask_giveI2cTx()`, and give it back on every path that drops a message.
+  `simfault` reproduces it on the bench.
+* **Only a message sent for a task that took the I2C TX semaphore gives it back** (#318, 6 Dec 2026).
+  The IF task's own sends (`Wake`, `Sleep`, final `selfTest`, `ftx`) use `sendI2CMessage()`; a CLI
+  reply or `sendMsgToMaster()` line uses `sendLockedI2CMessage()`. Giving after an own send freed the
+  lock of a line still deferred, so the next line overwrote `msgToMasterTx`: lines arrived with one
+  message's length and the next one's text (`AI light` lost its result after a wake). And a deferred
+  lock-holding message replays first and to the front of the queue (`eventHoldsI2cTx()`): replayed to
+  the back, a queued BLE command got ahead and the line was dropped in I2C RX. Timing at wake rarely
+  shows either fault on the bench; force the overlap with a temporary hook (thread 2026-12-06_AILight).
 * **`capture` and `light` are refused between a cold boot and the first sleep** (13 Oct 2026):
   `Error: no captures until after the first sleep.` A cold boot follows power-on, RESET,
   `reset`, `switchslot` and a firmware update. To capture from a script: let the board sleep
@@ -109,6 +130,13 @@ Verified on the bench (details and serial evidence in
   31 Oct 2026 it is written at every sleep, card or not; before that, a `setop` with no card was
   lost after one sleep (a `setop 7 300` timelapse stopped at the first wake). When a card goes back
   in, its CONFIG.TXT overrides the record, so a change made with the card out is lost.
+* **"SD card missing" can be a card with too little supply** (5 Dec 2026). When the card does not
+  answer, MISO (PB3) reads low, so the driver takes 0x00 as the CMD0 reply and prints `Card Ready`,
+  then `Failed error = 3` after about 700 ms. An empty slot gives the same log and selftest bit 11.
+  The 3 Dec field fault was a cell fitted backwards (pack about 3 V; the card needs 2.7 V, so it
+  drops out first). Check the battery before blaming the card. Background:
+  `2026-12-03_fileTransferFix/CLAUDE_sd_card_fault.md`; #316 will improve the message, #315 and
+  ww-hardware #101 cover the low battery.
 * **The periodic AE light check only runs if something consumes it.**
   `aeCheckRequired = lightSensor_isRequired()`, which is true when the flash mode is
   `FLASH_MODE_AE` (**op34**, not op13) or automatic camera switching (op26) is on. With

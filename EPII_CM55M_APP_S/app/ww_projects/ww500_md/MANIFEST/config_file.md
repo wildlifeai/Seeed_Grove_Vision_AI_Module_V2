@@ -1,5 +1,5 @@
 # Description of the CONFIG.TXT File
-#### CGP - 25 April 2026 (updated 8 July 2026: parameters 21-28, immediate persistence; updated 11 July 2026: parameters 29-31 - RP camera auto-exposure and white-balance mode; updated 4 September 2026: parameters 32-36 - ALWAYS_ON/TIME_OF_DAY flash modes, OP_PARAMETER_AE_CHECK_INTERVAL renamed to OP_PARAMETER_FLASH_EVALUATE_INTERVAL; updated 24 October 2026: parameter 33 is now OP_PARAMETER_MD_BLOCK_THRESHOLD, parameter 17 no longer has an 'off' value, parameter 11 maximum noted; updated 25 October 2026: parameter 22 default back to 5, CONFIG.TXT made to match the firmware defaults; updated 28 October 2026: parameters 37-38, RP camera AE state; this is now the canonical copy - see note at the end)
+#### CGP - 25 April 2026 (updated 8 July 2026: parameters 21-28, immediate persistence; updated 11 July 2026: parameters 29-31 - RP camera auto-exposure and white-balance mode; updated 4 September 2026: parameters 32-36 - ALWAYS_ON/TIME_OF_DAY flash modes, OP_PARAMETER_AE_CHECK_INTERVAL renamed to OP_PARAMETER_FLASH_EVALUATE_INTERVAL; updated 24 October 2026: parameter 33 is now OP_PARAMETER_MD_BLOCK_THRESHOLD, parameter 17 no longer has an 'off' value, parameter 11 maximum noted; updated 25 October 2026: parameter 22 default back to 5, CONFIG.TXT made to match the firmware defaults; updated 28 October 2026: parameters 37-38, RP camera AE state; this is now the canonical copy - see note at the end; updated 29 November 2026: deployment ID and GPS position from flash when CONFIG.TXT has none, #298)
 
 The CONFIG.TXT file contains "Operational Parameters" for the WW500.
 
@@ -47,7 +47,7 @@ captured first.
 |     5 | OP_PARAMETER_NUM_PICTURES             | 1             | The number of images to capture each time the processor receives a motion detect event or a time lapse event. |
 |     6 | OP_PARAMETER_PICTURE_INTERVAL         | 500           | The interval (in ms) between each of the above images. Limited to about 2000 for HM0360. Must be less than OP_PARAMETER_INTERVAL_BEFORE_DPD |
 |     7 | OP_PARAMETER_TIMELAPSE_INTERVAL       | 0             | The interval (in s) between entering DPD and waking again to take the next timelapse image (0 inhibits) |
-|     8 | OP_PARAMETER_INTERVAL_BEFORE_DPD      | 1000          | The interval (in ms) between when all FreeRTOS task activity ceases and the AI processor entering DPD.|
+|     8 | OP_PARAMETER_INTERVAL_BEFORE_DPD      | 1000          | The interval (in ms) between when all FreeRTOS task activity ceases and the AI processor entering DPD. Not used after a cold boot, which always uses 5000 ms.|
 |     9 | OP_PARAMETER_LED_BRIGHTNESS_PERCENT   | 5             | Flash LED duty cycle (brightness) in percent (approximately, 0 means 'dim', not 'off') |
 |    10 | OP_PARAMETER_CAMERA_ENABLED           | 1             | Camera and NN system disabled, 1 = Camera and NN system enabled |
 |    11 | OP_PARAMETER_MD_INTERVAL              | 0             | Interval (ms) between frames in motion detect mode (0 inhibits motion detection; this is the only way to switch motion detection off). The HM0360 sleep register stops at about 1997 ms, so longer values run at that |
@@ -117,6 +117,15 @@ I 12345678-0000-0000-0000-000000abc666
 
 The earlier OP_PARAMETER_DEPLOYMENT_ID_CHUNK_1 - OP_PARAMETER_DEPLOYMENT_ID_CHUNK_8
 block has been removed.
+
+## Deployment ID and GPS position when CONFIG.TXT has none
+
+Since 27 November 2026 (#298) the AI processor also keeps a copy of the `I` and `G` lines in
+flash, and uses it for whichever of them CONFIG.TXT does not give: no card, a blank card, a
+damaged file (which also sets self-test bit 12), or a line removed by hand. A line in CONFIG.TXT
+always wins. So a blank card for a new deployment keeps the old deployment ID until the app sets
+one; `setdid` with the zero UUID clears it. Detail in
+[The deployment record](../doc/WW500_XIP_saved_state.md#the-deployment-record).
 
 
 ## LED Flash operation

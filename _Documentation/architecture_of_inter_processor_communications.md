@@ -264,6 +264,22 @@ As mentioned above, messages from the AI processor  are largely:
 * Messages mainly intended for the BLE processor - in particular "Sleep" and "Wake" messages that indicate when the AI processor
 enters and leaves DPD mode.
 
+Since #314 (ww-hardware #99, 5 Dec 2026) the message type byte tells the BLE processor which is which:
+
+* **Type 4 (`AI_PROCESSOR_MSG_RX_STRING`) is the reply to a command, and nothing else.** Each command gets exactly
+  one: for a command with several lines of output (`dir`, `help`, `type`), the last line. The `ftx ack` and
+  `ftx err` lines are the replies to the file transfer messages. A command that writes nothing replies `OK`.
+* **Type 12 (`AI_PROCESSOR_MSG_RX_EVENT`) is every other line**: `Wake`, `Motion`, `Timer`, `Sleep`, the final
+  `selfTest`, everything sent with `sendMsgToMaster()` (`NN+`, `NN-`, `Captured ...` and the telemetry), each line
+  of a command's output before the last, and any line sent after the reply (`writefile`, `readfile`).
+* The type follows why a line is sent, not its text: `selfTest <bits>` is type 4 as the reply to `selftest`, and
+  type 12 as the unprompted final self-test.
+* Binary data (`txfile` packets) is type 6, as before.
+
+In the CLI task, a line that is not the reply carries `IFTASK_LINE_IS_EVENT` in its message to the IF task, which
+then sends it as type 12. The console log shows the type after each string sent, for example
+`Sending 31 bytes: ... 'Wake 2026-12-04T21:31:16Z' (type 12)`.
+
 When the the AI processor has a message to send, it prepares data for the outgoing I2C system, and signals
 the BLE processor on `/IP_INT`. The BLE processor, as the I2C master, then reads the data from the AI processor.
 
@@ -286,6 +302,16 @@ the BLE processor reads when its 3 s wait for a reply times out with the pin low
 While a message waits, events the IF task can't handle yet are deferred (a queue of 4, ``deferEvent()``)
 and replayed in IDLE. A deferred `Inactivity` is dropped when the BLE processor reads a message, and
 anything deferred is dropped once `Sleep` has gone.
+
+A task that sends to the BLE processor (the CLI task's replies, `sendMsgToMaster()`) takes the I2C TX
+semaphore (``ifTask_takeI2cTx()``) before it fills its buffer, and the IF task gives it back when that
+message has been read. The IF task's own messages (`Wake`, `Sleep`, the final `selfTest`, `ftx` replies)
+neither take nor give it (``sendI2CMessage()`` against ``sendLockedI2CMessage()``): giving it then would free a
+buffer whose line still waits in the deferred queue, and the next line would overwrite it (#318).
+A deferred message that holds the semaphore is replayed before other deferred events, and to the front of the
+IF task's queue: a command from the BLE processor that got ahead of it would need the semaphore for its reply,
+and in I2C RX the message would be dropped. A `sendMsgToMaster()` line that arrives in I2C RX is still dropped
+(the semaphore given back), for the same reason.
 
 `/IP_INT` (PB11) is set up, pulled up, at the start of `app_main()` (``ifTask_ipIntInit()``): PB11 resets
 with a weak pull-down. At the time of writing any message is sent to the smart phone app, 

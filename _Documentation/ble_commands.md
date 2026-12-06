@@ -174,6 +174,7 @@ The "Reqd?" column indicates whether the command should be implemented by the ap
 | AI rtccal      | [measure \| on \| off] | `RTC calibration: N ppm (P %), measured S RTC s ago.` The RC32K clock's error, measured against the crystal and used to correct the sleep (#245). `measure` measures now (busy up to 3 s), `off` stops the correction, `on` restores it | - |
 | AI ble         | [clear]       | `BLE processor responsive`, or `BLE processor unresponsive: messages to it are not sent`. `clear` clears that flag | -, 6 |
 | AI sdused      |               | `sdused N`: % of the SD card used. 0 = nothing used, 100 = no free space left, 1 to 99 between. `sdused 255` = unknown (no card, mount failed). Works with no card, unlike the SD commands such as `AI info`. Early in a wake it waits for the SD card start-up (up to about 0.7 s with no card). For the LoRaWAN health message | - |
+| AI simfault   | log [message] \| crc \| sem \| noreply | Test only (2026-12-02_errorRecovery). `log [message]`: writes the message, or a standard test message, to `/MANIFEST/ERRORS.CSV` (one CSV row per fault) now. The others set up a fault that the next `AI` command triggers. `crc`: that command is treated as corrupted: ignored, no reply, logged. `sem`: takes effect at once: the `simfault` reply itself does not release the I2C TX semaphore, so the next reply (usually the BLE processor's own `sdused`) waits 6 s, is sent anyway and is logged. `noreply`: that command gets no reply and the AI processor hangs awake, as in the field hang; logged as stuck after 30 s; only a reset ends it | - |
 
 Note that there are addition commands that could be run on the AI processor, not documented here.
 These can be seen by typing "help" at the console. 
@@ -241,7 +242,7 @@ Some might be useful in due course, such as those for navigating the file system
    `AI light` reply `Error: no captures until after the first sleep.` if the AI processor has
    cold-booted and not yet been through DPD. A cold boot follows power-on, RESET, `AI reset`,
    `AI switchslot` and a firmware update. The AI processor sleeps by itself after the inactivity
-   period (op 8), and the next command wakes it. They also reply `Error: going to sleep, try again.`
+   period (5 s after a cold boot, op 8 after a wake), and the next command wakes it. They also reply `Error: going to sleep, try again.`
    in the few seconds between the AI processor starting to prepare for sleep and its "Sleep"
    message (#296, 25 November 2026). Send the command again after "Sleep" and it wakes the AI processor.
    `AI setop`, `AI setdid`, `AI setgps` and `AI md` give the same reply in that time, as the settings

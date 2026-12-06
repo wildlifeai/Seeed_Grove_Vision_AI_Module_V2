@@ -82,6 +82,7 @@
 #include "ww500_md.h"
 #include "inactivity.h"
 #include "directory_manager.h"
+#include "error_log.h"
 
 #include "barrier.h"
 #include "selfTest.h"
@@ -135,6 +136,7 @@ static FRESULT fileWrite(fileOperation_t *fileOp);
 
 static uint8_t computeSdUsedPercent(void);
 static void replySdUsed(void);
+static void logError(uint32_t slot);
 
 // Warning: list_dir() is in spi_fatfs.c - how to declare it and reuse it?
 //FRESULT list_dir(const char *path);
@@ -278,6 +280,7 @@ const char *fatFsTaskEventString[APP_MSG_FATFSTASK_LAST - APP_MSG_FATFSTASK_WRIT
 	"Close file",
 	"Save config",
 	"Get SD used",
+	"Log error",
 };
 
 // Number of pictures to take after motion detect wake
@@ -652,6 +655,31 @@ static void replySdUsed(void) {
  * If disk operation requests happen they are
  *
  */
+/**
+ * @brief Writes an ERRORS.CSV entry (error_log.c), mounting the card for it if necessary.
+ *
+ * Save State unmounts the card before DPD. A stuck IF task (the field hang of 2 Dec 2026) is only found after that,
+ * 30 s later, and the device never sleeps. So mount the card again for the write, then unmount it, leaving it as it
+ * was. The bench test found entries lost with "SD card not mounted" (2 Dec 2026).
+ *
+ * @param slot the entry's slot number, from APP_MSG_FATFSTASK_LOG_ERROR
+ */
+static void logError(uint32_t slot) {
+	bool remounted = false;
+
+	if (!fatfs_mounted()) {
+		xprintf("Mounting the SD card again for the error log\n");
+		remounted = (fatFsInit() == FR_OK);
+	}
+
+	errorLog_write(slot);	// frees the slot, whether or not the card is mounted
+
+	if (remounted) {
+		f_unmount(DRV);
+		mounted = false;
+	}
+}
+
 static APP_MSG_DEST_T handleEventForUninit(APP_MSG_T rxMessage) {
 	APP_MSG_EVENT_E event;
 	fileOperation_t *fileOp;
@@ -718,6 +746,11 @@ static APP_MSG_DEST_T handleEventForUninit(APP_MSG_T rxMessage) {
 	case APP_MSG_FATFSTASK_GET_SD_USED:
 		// No card (the mount failed): replySdUsed() answers FATFS_SD_USED_UNKNOWN
 		replySdUsed();
+		break;
+
+	case APP_MSG_FATFSTASK_LOG_ERROR:
+		// No card at boot: logError() tries to mount it, and errorLog_write() frees the slot either way
+		logError(rxMessage.msg_data);
 		break;
 
 	case APP_MSG_FATFSTASK_SAVE_STATE:
@@ -963,6 +996,10 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 		replySdUsed();
 		break;
 
+	case APP_MSG_FATFSTASK_LOG_ERROR:
+		logError(rxMessage.msg_data);
+		break;
+
 	case APP_MSG_FATFSTASK_OPEN_FILE:
 		// 1/3 commands for sending files from the app to the SD card
 
@@ -1136,6 +1173,11 @@ static APP_MSG_DEST_T handleEventForBusy(APP_MSG_T rxMessage) {
 	case APP_MSG_FATFSTASK_GET_SD_USED:
 		// Answer whatever the state, so the caller does not wait for its timeout
 		replySdUsed();
+		break;
+
+	case APP_MSG_FATFSTASK_LOG_ERROR:
+		// Whatever the state: the slot must be freed, and the write does not disturb the operation in progress
+		logError(rxMessage.msg_data);
 		break;
 
 	default:

@@ -1,0 +1,1107 @@
+
+<info> app:  Ping 1!
+
+
+
+<info> app: Ping timer set to 900s (15 minutes, 0 hours)
+
+<info> app: Bumping state machine with 'Ping' (Current state: ACTIVATED)
+
+
+
+<info> app: State changed from ACTIVATED to REPORTING
+
+
+
+<info> app: MLME-Request: MLME_DEVICE_TIME, OK
+
+<info> app: Uplink room: 239 of 242 bytes after MAC commands. Need 20: fits.
+
+<info> app: Part 1: NN total 108, positive 14, battery 10/254, SD free 99%
+
+<info> app: Part 2: temperature 27C
+
+<info> app: Health: self-test 0x0000, reset reason 7, resets 17, 0 hours, AI failures 1
+
+<info> app: WW uplink: one frame, 20 bytes on port 2
+
+<info> app:   Sending 3 bytes of MAC commands in Fopts. FCtl = 0x83
+
+<info> app: MCPS-Request: MCPS_CONFIRMED, OK
+
+<info> app: MAC txDone
+
+<info> app: MAC rxDone
+
+<info> app:    Unconfirmed downlink.
+
+<info> app:  AckReceived = 1, FramePending = 0, 6 bytes of MAC commands, FCtrl = 0xA6 
+
+
+
+   Received Mac Command 'DeviceTimeAns' including -0.001s correction.
+
+
+
+###### ===================== MCPS-Confirm ===================== 
+
+###### U/L FRAME:0004 | PORT:2 | DR:5 | PWR:0 | MSG TYPE: CONFIRMED [ACK]
+
+###### At: 01:03:36 on 2026:12:06 UTC
+
+
+Sent these 20 bytes on port 2: 
+
+53 6C 00 51 0E 00 13 0A 54 63 12 1B 55 00 00 07 11 00 00 01 
+
+<info> app: Bumping state machine with 'Uplink_Ack' (Current state: REPORTING)
+
+
+
+<info> app: Ping timer set to 900s (15 minutes, 0 hours)
+
+<info> app: State changed from REPORTING to ACTIVATED
+
+
+
+
+
+###### ===================== MCPS-Indication ===================== 
+
+###### D/L FRAME:0003 | SLOT:1 | PORT:0 | DR:5 | RSSI:-27 | SNR:14
+
+No downlink data received.
+
+
+<info> app: Bumping state machine with 'Downlink' (Current state: ACTIVATED)
+
+
+
+<debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+
+<debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+
+<info> app: Data stored on NVM: 76 bytes
+
+BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+
+BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-27dBm SNR=14dB. Rx 0 bytes.'
+
+<info> app: Advertising Fast.
+
+<info> app: Starting advertising
+
+<debug> nrf_ble_gatt: Requesting to update ATT MTU to 247 bytes on connection 0x0.
+
+<debug> nrf_ble_gatt: Updating data length to 251 on connection 0x0.
+
+<info> app: Connected
+
+<info> app: Requesting DLE to 251 bytes
+
+<debug> nrf_ble_gatt: ATT MTU updated to 247 bytes on connection 0x0 (response).
+
+<info> app: ATT MTU exchange completed. MTU set to 247 bytes.
+
+<debug> nrf_ble_gatt: Data length updated to 27 on connection 0x0.
+
+<debug> nrf_ble_gatt: max_rx_octets: 27
+
+<debug> nrf_ble_gatt: max_tx_octets: 27
+
+<debug> nrf_ble_gatt: max_rx_time: 328
+
+<debug> nrf_ble_gatt: max_tx_time: 328
+
+<info> app: GATT data length updated to 27 bytes.
+
+<info> app: Data length updated: TX = 27, RX = 27
+
+<info> app: Conn params applied: interval 6 units (7ms), timeout 5000ms
+
+<info> app: NUS start
+
+<info> app: Conn params applied: interval 39 units (48ms), timeout 5000ms
+
+<info> app: Conn params applied: interval 120 units (150ms), timeout 4000ms
+
+
+BLE in: Received   8 bytes 'AI light'
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: SLEEP)
+
+
+
+<info> app: AI processor is in DPD. Waking it. (light)
+
+<info> app: !4 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0xE146)
+
+000: 80 0C 19 00 57 61 6B 65  20 32 30 32 34 2D 30 31  ....Wake 2024-01
+
+010: 2D 30 31 54 30 30 3A 30  31 3A 33 35 5A 00 46 FF  -01T00:01:35Z.F.
+
+<info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+
+
+
+<info> app: BLE and AI time differ by 92451768s - too much!
+
+<info> app: AI state changed from SLEEP to WOKEN
+
+
+
+BLE out: Sent   5 bytes: 'Wake'
+
+<info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+
+<info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+
+<info> app: AI state changed from WOKEN to SELFTEST
+
+
+
+<info> app: I2C TX complete: 14 bytes.
+
+<info> app: !5 
+
+000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0xFA7B)
+
+000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 38 30 30  ....selfTest 800
+
+010: 30 00 7B FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.{.............
+
+<info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+
+
+
+<info> app: AI self test bits = 0x8000 (all bits now 0x8000)
+
+<info> app: Send 'setutc 2026-12-06T01:04:23Z'
+
+<info> app: I2C link is initialised.
+
+Sending 'setutc 2026-12-06T01:04:23Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+
+
+
+<info> app: I2C TX complete: 33 bytes.
+
+<info> app: !6 
+
+BLE out: Sent  20 bytes: 'Error bits = 0x8000'
+
+<info> app: WW event: waiting for the AI processor's final self-test bits.
+
+000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+
+010: 31 32 2D 30 36 54 30 31  3A 30 34 3A 32 33 5A 26  12-06T01:04:23Z&
+
+020: 63 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  c...............
+
+<info> app: I2C link is initialised.
+
+<info> app: NUS TX Ready
+
+<info> app: I2C RX payload 31/250 bytes. Response type is 4. CRC OK (0x5F81)
+
+000: 80 04 1F 00 52 54 43 20  73 65 74 20 74 6F 20 32  ....RTC set to 2
+
+010: 30 32 36 2D 31 32 2D 30  36 54 30 31 3A 30 34 3A  026-12-06T01:04:
+
+020: 32 33 5A 00 81 FF FF FF  FF FF FF FF FF FF FF FF  23Z.............
+
+<info> app: !7 
+
+<info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+
+
+
+<info> app: AI state changed from SETUTC to IDLE
+
+
+
+<info> app: I2C link is initialised.
+
+<info> app: AI State machine scheduler called with event 12 'Msg to AI'
+
+<info> app: I2C RX payload 13/250 bytes. Response type is 12. CRC OK (0x6E3D)
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'light' to AI processor (4 ctrl bytes, 5 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+
+
+
+<info> app: I2C TX complete: 11 bytes.
+
+<info> app: !8 
+
+000: 80 0C 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+
+010: 30 00 3D FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.=.............
+
+<info> app: AI state machine bumped with 'Selftest Rx' (Current state: PROCESSING)
+
+
+
+<info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+
+<info> app: Unprompted selfTest (type 12): still waiting for a reply
+
+BLE out: Sent  20 bytes: 'Error bits = 0x0000'
+
+000: 80 01 05 00 6C 69 67 68  74 CF F0 32 30 32 36 2D  ....light..2026-
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 23/250 bytes. Response type is 4. CRC OK (0x03D4)
+
+000: 80 04 17 00 43 68 65 63  6B 69 6E 67 20 6C 69 67  ....Checking lig
+
+<info> app: NUS TX Ready
+
+010: 68 74 20 6C 65 76 65 6C  2E 2E 2E 00 D4 FF FF FF  ht level........
+
+<info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+
+
+
+<info> app: AI processor replies: 'Checking light level...'
+
+<info> app: AI state changed from PROCESSING to IDLE
+
+
+
+BLE out: Sent  24 bytes: 'Checking light level...'
+
+<info> app: AI State machine scheduler called with event 12 'Msg to AI'
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+
+
+
+<info> app: I2C TX complete: 12 bytes.
+
+<info> app: !9 
+
+000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x6503)
+
+000: 80 04 08 00 73 64 75 73  65 64 20 31 00 03 FF FF  ....sdused 1....
+
+<info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+
+
+
+<info> app: AI processor replies: 'sdused 1'
+
+<info> app: AI processor: SD card 1% used
+
+<info> app: AI state changed from PROCESSING to IDLE
+
+
+
+<info> app: NUS TX Ready
+
+<info> app: !10 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 43/250 bytes. Response type is 12. CRC OK (0xC26D)
+
+000: 80 0C 2B 00 41 45 20 6C  69 67 68 74 20 63 68 65  ..+.AE light che
+
+010: 63 6B 3A 20 41 47 61 69  6E 20 3D 20 32 2C 20 63  ck: AGain = 2, c
+
+020: 6F 6E 76 3D 59 20 2D 3E  20 42 52 49 47 48 54 00  onv=Y -> BRIGHT.
+
+030: 6D FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF  m...............
+
+<info> app: !11 
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent  44 bytes: 'AE light check: AGain = 2, conv=Y -> BRIGHT'
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 118/250 bytes. Response type is 12. CRC OK (0x56B8)
+
+000: 80 0C 76 00 48 4D 30 33  36 30 20 41 45 20 72 65  ..v.HM0360 AE re
+
+010: 67 73 3A 0A 20 20 49 6E  74 65 67 72 61 74 69 6F  gs:.  Integratio
+
+<info> app: NUS TX Ready
+
+020: 6E 20 74 69 6D 65 20 3D  20 33 37 36 20 6C 69 6E  n time = 376 lin
+
+<info> app: !12 
+
+030: 65 73 0A 20 20 41 6E 61  6C 6F 67 20 67 61 69 6E  es.  Analog gain
+
+040: 20 3D 20 32 0A 20 20 44  69 67 69 74 61 6C 20 67   = 2.  Digital g
+
+050: 61 69 6E 20 3D 20 31 30  39 0A 20 20 41 45 20 4D  ain = 109.  AE M
+
+060: 65 61 6E 20 3D 20 35 36  0A 20 20 41 45 43 6F 6E  ean = 56.  AECon
+
+070: 76 65 72 67 65 64 3F 3A  20 59 00 B8 FF FF FF FF  verged?: Y......
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent 119 bytes: 'HM0360 AE regs:
+
+  Integration time = 376 lines
+
+  Analog gain = 2
+
+  Digital gain = 109
+
+  AE Mean = 56
+
+  AEConverged?: Y'
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 49/250 bytes. Response type is 12. CRC OK (0x47D1)
+
+000: 80 0C 31 00 43 61 70 74  75 72 65 64 20 31 20 69  ..1.Captured 1 i
+
+010: 6D 61 67 65 73 2E 20 4C  61 73 74 20 69 73 20 20  mages. Last is  
+
+020: 28 46 69 6C 65 20 77 72  69 74 65 20 30 6D 73 20  (File write 0ms 
+
+030: 61 76 67 2E 29 00 D1 FF  FF FF FF FF FF FF FF FF  avg.)...........
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent  50 bytes: 'Captured 1 images. Last is  (File write 0ms avg.)'
+
+<info> app: NUS TX Ready
+
+<info> app: NUS TX Ready
+
+<info> app: NUS TX Ready
+
+<info> app: !13 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 117/250 bytes. Response type is 12. CRC OK (0x255A)
+
+000: 80 0C 75 00 53 6C 65 65  70 20 31 30 39 20 31 30  ..u.Sleep 109 10
+
+010: 38 20 31 34 20 36 31 20  32 31 37 20 33 20 31 30  8 14 61 217 3 10
+
+020: 30 30 20 30 20 31 30 30  30 20 35 20 31 20 31 30  00 0 1000 5 1 10
+
+030: 30 30 20 31 30 30 20 30  20 32 30 20 31 20 35 37  00 100 0 20 1 57
+
+040: 20 32 20 30 20 35 36 20  30 20 32 20 35 30 20 36   2 0 56 0 2 50 6
+
+050: 35 20 30 20 30 20 30 20  32 38 36 20 33 32 36 20  5 0 0 0 286 326 
+
+060: 31 20 31 31 30 20 31 20  31 35 20 34 20 30 20 30  1 110 1 15 4 0 0
+
+070: 20 30 20 38 30 37 20 30  20 00 5A FF FF FF FF FF   0 807 0 .Z.....
+
+<info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+
+
+
+<info> app: AI processor sends stats: '109 108 14 61 217 3 1000 0 1000 5 1 1000 100 0 20 1 57 2 0 56 0 2 50 65 0 0 0 286 326 1 110 1 15 4 0 0 0 807 0 '
+
+<info> app: AI state changed from IDLE to SLEEP
+
+
+
+BLE out: Sent   6 bytes: 'Sleep'
+
+<info> app: NUS TX Ready
+
+
+BLE in: Received   8 bytes 'AI light'
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: SLEEP)
+
+
+
+<info> app: AI processor is in DPD. Waking it. (light)
+
+<info> app: !14 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0xAEE4)
+
+000: 80 0C 19 00 57 61 6B 65  20 32 30 32 36 2D 31 32  ....Wake 2026-12
+
+010: 2D 30 36 54 30 31 3A 30  34 3A 33 35 5A 00 E4 FF  -06T01:04:35Z...
+
+<info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+
+
+
+<info> app: BLE and AI time differ by 0s
+
+<info> app: AI state changed from SLEEP to WOKEN
+
+
+
+BLE out: Sent   5 bytes: 'Wake'
+
+<info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+
+<info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+
+<info> app: AI state changed from WOKEN to SELFTEST
+
+
+
+<info> app: I2C TX complete: 14 bytes.
+
+<info> app: !15 
+
+000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 36 2D  ....selftest8.6-
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0xFA7B)
+
+000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 38 30 30  ....selfTest 800
+
+010: 30 00 7B FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.{.............
+
+<info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+
+
+
+<info> app: AI self test bits = 0x8000 (all bits now 0x8000)
+
+<info> app: Send 'setutc 2026-12-06T01:04:35Z'
+
+<info> app: I2C link is initialised.
+
+Sending 'setutc 2026-12-06T01:04:35Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+
+
+
+<info> app: I2C TX complete: 33 bytes.
+
+<info> app: !16 
+
+BLE out: Sent  20 bytes: 'Error bits = 0x8000'
+
+<info> app: WW event: waiting for the AI processor's final self-test bits.
+
+000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+
+010: 31 32 2D 30 36 54 30 31  3A 30 34 3A 33 35 5A BB  12-06T01:04:35Z.
+
+020: F5 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+
+<info> app: I2C link is initialised.
+
+<info> app: NUS TX Ready
+
+<info> app: I2C RX payload 31/250 bytes. Response type is 4. CRC OK (0xC217)
+
+000: 80 04 1F 00 52 54 43 20  73 65 74 20 74 6F 20 32  ....RTC set to 2
+
+010: 30 32 36 2D 31 32 2D 30  36 54 30 31 3A 30 34 3A  026-12-06T01:04:
+
+<info> app: !17 
+
+020: 33 35 5A 00 17 FF FF FF  FF FF FF FF FF FF FF FF  35Z.............
+
+<info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+
+
+
+<info> app: AI state changed from SETUTC to IDLE
+
+
+
+<info> app: I2C link is initialised.
+
+<info> app: AI State machine scheduler called with event 12 'Msg to AI'
+
+<info> app: I2C RX payload 13/250 bytes. Response type is 12. CRC OK (0x6E3D)
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'light' to AI processor (4 ctrl bytes, 5 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+
+
+
+<info> app: I2C TX complete: 11 bytes.
+
+<info> app: !18 
+
+000: 80 0C 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+
+010: 30 00 3D FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.=.............
+
+<info> app: AI state machine bumped with 'Selftest Rx' (Current state: PROCESSING)
+
+
+
+<info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+
+<info> app: Unprompted selfTest (type 12): still waiting for a reply
+
+BLE out: Sent  20 bytes: 'Error bits = 0x0000'
+
+000: 80 01 05 00 6C 69 67 68  74 CF F0 32 30 32 36 2D  ....light..2026-
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 23/250 bytes. Response type is 4. CRC OK (0x03D4)
+
+000: 80 04 17 00 43 68 65 63  6B 69 6E 67 20 6C 69 67  ....Checking lig
+
+<info> app: NUS TX Ready
+
+010: 68 74 20 6C 65 76 65 6C  2E 2E 2E 00 D4 FF FF FF  ht level........
+
+<info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+
+
+
+<info> app: AI processor replies: 'Checking light level...'
+
+<info> app: AI state changed from PROCESSING to IDLE
+
+
+
+BLE out: Sent  24 bytes: 'Checking light level...'
+
+<info> app: AI State machine scheduler called with event 12 'Msg to AI'
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+
+
+
+<info> app: I2C TX complete: 12 bytes.
+
+<info> app: !19 
+
+000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x6503)
+
+000: 80 04 08 00 73 64 75 73  65 64 20 31 00 03 FF FF  ....sdused 1....
+
+<info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+
+
+
+<info> app: AI processor replies: 'sdused 1'
+
+<info> app: AI processor: SD card 1% used
+
+<info> app: AI state changed from PROCESSING to IDLE
+
+
+
+<info> app: NUS TX Ready
+
+<info> app: !20 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 43/250 bytes. Response type is 12. CRC OK (0xC26D)
+
+000: 80 0C 2B 00 41 45 20 6C  69 67 68 74 20 63 68 65  ..+.AE light che
+
+010: 63 6B 3A 20 41 47 61 69  6E 20 3D 20 32 2C 20 63  ck: AGain = 2, c
+
+020: 6F 6E 76 3D 59 20 2D 3E  20 42 52 49 47 48 54 00  onv=Y -> BRIGHT.
+
+030: 6D FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF  m...............
+
+<info> app: !21 
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent  44 bytes: 'AE light check: AGain = 2, conv=Y -> BRIGHT'
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 117/250 bytes. Response type is 12. CRC OK (0x67D1)
+
+000: 80 0C 75 00 48 4D 30 33  36 30 20 41 45 20 72 65  ..u.HM0360 AE re
+
+010: 67 73 3A 0A 20 20 49 6E  74 65 67 72 61 74 69 6F  gs:.  Integratio
+
+<info> app: NUS TX Ready
+
+020: 6E 20 74 69 6D 65 20 3D  20 33 37 36 20 6C 69 6E  n time = 376 lin
+
+<info> app: !22 
+
+030: 65 73 0A 20 20 41 6E 61  6C 6F 67 20 67 61 69 6E  es.  Analog gain
+
+040: 20 3D 20 32 0A 20 20 44  69 67 69 74 61 6C 20 67   = 2.  Digital g
+
+050: 61 69 6E 20 3D 20 39 33  0A 20 20 41 45 20 4D 65  ain = 93.  AE Me
+
+060: 61 6E 20 3D 20 38 31 0A  20 20 41 45 43 6F 6E 76  an = 81.  AEConv
+
+070: 65 72 67 65 64 3F 3A 20  59 00 D1 FF FF FF FF FF  erged?: Y.......
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent 118 bytes: 'HM0360 AE regs:
+
+  Integration time = 376 lines
+
+  Analog gain = 2
+
+  Digital gain = 93
+
+  AE Mean = 81
+
+  AEConverged?: Y'
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 49/250 bytes. Response type is 12. CRC OK (0x47D1)
+
+000: 80 0C 31 00 43 61 70 74  75 72 65 64 20 31 20 69  ..1.Captured 1 i
+
+010: 6D 61 67 65 73 2E 20 4C  61 73 74 20 69 73 20 20  mages. Last is  
+
+020: 28 46 69 6C 65 20 77 72  69 74 65 20 30 6D 73 20  (File write 0ms 
+
+030: 61 76 67 2E 29 00 D1 FF  FF FF FF FF FF FF FF FF  avg.)...........
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent  50 bytes: 'Captured 1 images. Last is  (File write 0ms avg.)'
+
+<info> app: NUS TX Ready
+
+<info> app: NUS TX Ready
+
+<info> app: NUS TX Ready
+
+<info> app: !23 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 117/250 bytes. Response type is 12. CRC OK (0x742E)
+
+000: 80 0C 75 00 53 6C 65 65  70 20 31 31 30 20 31 30  ..u.Sleep 110 10
+
+010: 38 20 31 34 20 36 31 20  32 31 38 20 33 20 31 30  8 14 61 218 3 10
+
+020: 30 30 20 30 20 31 30 30  30 20 35 20 31 20 31 30  00 0 1000 5 1 10
+
+030: 30 30 20 31 30 30 20 30  20 32 30 20 31 20 35 37  00 100 0 20 1 57
+
+040: 20 32 20 30 20 35 36 20  30 20 32 20 35 30 20 36   2 0 56 0 2 50 6
+
+050: 35 20 30 20 30 20 30 20  32 38 36 20 33 32 36 20  5 0 0 0 286 326 
+
+060: 31 20 31 31 30 20 31 20  31 35 20 34 20 30 20 30  1 110 1 15 4 0 0
+
+070: 20 30 20 38 30 37 20 30  20 00 2E FF FF FF FF FF   0 807 0 .......
+
+<info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+
+
+
+<info> app: AI processor sends stats: '110 108 14 61 218 3 1000 0 1000 5 1 1000 100 0 20 1 57 2 0 56 0 2 50 65 0 0 0 286 326 1 110 1 15 4 0 0 0 807 0 '
+
+<info> app: AI state changed from IDLE to SLEEP
+
+
+
+BLE out: Sent   6 bytes: 'Sleep'
+
+<info> app: NUS TX Ready
+
+
+BLE in: Received   9 bytes 'AI light'
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: SLEEP)
+
+
+
+<info> app: AI processor is in DPD. Waking it. (light)
+
+<info> app: !24 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0x2B74)
+
+000: 80 0C 19 00 57 61 6B 65  20 32 30 32 36 2D 31 32  ....Wake 2026-12
+
+010: 2D 30 36 54 30 31 3A 30  34 3A 34 35 5A 00 74 FF  -06T01:04:45Z.t.
+
+<info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+
+
+
+<info> app: BLE and AI time differ by 1s
+
+<info> app: AI state changed from SLEEP to WOKEN
+
+
+
+BLE out: Sent   5 bytes: 'Wake'
+
+<info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+
+<info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+
+<info> app: AI state changed from WOKEN to SELFTEST
+
+
+
+<info> app: I2C TX complete: 14 bytes.
+
+<info> app: !25 
+
+000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 36 2D  ....selftest8.6-
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0xFA7B)
+
+000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 38 30 30  ....selfTest 800
+
+010: 30 00 7B FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.{.............
+
+<info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+
+
+
+<info> app: AI self test bits = 0x8000 (all bits now 0x8000)
+
+<info> app: Send 'setutc 2026-12-06T01:04:45Z'
+
+<info> app: I2C link is initialised.
+
+Sending 'setutc 2026-12-06T01:04:45Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+
+
+
+<info> app: I2C TX complete: 33 bytes.
+
+<info> app: !26 
+
+BLE out: Sent  20 bytes: 'Error bits = 0x8000'
+
+<info> app: WW event: waiting for the AI processor's final self-test bits.
+
+000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+
+010: 31 32 2D 30 36 54 30 31  3A 30 34 3A 34 35 5A 3E  12-06T01:04:45Z>
+
+020: 65 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  e...............
+
+<info> app: I2C link is initialised.
+
+<info> app: NUS TX Ready
+
+<info> app: I2C RX payload 31/250 bytes. Response type is 4. CRC OK (0x4787)
+
+000: 80 04 1F 00 52 54 43 20  73 65 74 20 74 6F 20 32  ....RTC set to 2
+
+010: 30 32 36 2D 31 32 2D 30  36 54 30 31 3A 30 34 3A  026-12-06T01:04:
+
+<info> app: !27 
+
+020: 34 35 5A 00 87 FF FF FF  FF FF FF FF FF FF FF FF  45Z.............
+
+<info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+
+
+
+<info> app: AI state changed from SETUTC to IDLE
+
+
+
+<info> app: I2C link is initialised.
+
+<info> app: AI State machine scheduler called with event 12 'Msg to AI'
+
+<info> app: I2C RX payload 13/250 bytes. Response type is 12. CRC OK (0x6E3D)
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'light' to AI processor (4 ctrl bytes, 5 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+
+
+
+<info> app: I2C TX complete: 11 bytes.
+
+<info> app: !28 
+
+000: 80 0C 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+
+010: 30 00 3D FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.=.............
+
+<info> app: AI state machine bumped with 'Selftest Rx' (Current state: PROCESSING)
+
+
+
+<info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+
+<info> app: Unprompted selfTest (type 12): still waiting for a reply
+
+BLE out: Sent  20 bytes: 'Error bits = 0x0000'
+
+000: 80 01 05 00 6C 69 67 68  74 CF F0 32 30 32 36 2D  ....light..2026-
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 23/250 bytes. Response type is 4. CRC OK (0x03D4)
+
+000: 80 04 17 00 43 68 65 63  6B 69 6E 67 20 6C 69 67  ....Checking lig
+
+<info> app: NUS TX Ready
+
+010: 68 74 20 6C 65 76 65 6C  2E 2E 2E 00 D4 FF FF FF  ht level........
+
+<info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+
+
+
+<info> app: AI processor replies: 'Checking light level...'
+
+<info> app: AI state changed from PROCESSING to IDLE
+
+
+
+BLE out: Sent  24 bytes: 'Checking light level...'
+
+<info> app: AI State machine scheduler called with event 12 'Msg to AI'
+
+<info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+
+
+
+<info> app: I2C link is initialised.
+
+Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+
+
+
+<info> app: I2C TX complete: 12 bytes.
+
+<info> app: !29 
+
+000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x6503)
+
+000: 80 04 08 00 73 64 75 73  65 64 20 31 00 03 FF FF  ....sdused 1....
+
+<info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+
+
+
+<info> app: AI processor replies: 'sdused 1'
+
+<info> app: AI processor: SD card 1% used
+
+<info> app: AI state changed from PROCESSING to IDLE
+
+
+
+<info> app: NUS TX Ready
+
+<info> app: !30 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 43/250 bytes. Response type is 12. CRC OK (0xC26D)
+
+000: 80 0C 2B 00 41 45 20 6C  69 67 68 74 20 63 68 65  ..+.AE light che
+
+010: 63 6B 3A 20 41 47 61 69  6E 20 3D 20 32 2C 20 63  ck: AGain = 2, c
+
+020: 6F 6E 76 3D 59 20 2D 3E  20 42 52 49 47 48 54 00  onv=Y -> BRIGHT.
+
+030: 6D FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF  m...............
+
+<info> app: !31 
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent  44 bytes: 'AE light check: AGain = 2, conv=Y -> BRIGHT'
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 117/250 bytes. Response type is 12. CRC OK (0x67D1)
+
+000: 80 0C 75 00 48 4D 30 33  36 30 20 41 45 20 72 65  ..u.HM0360 AE re
+
+010: 67 73 3A 0A 20 20 49 6E  74 65 67 72 61 74 69 6F  gs:.  Integratio
+
+<info> app: NUS TX Ready
+
+020: 6E 20 74 69 6D 65 20 3D  20 33 37 36 20 6C 69 6E  n time = 376 lin
+
+<info> app: !32 
+
+030: 65 73 0A 20 20 41 6E 61  6C 6F 67 20 67 61 69 6E  es.  Analog gain
+
+040: 20 3D 20 32 0A 20 20 44  69 67 69 74 61 6C 20 67   = 2.  Digital g
+
+050: 61 69 6E 20 3D 20 39 33  0A 20 20 41 45 20 4D 65  ain = 93.  AE Me
+
+060: 61 6E 20 3D 20 38 31 0A  20 20 41 45 43 6F 6E 76  an = 81.  AEConv
+
+070: 65 72 67 65 64 3F 3A 20  59 00 D1 FF FF FF FF FF  erged?: Y.......
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent 118 bytes: 'HM0360 AE regs:
+
+  Integration time = 376 lines
+
+  Analog gain = 2
+
+  Digital gain = 93
+
+  AE Mean = 81
+
+  AEConverged?: Y'
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 49/250 bytes. Response type is 12. CRC OK (0x47D1)
+
+000: 80 0C 31 00 43 61 70 74  75 72 65 64 20 31 20 69  ..1.Captured 1 i
+
+010: 6D 61 67 65 73 2E 20 4C  61 73 74 20 69 73 20 20  mages. Last is  
+
+020: 28 46 69 6C 65 20 77 72  69 74 65 20 30 6D 73 20  (File write 0ms 
+
+030: 61 76 67 2E 29 00 D1 FF  FF FF FF FF FF FF FF FF  avg.)...........
+
+<info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+
+
+
+BLE out: Sent  50 bytes: 'Captured 1 images. Last is  (File write 0ms avg.)'
+
+<info> app: NUS TX Ready
+
+<info> app: NUS TX Ready
+
+<info> app: NUS TX Ready
+
+<info> app: !33 
+
+<info> app: I2C link is initialised.
+
+<info> app: I2C RX payload 117/250 bytes. Response type is 12. CRC OK (0x145C)
+
+000: 80 0C 75 00 53 6C 65 65  70 20 31 31 31 20 31 30  ..u.Sleep 111 10
+
+010: 38 20 31 34 20 36 31 20  32 31 39 20 33 20 31 30  8 14 61 219 3 10
+
+020: 30 30 20 30 20 31 30 30  30 20 35 20 31 20 31 30  00 0 1000 5 1 10
+
+030: 30 30 20 31 30 30 20 30  20 32 30 20 31 20 35 37  00 100 0 20 1 57
+
+040: 20 32 20 30 20 35 36 20  30 20 32 20 35 30 20 36   2 0 56 0 2 50 6
+
+050: 35 20 30 20 30 20 30 20  32 38 36 20 33 32 36 20  5 0 0 0 286 326 
+
+060: 31 20 31 31 30 20 31 20  31 35 20 34 20 30 20 30  1 110 1 15 4 0 0
+
+070: 20 30 20 38 30 37 20 30  20 00 5C FF FF FF FF FF   0 807 0 .\.....
+
+<info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+
+
+
+<info> app: AI processor sends stats: '111 108 14 61 219 3 1000 0 1000 5 1 1000 100 0 20 1 57 2 0 56 0 2 50 65 0 0 0 286 326 1 110 1 15 4 0 0 0 807 0 '
+
+<info> app: AI state changed from IDLE to SLEEP
+
+
+
+BLE out: Sent   6 bytes: 'Sleep'
+
+<info> app: NUS TX Ready

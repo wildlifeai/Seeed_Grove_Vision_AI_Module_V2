@@ -112,6 +112,7 @@
 
 #include "app_msg.h"
 #include "if_task.h"
+#include "error_log.h"
 #include "CLI-commands.h"
 #include "fatfs_task.h"
 #include "image_task.h"
@@ -163,13 +164,20 @@
 // Used to indicate that a buffer contains a string
 #define NOTBINARY -1
 
+// Longest wait, in ms, for xI2CTxSemaphore before a reply to the BLE processor is sent anyway. A message normally
+// holds it until the BLE processor reads it, or the IF task's no-read timeout (MISSINGMASTERTIME, 4 s) gives it up.
+// Longer than that means the semaphore was lost: waiting for ever left the CLI task, console and I2C commands
+// dead, and the device never slept (field hang, 2 Dec 2026).
+// 6 s, not 10 s: the BLE processor gives up on a reply after 10 s (AI_RESPONSE_TIMEOUT_MS in ww-hardware), and on the
+// bench a reply after a 10 s wait arrived only 50 ms before that and was still counted as a failure (2 Dec 2026)
+#define I2C_TX_WAIT_MS	6000
+
 /*************************************** External variables *******************************************/
 
 // These are the handles for the input queues of the two tasks. So we can send them messages
 extern QueueHandle_t xIfTaskQueue;
 extern QueueHandle_t xFatTaskQueue;
 extern QueueHandle_t xImageTaskQueue;
-extern SemaphoreHandle_t xI2CTxSemaphore;
 
 extern internal_state_t internalStates[NUMBEROFTASKS];
 // Number of internalStates[] entries actually populated in app_main() - NUMBEROFTASKS
@@ -208,6 +216,12 @@ static char cliInBuffer[CLI_CMD_LINE_BUF_SIZE];	  /* Buffer for input */
 static char cliOutBuffer[WW130_MAX_PAYLOAD_SIZE]; /* Buffer for output */
 
 static bool processingWW130Command;
+
+// What the CLI task is doing, for 'states' and the IF task's stuck summary (2 Dec 2026). A string constant
+static const char * cliState = "Idle";
+
+// 'simfault noreply': the next command from the BLE processor gets no reply
+static bool simNoReply = false;
 
 // These for disk operation - probably only for testing?
 static fileOperation_t fileOp;
@@ -271,6 +285,9 @@ static BaseType_t prvStatus(char *pcWriteBuffer, size_t xWriteBufferLen, const c
 
 // Report, or clear, the "BLE processor unresponsive" flag (see if_task.c, BLE_PROBE_TIME)
 static BaseType_t prvBle(char *pcWriteBuffer, size_t xWriteBufferLen, const char *pcCommandString);
+
+// Test the error diagnostics: write a message to ERRORS.CSV, or simulate a fault (2026-12-02_errorRecovery)
+static BaseType_t prvSimFault(char *pcWriteBuffer, size_t xWriteBufferLen, const char *pcCommandString);
 
 // Pulse PA0
 static BaseType_t prvI2C(char *pcWriteBuffer, size_t xWriteBufferLen, const char *pcCommandString);
@@ -420,6 +437,21 @@ static const CLI_Command_Definition_t xBle = {
 	"ble [clear]:\r\n Reports whether the BLE processor is treated as unresponsive (it did not read the first message), or clears that\r\n",
 	prvBle, /* The function to run. */
 	-1		/* Zero or one parameter */
+};
+
+/* Structure that defines the "simfault" command line command. */
+static const CLI_Command_Definition_t xSimFault = {
+	"simfault", /* The command string to type. */
+	"simfault log [message] | crc | sem | noreply:\r\n"
+	" Test the error diagnostics. One of:\r\n"
+	"  log [message]  Write the message (or a standard test message) to /MANIFEST/ERRORS.CSV now\r\n"
+	"  crc            The next 'AI' command from the BLE processor is treated as corrupted: ignored, no reply, logged\r\n"
+	"  sem            The next reply to the BLE processor does not release the I2C TX semaphore,\r\n"
+	"                 so the reply after that waits 6 s, is sent anyway and is logged\r\n"
+	"  noreply        The next 'AI' command from the BLE processor gets no reply: the AI processor hangs awake,\r\n"
+	"                 as in the field hang of 2 Dec 2026. Logged as stuck after 30 s. Only a reset ends it\r\n",
+	prvSimFault, /* The function to run. */
+	-1		/* One parameter, then any number of words for 'log' */
 };
 
 /* Structure that defines the "ver" command line command. */
@@ -1041,6 +1073,67 @@ static BaseType_t prvBle(char *pcWriteBuffer, size_t xWriteBufferLen, const char
 	}
 	else {
 		cli_append(&pcWriteBuffer, &xWriteBufferLen, "Usage: ble [clear]");
+	}
+
+	return pdFALSE;
+}
+
+/**
+ * @brief Tests the error diagnostics: 'simfault log [message]', 'simfault crc', 'simfault sem' or 'simfault noreply'.
+ *
+ * Added 2 Dec 2026 (2026-12-02_errorRecovery). Works from the console or from the BLE processor ('AI simfault ...').
+ *
+ *  - log [message]: writes an entry to ERRORS.CSV now (error_log.c), with the usual time, version and camera.
+ *    The message is the rest of the line, e.g. 'simfault log bench test 3'. Without one, a standard test message.
+ *  - crc: the next message from the BLE processor is treated as if its CRC failed. It is ignored and logged, and
+ *    the BLE processor gets no reply. Tests fix 4 (i2cRxDataReady() returns to IDLE).
+ *  - sem: the next reply to the BLE processor does not give xI2CTxSemaphore back when it has been read. The reply
+ *    after that waits I2C_TX_WAIT_MS, is sent anyway and is logged. Tests fix 3 and the semaphore bookkeeping.
+ *  - noreply: the next command from the BLE processor gets no reply, so the IF task waits in I2C_RX for ever, as
+ *    in the field hang of 2 Dec 2026 (but the console still works). After STUCK_MS (if_task.c) the stuck summary
+ *    is printed and logged. Only a reset ends it.
+ *
+ * crc, sem and noreply only set up the fault: send another 'AI' command (e.g. 'AI ver') from the BLE processor to
+ * trigger it. Typed at the console they still wait for the next command from the BLE processor.
+ *
+ * @param pcWriteBuffer   output: the reply
+ * @param xWriteBufferLen size of pcWriteBuffer
+ * @param pcCommandString the command line
+ * @return pdFALSE: no more output
+ */
+static BaseType_t prvSimFault(char *pcWriteBuffer, size_t xWriteBufferLen, const char *pcCommandString) {
+	const char *pcParameter;
+	BaseType_t lParameterStringLength;
+	const char *message;
+	BaseType_t messageLength;
+
+	configASSERT(pcWriteBuffer);
+
+	pcParameter = FreeRTOS_CLIGetParameter(pcCommandString, 1, &lParameterStringLength);
+
+	if ((lParameterStringLength == 3) && (strncmp(pcParameter, "sem", 3) == 0)) {
+		ifTask_simSkipGive();
+		cli_append(&pcWriteBuffer, &xWriteBufferLen, "simfault sem: the next reply to the BLE processor will not release the I2C TX semaphore");
+	}
+	else if ((lParameterStringLength == 7) && (strncmp(pcParameter, "noreply", 7) == 0)) {
+		simNoReply = true;
+		cli_append(&pcWriteBuffer, &xWriteBufferLen, "simfault noreply: the next command from the BLE processor will get no reply (hang)");
+	}
+	else if ((lParameterStringLength == 3) && (strncmp(pcParameter, "crc", 3) == 0)) {
+		ifTask_simCrcFail();
+		cli_append(&pcWriteBuffer, &xWriteBufferLen, "simfault crc: the next command from the BLE processor will be treated as corrupted");
+	}
+	else if ((lParameterStringLength == 3) && (strncmp(pcParameter, "log", 3) == 0)) {
+		// The message is the rest of the line, from the second word (NULL if there is none)
+		message = FreeRTOS_CLIGetParameter(pcCommandString, 2, &messageLength);
+		if (message == NULL) {
+			message = "Test entry from 'simfault log'";
+		}
+		errorLog_add("%s", message);
+		cli_append(&pcWriteBuffer, &xWriteBufferLen, "simfault log: entry written to %s", ERROR_LOG_PATH);
+	}
+	else {
+		cli_append(&pcWriteBuffer, &xWriteBufferLen, "Usage: simfault log [message] | crc | sem | noreply");
 	}
 
 	return pdFALSE;
@@ -3182,11 +3275,29 @@ static void processCommand(char *rxString) {
 	BaseType_t xMore = false;
 	APP_MSG_T send_msg;
 
+	char semaphore[120];
+
+	if (simNoReply) {
+		// 'simfault noreply': the IF task now waits in I2C_RX for a reply that never comes
+		simNoReply = false;
+		XP_LT_RED;
+		xprintf("simfault: no reply to '%s'\n", rxString);
+		XP_WHITE;
+		return;
+	}
+
 	processingWW130Command = true;
 
 	do {
-		// Wait till previous I2C comms transmission is done.
-		xSemaphoreTake(xI2CTxSemaphore, portMAX_DELAY);
+		// Wait till previous I2C comms transmission is done. If it never is, reply anyway (see I2C_TX_WAIT_MS): the IF
+		// task is waiting in I2C_RX for this reply, and its read gives the semaphore back.
+		cliState = "Waiting for the I2C TX semaphore";
+		if (!ifTask_takeI2cTx("CLI reply", I2C_TX_WAIT_MS)) {
+			ifTask_describeI2cTx(semaphore, sizeof(semaphore));
+			errorLog_add("CLI reply to '%s' waited %ums for the I2C TX semaphore, sent anyway. Semaphore %s",
+					rxString, (unsigned) I2C_TX_WAIT_MS, semaphore);
+		}
+		cliState = "Running a command from the BLE processor";
 
 		memset(cliOutBuffer, 0, CLI_OUTPUT_BUF_SIZE);
 		binaryLength = NOTBINARY; // This is the default if the response is a string. A function returning binary data will set this to the length of the binary data
@@ -3196,6 +3307,12 @@ static void processCommand(char *rxString) {
 		// TODO manage other error messages that come from the same source
 		if (startsWith(cliOutBuffer, "Command not recognised")) {
 			strcpy(cliOutBuffer, "Unrecognised");
+		}
+
+		// The last line of a string reply is what ends the command for the BLE processor and the app (#314,
+		// ww-hardware #98): never send it empty, which may not show in the app
+		if ((binaryLength < 0) && (xMore == pdFALSE) && (cliOutBuffer[0] == '\0')) {
+			strcpy(cliOutBuffer, "OK");
 		}
 
 		// Send back to MKL62BA - msg_data is the string
@@ -3227,8 +3344,16 @@ static void processCommand(char *rxString) {
 			}
 		}
 
+		if ((binaryLength < 0) && (xMore != pdFALSE)) {
+			// More lines of this command's output follow: the IF task sends this one as type 12, and only the last
+			// as the reply, type 4 (#314)
+			send_msg.msg_parameter |= IFTASK_LINE_IS_EVENT;
+		}
+
 		if (xQueueSend(xIfTaskQueue, (void *)&send_msg, __QueueSendTicksToWait) != pdTRUE) {
-			xprintf("send_msg=0x%x fail\r\n", send_msg.msg_event);
+			// The IF task will never see the reply: give the semaphore back, or the next reply waits for it
+			ifTask_giveI2cTx("CLI: reply queue send failed");
+			errorLog_add("IF task queue full: CLI reply dropped (event 0x%04x)", send_msg.msg_event);
 			xMore = pdFALSE;
 		}
 
@@ -3237,6 +3362,7 @@ static void processCommand(char *rxString) {
 	} while (xMore != pdFALSE);
 
 	processingWW130Command = false;
+	cliState = "Idle";
 }
 
 
@@ -3395,7 +3521,8 @@ static void vCmdLineTask(void *pvParameters) {
 				// Wait till previous I2C comms transmission is done.
 				// xSemaphoreTake(xI2CTxSemaphore, portMAX_DELAY);
 				send_msg.msg_data = (uint32_t)cliOutBuffer;
-				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE);
+				// The command replied "About to ..." already: this line is extra, type 12 (#314)
+				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE) | IFTASK_LINE_IS_EVENT;
 				send_msg.msg_event = APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE;
 				if (xQueueSend(xIfTaskQueue, (void *)&send_msg, __QueueSendTicksToWait) != pdTRUE)
 				{
@@ -3432,7 +3559,8 @@ static void vCmdLineTask(void *pvParameters) {
 				// Wait till previous I2C comms transmission is done.
 				// xSemaphoreTake(xI2CTxSemaphore, portMAX_DELAY);
 				send_msg.msg_data = (uint32_t)cliOutBuffer;
-				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE);
+				// The command replied "About to ..." already: this line is extra, type 12 (#314)
+				send_msg.msg_parameter = strnlen((char *)cliOutBuffer, CLI_OUTPUT_BUF_SIZE) | IFTASK_LINE_IS_EVENT;
 				send_msg.msg_event = APP_MSG_IFTASK_I2CCOMM_CLI_STRING_RESPONSE;
 				if (xQueueSend(xIfTaskQueue, (void *)&send_msg, __QueueSendTicksToWait) != pdTRUE)
 				{
@@ -3467,6 +3595,7 @@ static void vRegisterCLICommands(void)
 
 	FreeRTOS_CLIRegisterCommand(&xStatus);
 	FreeRTOS_CLIRegisterCommand(&xBle);			// BLE processor unresponsive flag
+	FreeRTOS_CLIRegisterCommand(&xSimFault);	// simulate a fault, to test the error diagnostics
 	FreeRTOS_CLIRegisterCommand(&xVer);
 	FreeRTOS_CLIRegisterCommand(&xCamera);
 	FreeRTOS_CLIRegisterCommand(&xSlots);		// Report firmware slots and camera variants
@@ -3569,12 +3698,12 @@ uint16_t cli_getState(void)
 }
 
 /**
- * Returns the internal state as a string
- * (in this task we have no states)
+ * Returns what the task is doing, as a string: idle, running a command from the BLE processor, or waiting for the
+ * I2C TX semaphore to reply (2 Dec 2026)
  */
 const char *cli_getStateString(void)
 {
-	return "-";
+	return cliState;
 }
 
 /**

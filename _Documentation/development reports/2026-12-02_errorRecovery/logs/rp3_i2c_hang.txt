@@ -1,0 +1,80 @@
+RP3 image, 3 December 2026, first boot after flashing. Pasted from the AI processor console (Tera Term).
+The sensor I2C bus was jammed (bad camera connector): the image task busy-waits in its camera init,
+the FatFS task never finishes mounting, and the processor never sleeps. The console still works.
+The output stops after 'Mounting FatFS on SD card'; the 'Command not recognised' lines are typing.
+
+**** WW500 MD. (WW500_C02) Built: 11:46:37 Dec  3 2026 ****
+
+Git branch: '261202_errorRecovery' 6bc05213-dirty
+Compiler Version: ARM GNU, 14.3.1 20250623
+
+Wakeup_event = 0x0000, WakeupEvt1 = 0x0000 Cold boot
+[hx_drv_i2cm_read_data]-L:759, Fail:-64
+PCA9574 not present at 0x20
+
+### Cold Boot ###
+FreeRTOS tickless idle is enabled. configMAX_PRIORITIES = 5
+Camera: RP v3 (IMX708)
+Enabling RP SENSOR_ENABLE
+[hx_drv_i2cm_read_data]-L:759, Fail:-62
+HM0360 not present at 0x24
+[hx_drv_i2cm_read_data]-L:759, Fail:-62
+Main camera not present at 0x1a
+Disabling RP SENSOR_ENABLE
+Initialising FreeRTOS tasks
+Created task 'CLI' Priority 4
+Created task 'IFTask' Priority 3
+Created task 'IMAGE' Priority 2
+Created task 'FAT' Priority 1
+FreeRTOS scheduler started.
+Starting CLI Task
+
+Enter 'help' to view a list of available commands.
+cmd> Starting IFTask
+I2C slave instance 0 configured at address 0x62
+I2C buffers have 256 bytes, payload is 244
+Inter-processor interrupt pulse short
+Starting FatFS Task
+Flash ID 0xEF initialised
+Fast-start record: seq 232 loaded (32 ops, 0 extra camera registers, the record's are for the other camera)
+Starting Image Task
+Slot B labelled variant 2 = RP3 (day/colour)
+Image 2304 x 1296. Raw buffer 460800. JPEG buffer 115860. JPEG compression x4
+Enabling RP SENSOR_ENABLE
+Initialising IMX708 at 0x1a (p.u. delay 10ms)
+Mounting FatFS on SD card
+Command not recognised.  Enter 'help' to view a list of available commands.
+
+
+cmd>
+Command not recognised.  Enter 'help' to view a list of available commands.
+
+cmd> ps
+Task          State  Priority  Stack    #
+************************************************
+CLI             X       4       952     1
+IMAGE           R       2       496     3
+FAT             R       1       656     4
+IDLE            R       0       316     5
+Tmr Svc         B       2       480     6
+IFTask          B       3       632     2
+
+(some seconds later)
+
+cmd> ps
+Task          State  Priority  Stack    #
+************************************************
+CLI             X       4       886     1
+IMAGE           R       2       496     3
+FAT             R       1       656     4
+IDLE            R       0       316     5
+Tmr Svc         B       2       480     6
+IFTask          B       3       632     2
+
+cmd> states
+Task  State #    State Name     Priority
+*************************************
+CLI     0       Idle    4
+IFTask  1       Idle    3
+IMAGE   0       Uninitialised   2
+FAT     0       Uninitialised   1

@@ -209,7 +209,8 @@ typedef enum {
 	APP_MSG_FATFSTASK_CLOSE_FILE				=0x0907,	// close the file after all chunks written
 	APP_MSG_FATFSTASK_SAVE_CONFIG				=0x0908,	// persist op params to CONFIG.TXT now, without unmounting (e.g. after setop / BLE change)
 	APP_MSG_FATFSTASK_GET_SD_USED				=0x0909,	// work out the % of the SD card used, for fatfs_getSdUsedPercent() ('sdused')
-	APP_MSG_FATFSTASK_LAST		 				=0x090a,
+	APP_MSG_FATFSTASK_LOG_ERROR					=0x090a,	// append an entry to ERRORS.CSV (error_log.c); msg_data = the slot
+	APP_MSG_FATFSTASK_LAST		 				=0x090b,
 
 	// Messages directed to image task
 	// IMPORTANT! Values must have a matching string in imageTaskEventString[] in image_task.c

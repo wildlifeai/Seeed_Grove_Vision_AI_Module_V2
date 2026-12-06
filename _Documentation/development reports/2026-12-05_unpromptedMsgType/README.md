@@ -80,4 +80,4 @@ such as `OK` instead of an empty one.
 |---|---|---|
 | Send unprompted lines as message type 12 | [#314](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/314) | Done, closes with [PR #317](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/pull/317) |
 | BLE processor accepts type 12 | [ww-hardware#99](https://github.com/wildlifeai/ww-hardware/issues/99) | Done on the BLE side, released with #314 |
-| Found on the bench: a card command in the seconds before `Sleep` replies `f_getcwd res = 12` (the card is unmounted after save state, during the RTC work). Fix: one fixed reply such as `SD card closed: going to sleep`, as #305 did for FILE_START. No BLE change | To be filed | Later, separate from #314 |
+| Found on the bench: a card command in the seconds before `Sleep` replies `f_getcwd res = 12` (the card is unmounted after save state, during the RTC work). Fix: one fixed reply such as `SD card closed: going to sleep`, as #305 did for FILE_START. No BLE change | [#319](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/319) | Open, separate from #314 |

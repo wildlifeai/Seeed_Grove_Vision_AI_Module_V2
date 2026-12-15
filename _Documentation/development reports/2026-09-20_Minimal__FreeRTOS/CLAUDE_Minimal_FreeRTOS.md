@@ -26,7 +26,7 @@ The tasks below have been done. The app is built and runs on the bench. Where to
 Step 7 (the FatFS task) is built and works on the bench (22 September 2026): the card mounts, the boot count increments and files can be written and read. Its design and the answers to the questions are recorded in
 [README.md](README.md) and in `ww500_minimal/doc/README.md`. Step 8 (the HM0360 image task) is built and works on the bench (22 September 2026): the camera is found, `capture` saves a JPEG named from the boot count, and `cam` shows and sets the sensor mode. The current measurements (each HM0360 mode, DPD with the camera and card fitted, sensor state over DPD) are still to be done: see "Step 8: outstanding" in [README.md](README.md).
 
-Charles committed the work at the end of 22 September 2026 (see `git log`); nothing has been pushed by Claude. `ww.mk` still selects `ww500_minimal` (set it back to `ww500_md` before a production build).
+Charles committed the work at the end of 22 September 2026 (see `git log`); nothing has been pushed by Claude. `ww.mk` still selects `ww500_minimal` (set it back to `ww500_md` before a production build). *(Update 15 December 2026, #250: `ww.mk` selects `ww500_md` again, and #240 did change `ww500_md`.)*
 
 ## Background
 

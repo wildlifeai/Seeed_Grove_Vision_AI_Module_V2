@@ -113,7 +113,8 @@ static QueueHandle_t xCliTaskQueue;
 // The character received by the UART, put here by the interrupt
 static char rxChar;
 
-static char cliInBuffer[CLI_CMD_LINE_BUF_SIZE];		/* Buffer for input */
+// One byte more than the longest line, for the terminating NUL written when Enter arrives (#250)
+static char cliInBuffer[CLI_CMD_LINE_BUF_SIZE + 1];	/* Buffer for input */
 static char cliOutBuffer[CLI_OUTPUT_BUF_SIZE];		/* Buffer for output */
 
 #ifndef WW500_MINIMAL_NO_FATFS

@@ -197,6 +197,10 @@ __Notes:__
    to the colour image in daylight. The device announces `Auto camera switch: ...` and
    reboots into the other image at the next sleep. See
    [Operational_Parameters.md](Operational_Parameters.md).
+   A device with one camera image only (HM0360-only or RP3-only) is also supported: keep op 26
+   at 0 (the default), and `AI slots` reporting the other slot as `'unknown'` is then expected.
+   See "Single-camera deployments" in
+   [slot_selector.md](../EPII_CM55M_APP_S/app/ww_projects/ww500_md/doc/slot_selector.md).
 5. **`AI light` is two-phase, not request/response.** The command only queues the request
    and returns `Checking light level...` straight away. The reading is taken after a
    throwaway single-frame capture (one register read on the gain-based build, plus a 200 ms

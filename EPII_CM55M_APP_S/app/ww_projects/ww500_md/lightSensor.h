@@ -58,4 +58,9 @@ uint16_t lightSensor_getReading(void);
 // sleep, so it is valid even before lightSensor_takeReading() is called.
 bool lightSensor_isDark(void);
 
+// True when a reading was taken this wake and its decision agrees with the
+// decision before it (the persisted op25 it replaced). Automatic camera
+// switching waits for this, so one odd reading cannot switch the camera.
+bool lightSensor_decisionConfirmed(void);
+
 #endif /* LIGHTSENSOR_H_ */

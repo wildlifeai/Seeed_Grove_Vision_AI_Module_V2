@@ -65,6 +65,11 @@ void ledFlashActivate(void);
 // return 0 if flash is inactive. Otherwise return  1 (visible) or 2 (IR)
 uint8_t ledFlashIsActive(void);
 
+// The LED the next capture's flash actually uses: ledFlashIsActive(), except
+// 0 for the IR flash in the colour image when automatic switching can move
+// the device to the HM0360 image. For describing a capture (EXIF, white balance).
+uint8_t ledFlashCaptureLed(void);
+
 // Setter for flashMode
 void ledFlashSetFlashMode(FlashLedMode_t mode);
 

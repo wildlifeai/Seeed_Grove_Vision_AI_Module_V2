@@ -989,7 +989,7 @@ static APP_MSG_DEST_T handleEventForCapturing(APP_MSG_T img_recv_msg) {
         // - before the light check below (if it runs) calls ledFlash_setActive()
         // and overwrites ledFlashIsActive() with the decision for the NEXT
         // capture. See lastCaptureFlashState's declaration.
-        lastCaptureFlashState = ledFlashIsActive();
+        lastCaptureFlashState = ledFlashCaptureLed();
 
         // measure time for the frame capture just completed
         // That is, the time since event APP_MSG_IMAGETASK_STARTCAPTURE in handleEventForInit()
@@ -1246,7 +1246,7 @@ static APP_MSG_DEST_T handleEventForCapturing(APP_MSG_T img_recv_msg) {
         				(uint8_t)fatfs_getOperationalParameter(OP_PARAMETER_CAM_WB_MODE),
         				(uint16_t)fatfs_getOperationalParameter(OP_PARAMETER_WB_RED_GAIN),
         				(uint16_t)fatfs_getOperationalParameter(OP_PARAMETER_WB_BLUE_GAIN),
-        				ledFlashIsActive());
+        				ledFlashCaptureLed());
         	}
 #endif // USE_RP2 || USE_RP3
         }
@@ -1263,7 +1263,7 @@ static APP_MSG_DEST_T handleEventForCapturing(APP_MSG_T img_recv_msg) {
         			(uint8_t)fatfs_getOperationalParameter(OP_PARAMETER_CAM_WB_MODE),
         			(uint16_t)fatfs_getOperationalParameter(OP_PARAMETER_WB_RED_GAIN),
         			(uint16_t)fatfs_getOperationalParameter(OP_PARAMETER_WB_BLUE_GAIN),
-        			ledFlashIsActive());
+        			ledFlashCaptureLed());
 #endif // USE_RP2 || USE_RP3
 
 #ifdef INVESTIGATE_BMP

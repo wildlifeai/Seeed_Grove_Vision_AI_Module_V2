@@ -139,7 +139,8 @@ Verified on the bench (details and serial evidence in
   ww-hardware #101 cover the low battery.
 * **The periodic AE light check only runs if something consumes it.**
   `aeCheckRequired = lightSensor_isRequired()`, which is true when the flash mode is
-  `FLASH_MODE_AE` (**op34**, not op13) or automatic camera switching (op26) is on. With
+  `FLASH_MODE_AE` (**op34**, not op13) or automatic camera switching can happen (op26 = 1
+  and the other slot labelled with the opposite camera, `cameraSwitch_isPossible()`). With
   both off, captures come and go with no light check at all. The `light` command is the
   exception and always forces a reading. When it is on, the device also wakes every op24
   minutes (15 by default) to take a throwaway frame and read the AE registers, which is a

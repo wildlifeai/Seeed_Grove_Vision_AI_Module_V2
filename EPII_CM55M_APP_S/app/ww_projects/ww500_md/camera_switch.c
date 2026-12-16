@@ -42,6 +42,47 @@
 /*********************************************** Global Function Definitions *********************************/
 
 /**
+ * @brief Can automatic switching actually happen on this device?
+ *
+ * See camera_switch.h. The other slot's label only changes when an image is
+ * flashed or boots, never within one wake of this image, so it is read from
+ * flash once per wake. op26 is read live.
+ */
+bool cameraSwitch_isPossible(void) {
+	// -1 = not read yet this wake, 0 = other slot does not hold the opposite camera, 1 = it does.
+	// RAM statics start again at every wake from DPD.
+	static int8_t otherSlotIsOpposite = -1;
+
+	if (fatfs_getOperationalParameter(OP_PARAMETER_SLOT_SWITCH) != 1) {
+		return false;
+	}
+
+	uint8_t self = cameraSwitch_thisVariant();
+	if (self == XIP_SLOT_VARIANT_UNKNOWN) {
+		return false;	// this build does not participate (e.g. RP2)
+	}
+
+	if (otherSlotIsOpposite < 0) {
+		int activeSlot = xip_get_active_slot();
+		if (activeSlot < 0) {
+			return false;	// try again at the next call
+		}
+		int otherVariant = xip_get_slot_variant((activeSlot == 0) ? 1 : 0);
+		if (otherVariant < 0) {
+			return false;	// flash read failed: try again at the next call
+		}
+		uint8_t opposite = (self == XIP_SLOT_VARIANT_RP3) ? XIP_SLOT_VARIANT_HM0360 : XIP_SLOT_VARIANT_RP3;
+		otherSlotIsOpposite = (otherVariant == (int) opposite) ? 1 : 0;
+		if (!otherSlotIsOpposite) {
+			XP_CYAN xprintf("[LS] Auto camera switch is on, but the other slot holds '%s', not '%s' - no light checks for switching\n",
+					cameraSwitch_variantName((uint8_t) otherVariant), cameraSwitch_variantName(opposite)); XP_WHITE
+		}
+	}
+
+	return (otherSlotIsOpposite == 1);
+}
+
+/**
  * @brief The camera variant this firmware was built as.
  *
  * @return XIP_SLOT_VARIANT_x for this build.
@@ -125,8 +166,8 @@ void cameraSwitch_labelBootSlot(void) {
  * that variant, point the bootloader at it and schedule a reset for the next
  * sleep (the same graceful mechanism as the 'switchslot' command).
  *
- * Stability: the decision itself carries hysteresis (AE_HYSTERESIS), so it
- * does not chatter at dusk/dawn; the decision persists across the reboot, so
+ * Stability: two light checks in a row must agree (the gain-based decision
+ * that ships has no hysteresis of its own, issue #204); the decision persists across the reboot, so
  * the newly booted image sees decision == its own variant and stays put; and
  * a scheduled switch is latched so repeated checks before the sleep cannot
  * fire twice.
@@ -153,6 +194,16 @@ bool cameraSwitch_autoSwitchCheck(void) {
 	uint8_t wanted = dark ? XIP_SLOT_VARIANT_HM0360 : XIP_SLOT_VARIANT_RP3;
 	if (wanted == self) {
 		return false;	// already running the right camera for the light level
+	}
+
+	// Two light checks in a row must agree before a switch. The five-camera
+	// field trial (14-16 Dec 2026) saw the decision flip for 5 s during
+	// set-up, which would have cost two reboots. The cost of waiting is one
+	// more check: the next capture, or the op24 timer wake.
+	if (!lightSensor_decisionConfirmed()) {
+		XP_CYAN xprintf("[LS] Auto camera switch: light is %s, waiting for the next check to agree before switching\n",
+				dark ? "DARK" : "BRIGHT"); XP_WHITE
+		return false;
 	}
 
 	int activeSlot = xip_get_active_slot();

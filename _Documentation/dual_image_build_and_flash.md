@@ -159,8 +159,10 @@ The sequence below exercises every path; it was run end-to-end on a WW500 C02 on
 5. `setop 26 1`, dark scene (cover both lenses — the HM0360 is the light sensor) →
    AE check decides DARK; if the other slot is unlabelled expect the guard:
    `…but other slot holds 'unknown' - staying`.
-6. Bright scene (lamp) on the night image → `Auto camera switch: light is BRIGHT -> …
-   Reset scheduled.` + BLE announcement before the reboot.
+6. Bright scene (lamp) on the night image → first check: `Auto camera switch: light is BRIGHT,
+   waiting for the next check to agree before switching`; second check (another capture) →
+   `Auto camera switch: light is BRIGHT -> … Reset scheduled.` + BLE announcement before the
+   reboot. Two checks in a row must agree since 16 December 2026.
 7. Same light again after the switch → decision holds, **no** switch line (hysteresis /
    persisted op25 — no flip-flop).
 8. Opposite light → the return switch. Restore `setop 26 0` (and any test op-params)

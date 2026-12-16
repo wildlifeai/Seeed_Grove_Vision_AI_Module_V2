@@ -22,6 +22,7 @@
 #include "fatfs_task.h"
 #include "ledFlash.h"
 #include "lightSensor.h"
+#include "camera_switch.h"	// cameraSwitch_isPossible()
 #include "pca9574.h"
 #include "exif_utc.h"	// exif_utc_get_time() for FLASH_MODE_TIME_OF_DAY
 
@@ -297,6 +298,28 @@ void ledFlashDisable(void) {
 }
 
 /**
+ * True when the selected LED is IR, this is the colour (RP3) image, and
+ * automatic camera switching can take the device to the HM0360 image.
+ *
+ * The RP3 has an IR-cut filter, so an IR flash only drains the battery. With
+ * switching possible, the RP3 image runs in the dark only between a DARK
+ * reading and the reboot into the HM0360 image, so the IR capture flash is
+ * held off there. The HM0360 STROBE on motion frames is left alone: the
+ * HM0360 does see IR, and its motion wakes bring the second light check that
+ * confirms the switch (lightSensor_decisionConfirmed()).
+ * Without switching (one image, or op26 = 0) nothing changes: the operator
+ * chose the LED for a camera that stays put.
+ */
+static bool irFlashUselessHere(void) {
+#if defined(USE_RP3)
+	return (fatfs_getOperationalParameter(OP_PARAMETER_FLASH_LED) == IR_LED)
+			&& cameraSwitch_isPossible();
+#else
+	return false;
+#endif
+}
+
+/**
  * Turns on the Flash LED if conditions are right
  *
  * This calls ledFlashEnable() or ledFlashDisable() which are the only functions
@@ -308,7 +331,7 @@ void ledFlashActivate(void) {
 		return;
 	}
 
-	if (flashActive) {
+	if (flashActive && !irFlashUselessHere()) {
 		ledFlashEnable();
 	}
 	else {
@@ -328,6 +351,18 @@ uint8_t ledFlashIsActive(void) {
 	else {
 		return 0;
 	}
+}
+
+/**
+ * The LED the capture flash actually uses for the next capture: as
+ * ledFlashIsActive(), but 0 when the IR flash is held off in the colour image
+ * (see irFlashUselessHere()). Use this to describe a capture (EXIF, white
+ * balance); ledFlashIsActive() still drives the HM0360 STROBE for motion frames.
+ *
+ * @return 0 if the capture flash is off. Otherwise 1 (visible) or 2 (IR)
+ */
+uint8_t ledFlashCaptureLed(void) {
+	return irFlashUselessHere() ? 0 : ledFlashIsActive();
 }
 
 /**

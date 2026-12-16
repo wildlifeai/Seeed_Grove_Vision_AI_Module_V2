@@ -20,6 +20,7 @@
 #include "fatfs_task.h"
 #include "ww500_md.h"	// app_getElapsedMs()
 #include "image_task.h"	// sendMsgToMaster()
+#include "camera_switch.h"	// cameraSwitch_isPossible()
 #include "xprintf.h"
 #include "printf_x.h"	// Print colours
 
@@ -78,6 +79,10 @@ typedef struct {
 /*********************************************** Local Variables ********************************************/
 
 static uint16_t lastReading = 0;
+
+// Set by each dark/bright decision this wake: true when it agrees with the
+// decision it replaced. See lightSensor_decisionConfirmed().
+static bool decisionConfirmed = false;
 
 // Buffer for messages to be sent via I2C to the BLE processor
 // TODO could make it extern and share with image_task.c
@@ -168,6 +173,7 @@ static void decideDarkBrightGainBased(void) {
 	dark = (!gain.aeConverged) || (gain.analogGain > DARK_ANALOG_GAIN_THRESHOLD);
 
 	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, dark ? 1 : 0);
+	decisionConfirmed = (dark == wasDark);
 
 	// NOTE: not too long! message must fit in MSGTOMASTERLEN
 	snprintf(msgToMaster, MSGTOMASTERLEN,
@@ -326,6 +332,7 @@ static void decideDarkBright(const LightSensorStats_t *stats) {
 	// else: within the hysteresis band - keep the previous decision
 
 	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, dark ? 1 : 0);
+	decisionConfirmed = (dark == wasDark);
 
 	// Built once so the console and the app see the same wording - '[LS]' is
 	// added only for the console print, as a marker for humans scanning the
@@ -351,8 +358,12 @@ static void decideDarkBright(const LightSensorStats_t *stats) {
 /*********************************************** Global Function Definitions *********************************/
 
 bool lightSensor_isRequired(void) {
+	// Switching only counts when it can happen: op26 on AND the other slot
+	// holds the opposite camera (cameraSwitch_isPossible()). A single-image
+	// device with op26 = 1 no longer samples the light or wakes on the op24
+	// timer for nothing (issues #165, #184).
 	return (ledFlashGetFlashMode() == FLASH_MODE_AE)
-			|| (fatfs_getOperationalParameter(OP_PARAMETER_SLOT_SWITCH) == 1);
+			|| cameraSwitch_isPossible();
 }
 
 void lightSensor_takeReading(void) {
@@ -401,4 +412,8 @@ uint16_t lightSensor_getReading(void) {
 
 bool lightSensor_isDark(void) {
 	return (fatfs_getOperationalParameter(OP_PARAMETER_AE_FLASH_STATE) == 1);
+}
+
+bool lightSensor_decisionConfirmed(void) {
+	return decisionConfirmed;
 }

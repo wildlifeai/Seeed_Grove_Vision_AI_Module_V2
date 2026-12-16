@@ -20,7 +20,10 @@
  *     dark/bright decision (OP_PARAMETER_AE_FLASH_STATE) is compared with the
  *     running variant; when they disagree - and the other slot is labelled
  *     with the wanted variant - cameraSwitch_autoSwitchCheck() switches the
- *     boot slot and schedules a reset at the next sleep.
+ *     boot slot and schedules a reset at the next sleep. A switch needs two
+ *     light checks in a row to agree (lightSensor_decisionConfirmed()), so a
+ *     single odd reading, such as a torch during set-up, cannot cost two
+ *     reboots.
  *
  * See _Documentation/camera-field-tuning-roadmap.md and
  * _Documentation/AE_Light_Sensor_Roadmap.md
@@ -66,6 +69,22 @@ const char * cameraSwitch_variantName(uint8_t variant);
  * Cheap when already recorded (no flash write). Call once per wake cycle.
  */
 void cameraSwitch_labelBootSlot(void);
+
+/**
+ * @brief Can automatic switching actually happen on this device?
+ *
+ * True only when op26 == 1, this build is a switching variant, and the other
+ * slot is labelled with the opposite variant. A single-image device, or one
+ * whose other slot has never booted, returns false, so it neither samples the
+ * light nor arms the periodic light-check wake for switching's sake
+ * (issues #165 and #184).
+ *
+ * The slot label is read from flash once per wake and cached; op26 is read
+ * live, so a 'setop 26' takes effect at once.
+ *
+ * @return true if a light decision can lead to a camera switch.
+ */
+bool cameraSwitch_isPossible(void);
 
 /**
  * @brief Automatic switching check - call after each AE light-level decision.

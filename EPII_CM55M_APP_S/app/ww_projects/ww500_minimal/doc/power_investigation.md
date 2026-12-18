@@ -1078,4 +1078,4 @@ Everything below was built and run on the bench.
   project (28 September 2026). `ww.mk` selects `ww500_minimal` and must be set back to `ww500_md` before a production build
   (and before the PR, if CI builds from `ww.mk`). `EPII_CM55M_APP_S/app/main.c` has an added `WW500_MINIMAL` block.
   `ww500_md` itself was not changed: what should be carried over is listed in `doc/README.md`, "Changes to transfer to
-  ww500_md".
+  ww500_md". *(Update 15 December 2026, #250: `ww.mk` selects `ww500_md` again, and #240 did change `ww500_md`.)*

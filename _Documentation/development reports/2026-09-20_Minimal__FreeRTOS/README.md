@@ -12,7 +12,7 @@
 issues have been filed for them yet. Changes that should be carried over to `ww500_md` are listed in
 `ww500_minimal/doc/README.md`, "Changes to transfer to ww500_md". `ww.mk` still selects `ww500_minimal`: set it back to
 `ww500_md` before the PR is merged, as the release workflow (`build_and_upload_firmware.yml`) builds whatever `ww.mk`
-selects.
+selects. *(Update 15 December 2026, #250: `ww.mk` selects `ww500_md` again, and #240 did change `ww500_md`.)*
 
 (Earlier status, 22 September 2026: steps 1-8 built and working; Charles committed the work at the end of that day.)
 
@@ -66,6 +66,13 @@ under Open items below.
 
 No GitHub issue has been filed for these. File them with the `review-finding` template if wanted (ask Charles first).
 
+*Update 15 December 2026 (#250): issues filed since for items below.* The changes to carry over to `ww500_md`:
+[#249](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/249),
+[#200](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/200),
+[#180](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/180).
+RTC trim: [#245](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/245) (the RTC is about 5 % fast, not 4 %).
+SWD: [#200](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/200).
+
 Added 28 September 2026 (the later work, see "After step 8"):
 
 - **Carry changes over to `ww500_md`:** the list in `ww500_minimal/doc/README.md`, "Changes to transfer to ww500_md"
@@ -99,8 +106,8 @@ Added 28 September 2026 (the later work, see "After step 8"):
 - **Trim the RTC** (`hx_drv_scu_set_RC32K1K_trim()` is unused) or take the time from the BLE processor: the RTC is about 4 % fast.
 - **Look at DVFS and SRAM power-down** in the SDK, for the static floor.
 - **Which block of the `hsc` clock group stops a DPD resume** when left off (U55, I3C, PUF, DMA or SDIO). Not needed if the clocks are always restored before DPD.
-- **Whether any of this applies in `ww500_md`**, with its camera, SD card and BLE link. The experiments ran only in `ww500_minimal`. Nothing has been changed in `ww500_md`.
-- **Before production builds:** set `APP_TYPE` in `ww.mk` back to `ww500_md`. The experiment commands in `ww500_minimal` change nothing unless used and can stay or be removed.
+- **Whether any of this applies in `ww500_md`**, with its camera, SD card and BLE link. The experiments ran only in `ww500_minimal`. Nothing has been changed in `ww500_md`. *(Update 15 December 2026, #250: `ww.mk` selects `ww500_md` again, and #240 did change `ww500_md`.)*
+- **Before production builds:** set `APP_TYPE` in `ww.mk` back to `ww500_md` (done, see the update in Status). The experiment commands in `ww500_minimal` change nothing unless used and can stay or be removed.
 - `platform_driver_init()` and `board_init()` (shared with `ww500_md`) were not touched. They were not found to matter: with the app's own clock changes the current fell to 4.8 mA.
 - The HM0360 has now been reintroduced (step 8): see "Step 8: outstanding" for what still has to be measured.
 
@@ -114,6 +121,7 @@ Added 28 September 2026 (the later work, see "After step 8"):
 - Bench logs (Tera Term, host timestamps): `part_b_log.txt`, `part_b_run1_log.txt` (truncated), `part_b_run2_log.txt`, `part_b_slow_24MHz_log.txt`, `part_b_fast_400MHz_log.txt`
   (FreeRTOS tick and RTC accuracy), `partd_log.txt` (DPD from the slow state), `parte_1_retention1_wake_hung_log.txt`, `parte_2_retention1_wake_ok_log.txt` and
   `parte_3_retention_tests_log.txt` (Power-down with retention)
+- `Minimal__FreeRTOS-2_log.txt`: a Tera Term log of 21 September 2026, moved into this folder on 15 December 2026 (#250)
 
 ## After step 8 (23-28 September 2026)
 

@@ -973,10 +973,10 @@ static APP_MSG_DEST_T handleEventForIdle(APP_MSG_T rxMessage) {
 	case APP_MSG_FATFSTASK_SAVE_CONFIG:
 		// Persist the Operational Parameters to CONFIG.TXT immediately, WITHOUT
 		// unmounting (unlike SAVE_STATE). Sent after a setop / BLE parameter
-		// change so the new value survives the next sleep even if no capture
-		// (which is what normally triggers SAVE_STATE) happens before DPD.
-		// Without this, a changed op param (e.g. a white-balance gain or the
-		// timelapse interval) is lost on the next wake.
+		// change so the new value is on the card at once, rather than only
+		// when SAVE_STATE runs just before the next sleep (it runs before every
+		// sleep, after inactivity or a capture sequence; see saveStateBeforeSleep()
+		// in image_task.c).
 		if (fatfs_mounted()) {
 			res = save_configuration(STATE_FILE, &dirManager);
 			if (res) {

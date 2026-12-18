@@ -156,6 +156,28 @@ void cameraSwitch_labelBootSlot(void) {
 }
 
 /**
+ * @brief Start the light decision (op25) from the camera that is running.
+ *
+ * See camera_switch.h. Only while switching can happen, so the AE flash on a
+ * device without switching keeps its op25 exactly as before.
+ */
+bool cameraSwitch_alignDecisionToImage(void) {
+	if (!cameraSwitch_isPossible()) {
+		return false;
+	}
+
+	bool imageWantsDark = (cameraSwitch_thisVariant() == XIP_SLOT_VARIANT_HM0360);
+	if (lightSensor_isDark() == imageWantsDark) {
+		return false;
+	}
+
+	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, imageWantsDark ? 1 : 0);
+	XP_CYAN xprintf("[LS] Light decision set to %s to match the running '%s' image: a switch now needs two readings that disagree with it\n",
+			imageWantsDark ? "DARK" : "BRIGHT", cameraSwitch_variantName(cameraSwitch_thisVariant())); XP_WHITE
+	return true;
+}
+
+/**
  * @brief Automatic day/night camera switching (OP_PARAMETER_SLOT_SWITCH == 1).
  *
  * Called by the image task after each AE light check (every capture, and the

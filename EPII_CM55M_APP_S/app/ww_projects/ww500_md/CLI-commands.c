@@ -2643,6 +2643,14 @@ static BaseType_t prvSetOpParam(char *pcWriteBuffer, size_t xWriteBufferLen, con
 	// Parameters are valid
 	fatfs_setOperationalParameter(index, value);
 
+	// With automatic switching possible, op25 starts from the running camera,
+	// whatever was written: the deployment's reset writes op25 = 0 on the night
+	// image too, and a stale op25 would let one reading switch the camera. The
+	// reply below shows the value kept.
+	if ((index == OP_PARAMETER_AE_FLASH_STATE) || (index == OP_PARAMETER_SLOT_SWITCH)) {
+		cameraSwitch_alignDecisionToImage();
+	}
+
 #if defined(USE_HM0360) || defined(USE_HM0360_MD)
 	// The MD settings take effect on the HM0360 at once, not only at the next sleep,
 	// so a viewer (or the app) sees the effect of the change straight away
@@ -2666,7 +2674,7 @@ static BaseType_t prvSetOpParam(char *pcWriteBuffer, size_t xWriteBufferLen, con
 		}
 	}
 
-	snprintf(pcWriteBuffer, xWriteBufferLen, "Set OpParam %d = %d", index, value);
+	snprintf(pcWriteBuffer, xWriteBufferLen, "Set OpParam %d = %d", index, fatfs_getOperationalParameter(index));
 	return pdFALSE;
 }
 

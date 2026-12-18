@@ -87,6 +87,21 @@ void cameraSwitch_labelBootSlot(void);
 bool cameraSwitch_isPossible(void);
 
 /**
+ * @brief Start the light decision (op25) from the camera that is running.
+ *
+ * When switching can happen and op25 disagrees with the running image (DARK
+ * on the colour image, BRIGHT on the night image), set op25 to the running
+ * image's own value. Without this, a stale op25 (the reset's 0 while on the
+ * night image, or the value left before a manual 'switchslot') counts as the
+ * first of the two agreeing readings, and one reading switches the camera
+ * (bench, WILD-RKDD, 18 Dec 2026). Call at cold boot and after 'setop' writes
+ * op25 or op26.
+ *
+ * @return true if op25 was changed.
+ */
+bool cameraSwitch_alignDecisionToImage(void);
+
+/**
  * @brief Automatic switching check - call after each AE light-level decision.
  *
  * When OP_PARAMETER_SLOT_SWITCH == 1 and the light wants the other camera

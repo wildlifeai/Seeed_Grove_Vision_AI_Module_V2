@@ -2035,6 +2035,10 @@ static void vImageTask(void *pvParameters) {
 
     if (woken == APP_WAKE_REASON_COLD) {
     	cameraSwitch_labelBootSlot();
+    	// A manual 'switchslot', a firmware update or a power-up can leave op25
+    	// disagreeing with this image. Start it from this image, so a switch
+    	// still needs two readings in a row (camera_switch.c).
+    	cameraSwitch_alignDecisionToImage();
         // For the record: Verbose AI generated comment follows:
 
         // Record this image's camera variant against the active firmware slot, so

@@ -162,7 +162,9 @@ The sequence below exercises every path; it was run end-to-end on a WW500 C02 on
 6. Bright scene (lamp) on the night image → first check: `Auto camera switch: light is BRIGHT,
    waiting for the next check to agree before switching`; second check (another capture) →
    `Auto camera switch: light is BRIGHT -> … Reset scheduled.` + BLE announcement before the
-   reboot. Two checks in a row must agree since 16 December 2026.
+   reboot. Two checks in a row must agree since 16 December 2026. After a manual `switchslot`
+   or a `setop 25`/`setop 26`, op25 starts from the running camera (`Light decision set to …
+   to match the running … image`), so the first opposite reading always waits.
 7. Same light again after the switch → decision holds, **no** switch line (hysteresis /
    persisted op25 — no flip-flop).
 8. Opposite light → the return switch. Restore `setop 26 0` (and any test op-params)

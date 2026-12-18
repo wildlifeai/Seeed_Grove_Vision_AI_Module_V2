@@ -42,6 +42,8 @@ wrong here goes wrong before any code is compiled.
 * Toolchain is pinned: **Arm GNU 14.3.rel1**. Build under WSL/Linux;
   `make clean` between camera variants is **mandatory** (objects don't encode the `-D`
   flags). Both variants must build, a change that compiles for one only is broken.
+  The PR gate (`check-ww500_md-app.yml`) also builds `ww500_minimal` in both variants (#248),
+  so a change to shared code (the SDK, `library/`, the makefiles) has to keep that building too.
 * **The RP3 build defines `USE_HM0360_MD` as well as `USE_RP3`** (the HM0360 is its motion
   detector); the HM0360 build defines only `USE_HM0360`. So `#ifdef USE_HM0360` leaves code
   out of the RP3 build, and `USE_HM0360 || USE_HM0360_MD` means "an HM0360 is fitted", not

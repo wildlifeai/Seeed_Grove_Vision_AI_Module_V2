@@ -1,10 +1,10 @@
 ### Compiling and Flashing images - CGP 15/8/24
 
-> **SUPERSEDED (July 2026).** Kept for historical reference. For current
-> instructions see [building_firmware.md](building_firmware.md) (toolchain,
-> camera variants, image generation) and
-> [firmware_update_and_recovery.md](firmware_update_and_recovery.md)
-> (update paths and recovery).
+> **Build and image generation sections SUPERSEDED (July 2026).** For those see
+> [building_firmware.md](building_firmware.md) (toolchain, camera variants, image
+> generation) and [firmware_update_and_recovery.md](firmware_update_and_recovery.md)
+> (update paths and recovery). The Eclipse, TeraTerm and SWD walkthroughs below are
+> not covered anywhere else and are still the reference for those tools.
 
 
 1	Instructions from Himax

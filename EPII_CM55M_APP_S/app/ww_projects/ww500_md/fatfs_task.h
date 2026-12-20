@@ -95,7 +95,7 @@ typedef enum {
 	OP_PARAMETER_IMAGES_FILE_INDEX,	// 20 Count of image folders
 	OP_PARAMETER_MD_FLASH_LED,			// 21 LED used to illuminate motion-detection frames while asleep: 0 = none, 1 = visible, 2 = IR
 	OP_PARAMETER_MD_FLASH_BRIGHTNESS_PERCENT,	// 22 Brightness of the motion-detection illumination (percent, 16 hardware levels)
-	OP_PARAMETER_AE_DARK_THRESHOLD,		// 23 AE Mean (0-255) below this means the scene is dark and the flash is needed. See AE_Light_Sensor_Roadmap.md
+	OP_PARAMETER_AE_DARK_THRESHOLD,		// 23 NO EFFECT at present: dark/bright is decided on analog gain (AE_DECISION_GAIN_BASED, lightSensor.c). Kept for #204. Was: AE Mean (0-255) below this means dark
 	OP_PARAMETER_FLASH_EVALUATE_INTERVAL,	// 24 Interval (minutes) between periodic flash-mode re-evaluations (AE light level or time-of-day window). 0 disables
 	OP_PARAMETER_AE_FLASH_STATE,		// 25 Last AE flash decision (0/1). Runtime state, persisted so it survives DPD - not user-set
 	OP_PARAMETER_SLOT_SWITCH,		// 26 Automatic light-based camera image switching: 0 = off (manual 'switchslot' only), 1 = automatic (see camera_switch.c)

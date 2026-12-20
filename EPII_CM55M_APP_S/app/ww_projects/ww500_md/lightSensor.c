@@ -41,6 +41,8 @@
 // entered below OP_PARAMETER_AE_DARK_THRESHOLD, but only left once brightness
 // rises above (threshold + AE_HYSTERESIS), so the decision does not chatter
 // when the light sits near the boundary.
+// Neither this nor OP_PARAMETER_AE_DARK_THRESHOLD (op 23) has any effect while
+// AE_DECISION_GAIN_BASED is defined, as it is below (#204).
 //#define AE_HYSTERESIS 12
 #define AE_HYSTERESIS 0
 

@@ -12,7 +12,7 @@
 ## In short
 
 - **Aim:** run the HM0360 image (IR flash) at night and the RP3 image (colour, no flash) by day, switching
-  automatically (op 26 = 1).
+  automatically (`OP_PARAMETER_SLOT_SWITCH` (op 26) = 1).
 - **Problem:** one odd light reading can reboot the camera into the wrong image.
 - **Request:** [#326](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/326) asks for four guards.
   Victor's closed [PR #325](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/pull/325) is a benched
@@ -37,5 +37,5 @@ None yet.
 | Item | Issue | State |
 |---|---|---|
 | Four guards for day/night switching | [#326](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/326) | This thread, plan in review |
-| Dark threshold is fixed, with no hysteresis | [#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204) | Open, proposed to stay separate |
-| Single-camera deployments: no light checks that cannot lead to a switch (item 2) | [#184](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/184) | Step 4 of the plan |
+| The light level that counts as dark is fixed in the code, with no margin between dark and bright | [#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204) | Open, proposed to stay separate |
+| Single-camera deployments: no light checks that cannot lead to a switch (item 2) | [#184](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/184) | Step 3 of the plan |

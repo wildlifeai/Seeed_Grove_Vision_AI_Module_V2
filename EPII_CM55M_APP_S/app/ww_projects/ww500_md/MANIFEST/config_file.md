@@ -62,7 +62,7 @@ captured first.
 |    20 | OP_PARAMETER_IMAGES_FILE_INDEX 		| 0             | Count of image folders |
 |    21 | OP_PARAMETER_MD_FLASH_LED 			| 2             | LED used to illuminate motion-detection frames while asleep: 0 = none, 1 = visible, 2 = IR |
 |    22 | OP_PARAMETER_MD_FLASH_BRIGHTNESS_PERCENT | 5          | Brightness of the motion-detection illumination (percent; 16 hardware levels; approximately, 0 means 'dim', not 'off' - op21 = 0 is the off switch). The firmware default was 50 from 8 July to 25 October 2026, when it was set back to 5 to match CONFIG.TXT. Raise it if night MD is too dim; the LED remains STROBE-gated to each MD frame's ~15 ms integration window, so this scales pulse amplitude, not duty cycle |
-|    23 | OP_PARAMETER_AE_DARK_THRESHOLD 		| 65            | AE Mean (0-255) below this means the scene is dark and the flash is needed |
+|    23 | OP_PARAMETER_AE_DARK_THRESHOLD 		| 65            | **No effect at present.** Dark or bright is now decided on the HM0360's analog gain, with a limit fixed in the firmware (`lightSensor.c`). Kept, and still readable and settable, until [#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204) decides what replaces it. Was: AE Mean (0-255) below this means the scene is dark |
 |    24 | OP_PARAMETER_FLASH_EVALUATE_INTERVAL 	| 15            | Interval (minutes) between periodic flash-mode re-evaluations (AE light level or time-of-day window). 0 disables. No periodic wake while op 34 = 0 (flash off), bench-checked 26 October 2026 |
 |    25 | OP_PARAMETER_AE_FLASH_STATE 			| 0             | Last AE flash decision (0/1). Runtime state - leave as 0 |
 |    26 | OP_PARAMETER_SLOT_SWITCH 				| 0             | Automatic light-based camera image switching: 0 = off (manual `switchslot` only), 1 = automatic (night image in the dark, colour image in daylight; reboots at the next sleep). Keep 0 on a single-camera device (one image only): with 1 it still wakes every op 24 minutes for light checks it cannot act on (#184, see `doc/slot_selector.md`) |
@@ -135,7 +135,7 @@ The capture flash has four modes, set by OP_PARAMETER_FLASH_MODE:
 | Mode          | Value | Behaviour |
 |---------------|-------|-----------|
 | Off           | 0     | Never fires |
-| AE-driven     | 1     | Fires when the AE light sensor judges the scene dark - see OP_PARAMETER_AE_DARK_THRESHOLD |
+| AE-driven     | 1     | Fires when the AE light sensor judges the scene dark (analog gain above a fixed limit, or auto-exposure not settled) |
 | Always on     | 2     | Fires on every capture |
 | Time of day   | 3     | Fires within a UTC window: OP_PARAMETER_FLASH_TOD_START (minutes after midnight) for OP_PARAMETER_FLASH_TOD_DURATION minutes (wraps past midnight) |
 
@@ -157,9 +157,9 @@ by whether the capture flash is currently armed.
 |----------------------------|---------|
 | MD illumination            | OP_PARAMETER_MD_FLASH_LED / OP_PARAMETER_MD_FLASH_BRIGHTNESS_PERCENT |
 
-Tuning: OP_PARAMETER_AE_DARK_THRESHOLD (dark below this AE Mean value; default 65) and
-OP_PARAMETER_FLASH_EVALUATE_INTERVAL (minutes between re-evaluations when no timelapse
-runs). See _Documentation/AE_Light_Sensor_Roadmap.md and
+Tuning: OP_PARAMETER_FLASH_EVALUATE_INTERVAL (minutes between re-evaluations when no timelapse
+runs). The dark/bright limit cannot be tuned: OP_PARAMETER_AE_DARK_THRESHOLD (op 23) has no
+effect at present ([#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204)). See _Documentation/AE_Light_Sensor_Roadmap.md and
 _Documentation/development reports/2026-08-24_light_sensor_review/flash_led_modes_proposal.md
 in the firmware repository.
 

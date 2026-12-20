@@ -60,6 +60,12 @@ AE_SAMPLE_COUNT is defined as 16 and AE_SAMPLE_GAP_MS as 120 (in `ledFlash.h` - 
 across the sampled frames into a structure of type `HM0360_AE_STATS_T`. Gain (analog/digital) is tracked
 separately, only as a running maximum, and used solely to compute a `gainRailed` flag — there is no min/mean
 of gain.
+
+> **Steps 5 to 7, and section 2b, describe the original mean-AE decision, which is compiled out.** The firmware now
+> makes one reading and says dark if analog gain is above 2 (`DARK_ANALOG_GAIN_THRESHOLD`) or auto-exposure has not
+> settled (`AE_DECISION_GAIN_BASED`, `lightSensor.c`). `OP_PARAMETER_AE_DARK_THRESHOLD` (op 23) therefore has no effect
+> at present ([#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204)).
+
 7. The data from the previous step is passed to `ledFlashNewAEStats()` which is to
 "Decide the flash state from ...the light sensor". The mean AE value is compared
 against Operational Parameter `OP_PARAMETER_AE_DARK_THRESHOLD` (and a hysteresis of AE_HYSTERESIS is applied)
@@ -135,7 +141,7 @@ HM0360 AE registers  →  hm0360_md_getAEStats()  →  ledFlashNewAEStats()  →
 | 13 | `OP_PARAMETER_FLASH_LED` | 0 | Capture flash: 0 = off, 1 = visible (AE-driven), 2 = IR (AE-driven) |
 | 21 | `OP_PARAMETER_MD_FLASH_LED` | 2 | LED for motion-detection illumination while asleep: 0/1/2 |
 | 22 | `OP_PARAMETER_MD_FLASH_BRIGHTNESS_PERCENT` | 5 | MD illumination brightness (0 means *dim*, not *off* — gated by op21, not this) |
-| 23 | `OP_PARAMETER_AE_DARK_THRESHOLD` | 65 | AE Mean below this → dark |
+| 23 | `OP_PARAMETER_AE_DARK_THRESHOLD` | 65 | **No effect at present** ([#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204)). Was: AE Mean below this → dark |
 | 24 | `OP_PARAMETER_AE_CHECK_INTERVAL` | 15 min | Periodic light-check wake interval (0 disables) |
 | 25 | `OP_PARAMETER_AE_FLASH_STATE` | — | Runtime: last decision (0/1), persisted. Not user-set. |
 | 26 | `OP_PARAMETER_SLOT_SWITCH` | 0 | 0 = manual `switchslot` only; 1 = automatic day/night switching |
@@ -269,6 +275,8 @@ A user watching the app during a dusk transition sees nothing happen until the s
 (if any). A periodic "light check: BRIGHT (mean 74)" BLE line would close that gap too.
 
 ### 6.3 Threshold may need re-validation against the new aggregate metric
+
+**Superseded:** op 23 has no effect at present, see [#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204).
 
 `OP_PARAMETER_AE_DARK_THRESHOLD` = 65 was derived (`AE_Light_Sensor_Roadmap.md` §3) from a
 303-image dataset of **single-frame** AE_MEAN values, before `hm0360_md_getAEStats()`

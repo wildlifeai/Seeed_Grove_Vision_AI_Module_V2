@@ -12,10 +12,24 @@ Thread: [README.md](README.md). Request:
 ## In short
 
 - We agree with all four guards in #326 and will write them one at a time, using PR #325 as reference.
-- Two parts would be simpler than PR #325: when op 25 is corrected, and when the IR flash is blocked.
+- Two parts would be simpler than PR #325: when the stored light decision (`OP_PARAMETER_AE_FLASH_STATE`) is
+  corrected, and when the IR flash is blocked.
 - Switching by time of day may be more reliable than light in many cases. It does not exist yet, and we would like
   Victor's view on it.
 - There are four questions for Victor at the end.
+
+## The settings involved
+
+Each is named in full where it is first used below, then by number.
+
+| Op | Name | What it does |
+|---|---|---|
+| 24 | `OP_PARAMETER_FLASH_EVALUATE_INTERVAL` | Minutes between timed wakes to check the light |
+| 25 | `OP_PARAMETER_AE_FLASH_STATE` | The last light decision: 0 = bright, 1 = dark. Set by the firmware, and kept through sleep |
+| 26 | `OP_PARAMETER_SLOT_SWITCH` | Automatic camera switching: 0 = off, 1 = on |
+| 34 | `OP_PARAMETER_FLASH_MODE` | When the flash is used: 0 = off, 1 = when dark, 2 = always, 3 = time of day |
+| 35 | `OP_PARAMETER_FLASH_TOD_START` | Time of day: start, in minutes after midnight UTC |
+| 36 | `OP_PARAMETER_FLASH_TOD_DURATION` | Time of day: how long it lasts, in minutes |
 
 ## Process
 
@@ -25,9 +39,10 @@ commits. One commit per step, so each can be understood alone.
 ## Steps
 
 1. **Two readings before a switch** (`lightSensor.c`, `camera_switch.c`). Switch only if this light decision matches
-   the previous one, held in op 25, which survives sleep.
-2. **Start op 25 from the running image** (`camera_switch.c`, `image_task.c`, `CLI-commands.c`). Otherwise a stale
-   op 25 counts as the first reading, as Victor found on the bench. Done at cold boot and after `setop 26`.
+   the previous one, held in `OP_PARAMETER_AE_FLASH_STATE` (op 25), which survives sleep.
+2. **Start op 25 from the running image** (`camera_switch.c`, `image_task.c`, `CLI-commands.c`): dark for the HM0360
+   image, bright for the RP3 image. Otherwise an out-of-date op 25 counts as the first reading, as Victor found on
+   the bench. Done at cold boot and whenever `OP_PARAMETER_SLOT_SWITCH` (op 26) is set.
 3. **Check the light only if a switch is possible** (`camera_switch.c`, `lightSensor.c`): op 26 = 1 and the other
    slot labelled with the other camera. This saves pointless wakes on single-camera units
    ([#184](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/184) item 2).
@@ -38,14 +53,14 @@ commits. One commit per step, so each can be understood alone.
 6. **Bench, both images:**
    - a single odd reading does not switch
    - dark then light gives one switch each way
-   - a stale op 25 does not cause a switch on one reading
+   - an out-of-date op 25 does not cause a switch on one reading
    - with only one slot labelled, there are no light checks for switching
    - the IR flash is off on RP3 photos and on for HM0360 photos
    - wake-to-frame time is not noticeably longer, as step 3 adds a flash memory read
 
 ## Differences from PR #325
 
-- **Op 25 (step 2).** PR #325 also corrects op 25 after `setop 25`, so `setop 25 0` can reply
+- **The stored light decision, op 25 (step 2).** PR #325 also corrects op 25 after `setop 25`, so `setop 25 0` can reply
   `Set OpParam 25 = 1`. The app may expect its own value back. Correcting only after `setop 26` avoids this, as #326
   says the app writes op 26 last.
 - **IR flash (step 4).** PR #325 blocks the IR flash on the RP3 only when switching is possible. If IR never helps the
@@ -53,18 +68,47 @@ commits. One commit per step, so each can be understood alone.
 
 ## Not fixed by this work
 
-- **Threshold.** Dark is still decided by one fixed gain value with no hysteresis
-  ([#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204)). Two readings stop a blip, but a
-  light level that sits on the threshold could still switch back and forth.
-- **Delay.** Two readings can be seconds apart (motion) or a full op 24 interval apart. At the app's 30 minutes, a
-  quiet dusk switch could come up to 30 minutes later than now.
+### How dark is decided (#204)
+
+[#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204) is about the light decision itself.
+This work changes what we do with that decision, not how it is made.
+
+- **The rule today.** The HM0360 raises its analog gain as the light falls. The firmware says dark if the gain is above
+  2, or if the HM0360's automatic exposure has not settled. Otherwise it says bright.
+- **The 2 is fixed in the code.** Nobody can adjust it for a site. The old setting for this,
+  `OP_PARAMETER_AE_DARK_THRESHOLD` (op 23), no longer has any effect. Its descriptions in the
+  code comments and docs now say so (20 December). It stays in place until #204 decides what should replace it.
+- **There is no margin (hysteresis).** The same value is used for going dark and for going bright, so a scene close to
+  it can flip between the two. Victor's bench tests were close to it: gain 1 to 3 with the camera covered by hand, and
+  3 to 4 in a closet.
+- **Why it matters here.** Needing two readings stops a single odd one. It does not stop a scene near the limit from
+  giving two dark readings, then later two bright ones, with a reboot each time. If the bench or the field shows that,
+  #204 is the place to fix it.
+
+### A later switch at dusk when nothing is moving
+
+The light is checked after each photo request, and on a timer set by `OP_PARAMETER_FLASH_EVALUATE_INTERVAL` (op 24).
+The app sets op 24 to 30 minutes. By a "quiet dusk" we mean one with no animals about, so that only the timer wakes the
+camera. For example:
+
+| Time | What happens | Today | With two readings |
+|---|---|---|---|
+| 18:00 | Timer check: bright | RP3 stays | RP3 stays |
+| 18:30 | Timer check: dark | Switches to HM0360 | Waits for a second reading |
+| 19:00 | Timer check: dark | | Switches to HM0360 |
+
+So the switch comes one interval, 30 minutes, later. If an animal appears at 18:45, its photos are taken by the RP3 in
+the dark with no flash, and are probably of little use. The light check after them is the second dark reading, so
+the camera then switches. The cost is about one visit's photos each evening, at most.
 
 ## Option: switch by time of day
 
 Charles points out that the firmware already has a time-of-day switch, which may be more reliable in many cases.
 
-- **What exists today:** op 34 = 3 turns the *flash* on in a fixed daily window: op 35 is the start (minutes after
-  midnight, UTC) and op 36 the duration. It does not choose the camera: op 26 uses only the light reading.
+- **What exists today:** `OP_PARAMETER_FLASH_MODE` (op 34) = 3 turns the *flash* on in a fixed daily window.
+  `OP_PARAMETER_FLASH_TOD_START` (op 35) is the start (minutes after midnight, UTC) and
+  `OP_PARAMETER_FLASH_TOD_DURATION` (op 36) the duration. It does not choose the camera: op 26 uses only the light
+  reading.
 - **Today's two settings can disagree.** With op 34 = 3 and op 26 = 1, the clock controls the flash while the light
   controls the camera, so the HM0360 image could be running with the flash off.
 - **What it could become:** a new op 26 value, for example 2, that picks the camera from the same window.
@@ -91,6 +135,7 @@ Charles points out that the firmware already has a time-of-day switch, which may
 
 **For Charles**
 
-1. Is the extra delay at dusk acceptable, or should an unconfirmed reading trigger an early re-check, say after one
-   minute? Suggestion: accept it for now.
-2. Should #204 stay separate? Suggestion: yes.
+1. Is the later switch at dusk (example above) acceptable, or should a first dark reading trigger an early re-check,
+   say after one minute? Suggestion: accept it for now.
+2. Should #204 (how dark is decided) stay a separate piece of work? Suggestion: yes, unless the bench shows the camera
+   switching back and forth.

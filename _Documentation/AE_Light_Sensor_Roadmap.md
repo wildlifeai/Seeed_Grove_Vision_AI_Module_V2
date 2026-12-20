@@ -4,6 +4,11 @@
 **Authors:** Victor Anton, CGP  
 **Status:** Phase 2 Implemented (see notes added to sections 5.2/5.3)
 
+> **Update, 20 December 2026:** `OP_PARAMETER_AE_DARK_THRESHOLD` (op 23), described throughout this document, has no
+> effect at present. Dark or bright is now decided on analog gain, with a limit fixed in `lightSensor.c`
+> (`AE_DECISION_GAIN_BASED`). Op 23 is kept until [#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204)
+> decides what replaces it.
+
 ---
 
 ## 1. Objective
@@ -109,7 +114,7 @@ Two new entries to add to the `OP_PARAMETERS_E` enum:
 
 | Index | Name | Default | Range | Description |
 |-------|------|---------|-------|-------------|
-| 23 | `OP_PARAMETER_AE_DARK_THRESHOLD` | 65 | 0–255 | AE Mean below this → dark → flash needed |
+| 23 | `OP_PARAMETER_AE_DARK_THRESHOLD` | 65 | 0–255 | AE Mean below this → dark → flash needed. **No effect at present, see the update at the top** |
 | 24 | `OP_PARAMETER_AE_CHECK_INTERVAL` | 15 | 0–1440 | Interval (minutes) between periodic AE light-level checks. 0 disables. |
 
 These follow the existing Operational Parameter pattern: stored in `CONFIG.TXT`, tuneable

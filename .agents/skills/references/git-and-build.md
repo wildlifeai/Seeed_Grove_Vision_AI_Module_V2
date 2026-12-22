@@ -23,6 +23,13 @@ wrong here goes wrong before any code is compiled.
   production). A change to a string the nRF or the app parses needs the matching nRF in that
   database first: on 8 Oct 2026 #260's `Motion` wake reached it while the database still held
   an nRF that only knew `MD `.
+* **A branch can reach the dev firmware database without merging.** Run
+  `build_and_upload_firmware.yml` by hand from the branch with `environment: dev`, which has no
+  approval gate. It builds both images from the branch head in CI, so their versions are known
+  to the catalogue, unlike a hand-built image. The app offers each camera the newest build in
+  the catalogue, so **the next upload from anywhere replaces it**, including any merge into
+  `dev` that lacks the branch's change. Used on 18 Dec 2026 to put the closed #325 on trial
+  cameras before review.
 * **Check whether the clone is shallow before any branch analysis.** A shallow clone makes
   `git merge-base` return *empty* rather than fail, so ahead/behind counts, fork points and
   overlap tables come out confidently wrong, and a trial merge dies with `refusing to merge
@@ -42,6 +49,8 @@ wrong here goes wrong before any code is compiled.
 * Toolchain is pinned: **Arm GNU 14.3.rel1**. Build under WSL/Linux;
   `make clean` between camera variants is **mandatory** (objects don't encode the `-D`
   flags). Both variants must build, a change that compiles for one only is broken.
+  The PR gate (`check-ww500_md-app.yml`) also builds `ww500_minimal` in both variants (#248),
+  so a change to shared code (the SDK, `library/`, the makefiles) has to keep that building too.
 * **The RP3 build defines `USE_HM0360_MD` as well as `USE_RP3`** (the HM0360 is its motion
   detector); the HM0360 build defines only `USE_HM0360`. So `#ifdef USE_HM0360` leaves code
   out of the RP3 build, and `USE_HM0360 || USE_HM0360_MD` means "an HM0360 is fitted", not

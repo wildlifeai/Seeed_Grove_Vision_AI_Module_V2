@@ -20,7 +20,8 @@
  *     dark/bright decision (OP_PARAMETER_AE_FLASH_STATE) is compared with the
  *     running variant; when they disagree - and the other slot is labelled
  *     with the wanted variant - cameraSwitch_autoSwitchCheck() switches the
- *     boot slot and schedules a reset at the next sleep.
+ *     boot slot and schedules a reset at the next sleep. Two decisions in a
+ *     row must agree first (lightSensor_decisionConfirmed(), #326).
  *
  * See _Documentation/camera-field-tuning-roadmap.md and
  * _Documentation/AE_Light_Sensor_Roadmap.md
@@ -70,8 +71,8 @@ void cameraSwitch_labelBootSlot(void);
 /**
  * @brief Automatic switching check - call after each AE light-level decision.
  *
- * When OP_PARAMETER_SLOT_SWITCH == 1 and the light wants the other camera
- * variant, switches the boot slot and schedules a reset at the next sleep.
+ * When OP_PARAMETER_SLOT_SWITCH == 1 and two light decisions in a row want
+ * the other camera variant, switches the boot slot and schedules a reset at the next sleep.
  *
  * @return true if a switch was scheduled.
  */

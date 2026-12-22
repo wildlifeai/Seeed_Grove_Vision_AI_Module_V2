@@ -81,6 +81,12 @@ typedef struct {
 
 static uint16_t lastReading = 0;
 
+// True when this wake's latest dark/bright decision agrees with the decision
+// before it (the persisted OP_PARAMETER_AE_FLASH_STATE it replaced). Cleared at
+// the start of every reading, so a failed reading never counts as agreeing.
+// See lightSensor_decisionConfirmed().
+static bool decisionConfirmed = false;
+
 // Buffer for messages to be sent via I2C to the BLE processor
 // TODO could make it extern and share with image_task.c
 static char msgToMaster[MSGTOMASTERLEN];
@@ -170,6 +176,7 @@ static void decideDarkBrightGainBased(void) {
 	dark = (!gain.aeConverged) || (gain.analogGain > DARK_ANALOG_GAIN_THRESHOLD);
 
 	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, dark ? 1 : 0);
+	decisionConfirmed = (dark == wasDark);
 
 	// NOTE: not too long! message must fit in MSGTOMASTERLEN
 	snprintf(msgToMaster, MSGTOMASTERLEN,
@@ -328,6 +335,7 @@ static void decideDarkBright(const LightSensorStats_t *stats) {
 	// else: within the hysteresis band - keep the previous decision
 
 	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, dark ? 1 : 0);
+	decisionConfirmed = (dark == wasDark);
 
 	// Built once so the console and the app see the same wording - '[LS]' is
 	// added only for the console print, as a marker for humans scanning the
@@ -366,6 +374,8 @@ void lightSensor_takeReading(void) {
 }
 
 void lightSensor_takeReadingForced(void) {
+	decisionConfirmed = false;	// until this reading agrees with the one before
+
 #ifdef AE_DECISION_GAIN_BASED
 	decideDarkBrightGainBased();
 #else
@@ -403,4 +413,19 @@ uint16_t lightSensor_getReading(void) {
 
 bool lightSensor_isDark(void) {
 	return (fatfs_getOperationalParameter(OP_PARAMETER_AE_FLASH_STATE) == 1);
+}
+
+/**
+ * @brief Whether the latest light decision agrees with the one before it.
+ *
+ * Automatic camera switching waits for this (cameraSwitch_autoSwitchCheck()),
+ * so a single odd reading cannot switch the camera (#326). The decision before
+ * is the persisted OP_PARAMETER_AE_FLASH_STATE, so the two readings can be in
+ * different wakes. A 'light' command's reading counts as one of them.
+ *
+ * @return true if a reading was made this wake and its decision matches the
+ * decision it replaced; false if not, or if no reading succeeded this wake.
+ */
+bool lightSensor_decisionConfirmed(void) {
+	return decisionConfirmed;
 }

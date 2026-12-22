@@ -58,4 +58,7 @@ uint16_t lightSensor_getReading(void);
 // sleep, so it is valid even before lightSensor_takeReading() is called.
 bool lightSensor_isDark(void);
 
+// True if this wake's latest reading agrees with the decision before it (#326).
+bool lightSensor_decisionConfirmed(void);
+
 #endif /* LIGHTSENSOR_H_ */

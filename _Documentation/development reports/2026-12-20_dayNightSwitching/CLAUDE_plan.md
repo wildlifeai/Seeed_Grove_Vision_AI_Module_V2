@@ -133,9 +133,25 @@ Charles points out that the firmware already has a time-of-day switch, which may
 4. Would time-of-day switching suit your deployments, and could the app set the window from the site's location and
    date?
 
+**Victor's answers (21 December 2026)**
+
+1. Yes, the plan matches #326, including both differences. Four guards, one commit each, nothing else.
+2. No. When deploying, the app resets every op to its default in index order, so op 25 = 0 is written before op 26,
+   and op 26 = 1 is the last write. Device Check and the light sensor screen do not write op 25. So aligning op 25 at
+   cold boot and after `setop 26` is enough.
+3. Yes, all our RP3 modules are the standard version with an IR-cut filter, not NoIR. So step 4 always blocks the IR
+   capture flash on the RP3.
+4. The light sensor proved reliable in Victor's tests. Time of day becomes a separate issue only if the field shows
+   otherwise.
+
 **For Charles**
 
 1. Is the later switch at dusk (example above) acceptable, or should a first dark reading trigger an early re-check,
    say after one minute? Suggestion: accept it for now.
 2. Should #204 (how dark is decided) stay a separate piece of work? Suggestion: yes, unless the bench shows the camera
    switching back and forth.
+
+**Charles's answers (21 December 2026)**
+
+1. No change for the later switch at dusk: accepted as it is.
+2. #204 is not part of this work.

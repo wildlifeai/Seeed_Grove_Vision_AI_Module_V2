@@ -125,8 +125,9 @@ void cameraSwitch_labelBootSlot(void) {
  * that variant, point the bootloader at it and schedule a reset for the next
  * sleep (the same graceful mechanism as the 'switchslot' command).
  *
- * Stability: the decision itself carries hysteresis (AE_HYSTERESIS), so it
- * does not chatter at dusk/dawn; the decision persists across the reboot, so
+ * Stability: two light decisions in a row must agree before a switch
+ * (lightSensor_decisionConfirmed(), #326), as the gain-based decision has no
+ * hysteresis of its own (#204); the decision persists across the reboot, so
  * the newly booted image sees decision == its own variant and stays put; and
  * a scheduled switch is latched so repeated checks before the sleep cannot
  * fire twice.
@@ -153,6 +154,15 @@ bool cameraSwitch_autoSwitchCheck(void) {
 	uint8_t wanted = dark ? XIP_SLOT_VARIANT_HM0360 : XIP_SLOT_VARIANT_RP3;
 	if (wanted == self) {
 		return false;	// already running the right camera for the light level
+	}
+
+	// One reading is not enough: a torch or a hand over the lens would cost
+	// two reboots. Wait until the next reading agrees (the next capture, or
+	// the OP_PARAMETER_FLASH_EVALUATE_INTERVAL timer wake).
+	if (!lightSensor_decisionConfirmed()) {
+		XP_CYAN xprintf("[LS] Auto camera switch: light is %s, waiting for the next check to agree before switching\n",
+				dark ? "DARK" : "BRIGHT"); XP_WHITE
+		return false;
 	}
 
 	int activeSlot = xip_get_active_slot();

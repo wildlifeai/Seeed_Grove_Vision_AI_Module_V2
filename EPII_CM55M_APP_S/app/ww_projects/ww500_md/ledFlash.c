@@ -52,6 +52,7 @@ static void FlashOffTimerCallback(TimerHandle_t xTimer);
 #endif // TIMER_TURNS_OFF_FLASH
 
 static void evaluateTimeOfDay(void);
+static FlashLeds_t captureLeds(uint16_t ledInUse);
 
 /*************************************** External variables *******************************************/
 
@@ -108,6 +109,27 @@ static void FlashOffTimerCallback(TimerHandle_t xTimer) {
     }
 }
 #endif // TIMER_TURNS_OFF_FLASH
+
+/**
+ * The LEDs the capture flash may use in this build.
+ *
+ * The RP3 camera has an IR-cut filter (all our RP3 modules are the standard
+ * version, not NoIR), so an IR flash adds nothing to an RP3 photo and only
+ * uses the battery. In the RP3 build the IR LED is therefore removed from the
+ * capture flash; a visible LED, if selected, still fires (#326). The HM0360
+ * STROBE that lights motion-detection frames is separate and unchanged: it uses
+ * OP_PARAMETER_MD_FLASH_LED, and the HM0360 does see IR.
+ *
+ * @param ledInUse the LEDs selected for the capture flash (OP_PARAMETER_FLASH_LED)
+ * @return the LEDs the capture flash may actually use
+ */
+static FlashLeds_t captureLeds(uint16_t ledInUse) {
+#if defined(USE_RP3)
+	return (FlashLeds_t) (ledInUse & ~IR_LED);
+#else
+	return (FlashLeds_t) ledInUse;
+#endif // USE_RP3
+}
 
 /********************************** Public Function Definitions ***********************/
 
@@ -308,7 +330,8 @@ void ledFlashActivate(void) {
 		return;
 	}
 
-	if (flashActive) {
+	// No LED left for the capture (the IR LED alone, in the RP3 build): stay off
+	if (flashActive && (captureLeds(fatfs_getOperationalParameter(OP_PARAMETER_FLASH_LED)) != 0)) {
 		ledFlashEnable();
 	}
 	else {
@@ -331,6 +354,25 @@ uint8_t ledFlashIsActive(void) {
 }
 
 /**
+ * The LEDs that actually light the next capture.
+ *
+ * As ledFlashIsActive(), but without the IR LED in the RP3 build (see
+ * captureLeds()). Use it to describe a capture: the EXIF flash field and the
+ * white-balance correction. ledFlashIsActive() still decides whether the
+ * motion-detection STROBE is armed, which this does not change.
+ *
+ * @return 0 if the capture flash is off. Otherwise 1 (visible), 2 (IR) or 3 (both)
+ */
+uint8_t ledFlashCaptureLed(void) {
+	if (flashActive) {
+		return (uint8_t) captureLeds(fatfs_getOperationalParameter(OP_PARAMETER_FLASH_LED));
+	}
+	else {
+		return 0;
+	}
+}
+
+/**
  * Sets flashMode and flashActive from operational parameter values.
  *
  * Call when the Operational Parameters have been loaded from SD card (also
@@ -344,7 +386,7 @@ uint8_t ledFlashIsActive(void) {
  */
 void ledFlashSetFlashModeFromOpParam(uint16_t ledInUse, uint16_t flashModeParam) {
 
-	ledFlashSelectLED(ledInUse);
+	ledFlashSelectLED(captureLeds(ledInUse));	// not the IR LED in the RP3 build
 	flashMode = (FlashLedMode_t) flashModeParam;
 
 	switch (flashMode) {

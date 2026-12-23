@@ -38,6 +38,7 @@ Branch `261220_DayNightSwitching`, from `dev` at `f21e7702`.
 | 1 | Two readings before a switch, see below | Committed 23 Dec (`789341b5`). To be benched with step 2 |
 | 2 | Start op 25 from the running image, see below | Coded 23 Dec, benched with step 1 (run 1, below): pass |
 | 3 | Check the light only if a switch is possible, see below | Coded 23 Dec |
+| 4 | No IR LED in the RP3 capture flash, see below | Coded 23 Dec |
 
 ### Step 1: two readings before a switch
 
@@ -79,6 +80,20 @@ Branch `261220_DayNightSwitching`, from `dev` at `f21e7702`.
 - `cameraSwitch_alignDecisionToImage()` (step 2) uses it too, so op 25 is no longer changed on a device that cannot
   switch.
 - **Cost:** with op 26 = 1, each wake reads the slot label from flash before the first photo. To measure on the bench.
+
+### Step 4: no IR LED in the RP3 capture flash
+
+- All our RP3 modules have an IR-cut filter (Victor, 21 Dec), so an IR flash adds nothing to an RP3 photo. In the RP3
+  build, `captureLeds()` (`ledFlash.c`) removes the IR LED from the capture flash, always, not only when switching is
+  possible (one of the two differences from PR #325). A visible LED, if `OP_PARAMETER_FLASH_LED` (op 13) selects it
+  as well (op 13 = 3), still fires.
+- `ledFlashActivate()` leaves the flash off when no LED is left, so with op 13 = 2 the RP3 capture flash never fires.
+- New `ledFlashCaptureLed()`: the LEDs that really light the capture. It feeds the EXIF flash field
+  (`lastCaptureFlashState`) and the white-balance correction (`img_correct_process_mode()`, `image_task.c`), so an RP3
+  photo is no longer described as IR-lit.
+- Unchanged: `ledFlashIsActive()` still decides whether the HM0360 STROBE lights motion-detection frames (with
+  `OP_PARAMETER_MD_FLASH_LED`, op 21), as the HM0360 sees IR; and the console's `Flash is currently armed`. The HM0360
+  build is unchanged, except that it no longer enables the flash when op 13 = 0 selects no LED.
 
 ## Bench run 1: steps 1 and 2 (23 December 2026)
 

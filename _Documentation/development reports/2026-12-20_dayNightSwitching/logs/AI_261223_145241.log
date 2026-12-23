@@ -1,0 +1,726 @@
+[2026-12-23 14:52:41.773] ==== console.py: COM4 at 921600 baud, 30 ms per character typed, log D:\Development\wildlife.ai\Seeed_Grove_Vision_AI_Module_V2\_Documentation\development reports\2026-12-20_dayNightSwitching\logs\AI_261223_145241.log
+[2026-12-23 14:52:48.519] ==== install_pair: waiting for a boot
+[2026-12-23 14:52:48.679] ==== console.py: client 127.0.0.1:26021 connected
+[2026-12-23 14:53:04.657] ==== console.py: client 127.0.0.1:26024 connected
+[2026-12-23 14:53:23.572] 1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+[2026-12-23 14:53:23.572] Please input any key to enter X-Modem mode in 30 ms 
+[2026-12-23 14:53:23.572] waiting input key...
+[2026-12-23 14:53:23.572] slot flash_offset 0x00000000
+[2026-12-23 14:53:23.573] New MemDesp himax_sec_SB_image_process PASS
+[2026-12-23 14:53:23.573] set_memory_s_ns
+[2026-12-23 14:53:23.573] HX_DSP_FLAG 1
+[2026-12-23 14:53:23.633] jump_addr=0x10000000
+[2026-12-23 14:53:23.633] Compiler Version: ARM GNU, 14.3.1 20250623
+[2026-12-23 14:53:23.633] **** WW500 MD. (WW500_C02) Built: 12:56:13 Dec 23 2026 ****
+[2026-12-23 14:53:23.633] Git branch: '261220_DayNightSwitching' 789341b5-dirty
+[2026-12-23 14:53:23.633] Compiler Version: ARM GNU, 14.3.1 20250623
+[2026-12-23 14:53:23.633] Wakeup_event = 0x0000, WakeupEvt1 = 0x0000 Cold boot
+[2026-12-23 14:53:23.633] PCA9574 present at 0x20
+[2026-12-23 14:53:23.633] DEBUG: ledFlashSelectLED(0)
+[2026-12-23 14:53:23.634] Initialised LED Flash
+[2026-12-23 14:53:23.634] ### Cold Boot ###
+[2026-12-23 14:53:23.634] FreeRTOS tickless idle is enabled. configMAX_PRIORITIES = 5
+[2026-12-23 14:53:24.070] 1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+[2026-12-23 14:53:24.070] Please input any key to enter X-Modem mode in 30 ms 
+[2026-12-23 14:53:24.133] waiting input key...
+[2026-12-23 14:53:24.133] slot flash_offset 0x00000000
+[2026-12-23 14:53:24.133] New MemDesp himax_sec_SB_image_process PASS
+[2026-12-23 14:53:24.133] set_memory_s_ns
+[2026-12-23 14:53:24.133] HX_DSP_FLAG 1
+[2026-12-23 14:53:24.133] jump_addr=0x10000000
+[2026-12-23 14:53:24.133] Compiler Version: ARM GNU, 14.3.1 20250623
+[2026-12-23 14:53:24.133] **** WW500 MD. (WW500_C02) Built: 12:56:13 Dec 23 2026 ****
+[2026-12-23 14:53:24.133] Git branch: '261220_DayNightSwitching' 789341b5-dirty
+[2026-12-23 14:53:24.133] Compiler Version: ARM GNU, 14.3.1 20250623
+[2026-12-23 14:53:24.133] Wakeup_event = 0x0000, WakeupEvt1 = 0x0000 Cold boot
+[2026-12-23 14:53:24.133] PCA9574 present at 0x20
+[2026-12-23 14:53:24.133] DEBUG: ledFlashSelectLED(0)
+[2026-12-23 14:53:24.133] Initialised LED Flash
+[2026-12-23 14:53:24.133] ### Cold Boot ###
+[2026-12-23 14:53:24.133] FreeRTOS tickless idle is enabled. configMAX_PRIORITIES = 5
+[2026-12-23 14:53:25.567] Camera: RP v3 (IMX708)
+[2026-12-23 14:53:25.567] Enabling RP SENSOR_ENABLE
+[2026-12-23 14:53:25.629] HM0360 present at 0x24
+[2026-12-23 14:53:25.629] Main camera present at 0x1a
+[2026-12-23 14:53:25.629] Disabling RP SENSOR_ENABLE
+[2026-12-23 14:53:25.629] Initialising FreeRTOS tasks
+[2026-12-23 14:53:25.629] Created task 'CLI' Priority 4
+[2026-12-23 14:53:25.629] Created task 'IFTask' Priority 3
+[2026-12-23 14:53:25.629] Created task 'IMAGE' Priority 2
+[2026-12-23 14:53:25.629] Created task 'FAT' Priority 1
+[2026-12-23 14:53:25.629] FreeRTOS scheduler started.
+[2026-12-23 14:53:25.629] Starting CLI Task
+[2026-12-23 14:53:25.629] Enter 'help' to view a list of available commands.
+[2026-12-23 14:53:25.629] cmd> Starting IFTask
+[2026-12-23 14:53:25.629] I2C slave instance 0 configured at address 0x62
+[2026-12-23 14:53:25.629] I2C buffers have 256 bytes, payload is 244
+[2026-12-23 14:53:25.629] Inter-processor interrupt pulse short
+[2026-12-23 14:53:25.629] Starting FatFS Task
+[2026-12-23 14:53:25.629] Flash ID 0xEF initialised
+[2026-12-23 14:53:25.629] Fast-start record: seq 289 loaded (32 ops, 0 extra camera registers)
+[2026-12-23 14:53:25.629] Starting Image Task
+[2026-12-23 14:53:25.629] Image 2304 x 1296. Raw buffer 460800. JPEG buffer 115860. JPEG compression x4
+[2026-12-23 14:53:25.629] Enabling RP SENSOR_ENABLE
+[2026-12-23 14:53:25.629] Initialising IMX708 at 0x1a (p.u. delay 10ms)
+[2026-12-23 14:53:25.692] Mounting FatFS on SD card ^C
+[2026-12-23 14:53:25.692] cmd> AE: restored exposure 724 gain code 0
+[2026-12-23 14:53:25.692] WD1[340a6a20], WD2_J[340a6a20], WD3_RAW[34036220], JPAuto[340361a0]
+[2026-12-23 14:53:25.692] sensor_type: 15
+[2026-12-23 14:53:25.692] DEBUG: ledFlashBrightness(5%) [brbits = 0x0]
+[2026-12-23 14:53:25.692] DEBUG: ledFlashSelectLED(0)
+[2026-12-23 14:53:25.692] [LS] In ledFlashSetFlashModeFromOpParam with 0 Mode 0
+[2026-12-23 14:53:25.692] DEBUG: ledFlashDisable()
+[2026-12-23 14:53:25.692] Initialising HM0360 at 0x24 for MD only.
+[2026-12-23 14:53:25.692]    Inhibiting MD
+[2026-12-23 14:53:25.692]    Changing mode from 2 to 0 with nFrames=0, sleepTime=0 sleepCount = 0xffff
+[2026-12-23 14:53:25.734] ==== console_send: ver
+[2026-12-23 14:53:25.879] ver
+[2026-12-23 14:53:25.880] WW500_C02 12:56:13 Dec 23 2026
+[2026-12-23 14:53:25.880] cmd> HM0360 registers initialised for MD.
+[2026-12-23 14:53:25.880] Model file name in flash is '3V1.TFL'
+[2026-12-23 14:53:25.880] Initialising NN with 2412/ETHOS-U 2411 library. Arena size 524288
+[2026-12-23 14:53:25.880] Ethos-U55 device initialised
+[2026-12-23 14:53:25.880] Looking for model '3V1.TFL' in flash or SD card
+[2026-12-23 14:53:25.880] Meta data found in flash
+[2026-12-23 14:53:25.880] 000: 4c 42 41 4c 00 00 00 00  02 00 14 00 4e 6f 74 20 LBAL........Not 
+[2026-12-23 14:53:25.880] 010: 61 20 70 65 72 73 6f 6e  00 00 00 00 00 00 00 00 a person........
+[2026-12-23 14:53:25.880] 020: 50 65 72 73 6f 6e 00 00  00 00 00 00 00 00 00 00 Person..........
+[2026-12-23 14:53:25.880] 030: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 040: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 050: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 060: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 070: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 080: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 090: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 0a0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 0b0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 0c0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 0d0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 0e0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.880] 0f0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.883] >> ver
+[2026-12-23 14:53:25.884] ==== console.py: client 127.0.0.1:26021 disconnected
+[2026-12-23 14:53:25.942] 100: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.942] 110: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.942] 120: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.942] 130: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:53:25.942] 140: 00 00 00 00 00 00 00 00  00 00 00 00 33 56 31 2e ............3V1.
+[2026-12-23 14:53:25.942] 150: 54 46 4c 00 00 00 00 00  00 00 00 00             TFL.........    
+[2026-12-23 14:53:25.942] Magic: 0x4c41424c Model '3V1.TFL' has 2 labels of 20 bytes:
+[2026-12-23 14:53:25.942] 0 = 'Not a person'
+[2026-12-23 14:53:25.942] 1 = 'Person'
+[2026-12-23 14:53:25.942] Model file name in flash is '3V1.TFL'
+[2026-12-23 14:53:25.942] Flash already contains model '3V1.TFL'; loading from flash.
+[2026-12-23 14:53:25.942] TFLM Ethos-U55 Model Fingerprint
+[2026-12-23 14:53:25.942] ---------------------------------
+[2026-12-23 14:53:25.943] Schema version : 3 (expected 3)
+[2026-12-23 14:53:25.943] Subgraphs      : 1
+[2026-12-23 14:53:25.943] Operators      : 1
+[2026-12-23 14:53:25.943]   Op 0: CUSTOM (ethos-u), weight bytes: 595020
+[2026-12-23 14:53:25.943] Input tensor   : i8 [1,32,32,3], scale 1/255, zero point -128
+[2026-12-23 14:53:25.943]                  'input.4_te_transform'
+[2026-12-23 14:53:25.943] Output tensor  : i8 [1,2], scale 1/256, zero point -128
+[2026-12-23 14:53:25.943]                  'Xq.1'
+[2026-12-23 14:53:25.943] Output values  : probabilities (softmax quantization, scale 1/256, zero point -128). Percent = (value + 128) / 2.56
+[2026-12-23 14:53:25.943] Total weight bytes : 595062
+[2026-12-23 14:53:25.943] ---------------------------------
+[2026-12-23 14:53:25.943] There are 2 classes (2)
+[2026-12-23 14:53:25.943] Initialised neural network.
+[2026-12-23 14:53:25.943] NN Initialisation took 50ms
+[2026-12-23 14:53:25.943] Image sensor and data path initialised for camera RP v3
+[2026-12-23 14:53:25.943]   Camera system enabled.
+[2026-12-23 14:53:25.943]   Neural network enabled.
+[2026-12-23 14:53:25.943]   Flash LED(s) in use: 0
+[2026-12-23 14:53:25.943]   Flash brightness: 5%
+[2026-12-23 14:53:25.943]   Flash is currently not armed.
+[2026-12-23 14:53:25.943]   Flash duration 100ms
+[2026-12-23 14:53:25.943]   MD disabled.
+[2026-12-23 14:53:25.943]   Timelapse disabled.
+[2026-12-23 14:53:26.052] ==== console.py: client 127.0.0.1:26028 connected
+[2026-12-23 14:53:26.066] OK
+[2026-12-23 14:53:26.066] Directory '/MANIFEST' exists
+[2026-12-23 14:53:26.066] SD card initialised. CWD is '0:/'
+[2026-12-23 14:53:26.067] Loading configuration: CWD is '0:/MANIFEST'
+[2026-12-23 14:53:26.067] 'CONFIG.TXT' found. (Next image #264), camera enabled. Flash brightness 5
+[2026-12-23 14:53:26.067] Retaining existing images directory (91 <= 100) '/MEDIA/a965e690/IMAGES.000'
+[2026-12-23 14:53:26.067] Directory '/MEDIA/a965e690/IMAGES.000' exists
+[2026-12-23 14:53:26.067] FatFs setup took 458ms
+[2026-12-23 14:53:26.067] Inactivity period set at 5000ms
+[2026-12-23 14:53:26.067] ^C
+[2026-12-23 14:53:26.155] ==== console_send: slots
+[2026-12-23 14:53:26.368] >> slots
+[2026-12-23 14:53:26.378] cmd> slots
+[2026-12-23 14:53:26.378] Active slot 0 running 'RP3 (day/colour)'. Slot A: 'RP3 (day/colour)', Slot B: 'HM0360 (night/IR)'. Auto-switch: on
+[2026-12-23 14:53:26.381] ==== console.py: client 127.0.0.1:26028 disconnected
+[2026-12-23 14:53:26.532] ==== console.py: client 127.0.0.1:26030 connected
+[2026-12-23 14:53:26.565] cmd> ^C
+[2026-12-23 14:53:26.635] ==== console_send: firmware R6C23E18.IMG
+[2026-12-23 14:53:27.066] cmd> firmware R6C23
+[2026-12-23 14:53:27.066] IF Task received event 'Awake' (0x070f). Rx data = 0x00000000
+[2026-12-23 14:53:27.066] Fast-start record: seq 289 matches CONFIG.TXT
+[2026-12-23 14:53:27.066] IF Task received event 'FreeRTOS Initialised' (0x0710). Rx data = 0x00000000
+[2026-12-23 14:53:27.066] Sending 31 bytes: Header 4, payload 25, checksum 2 'Wake 2024-01-01T00:00:02Z' (type 12)
+[2026-12-23 14:53:27.067] 000: 80 0c 19 00 57 61 6b 65  20 32 30 32 34 2d 30 31 ....Wake 2024-01
+[2026-12-23 14:53:27.067] 010: 2d 30 31 54 30 30 3a 30  30 3a 30 32 5a 8b d0    -01T00:00:02Z.. 
+[2026-12-23 14:53:27.067] Assert inter-processor interrupt.
+[2026-12-23 14:53:27.067] IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+[2026-12-23 14:53:27.067] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000005c1
+[2026-12-23 14:53:27.067] Inter-processor interrupt released (message read).
+[2026-12-23 14:53:27.068] I2C transmission complete.
+[2026-12-23 14:53:27.068] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:53:27.128] E1
+[2026-12-23 14:53:27.128] IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+[2026-12-23 14:53:27.128] Received I2C message.
+[2026-12-23 14:53:27.128] 000: 80 01 08 00 73 65 6c 66  74 65 73 74 38 a9       ....selftest8.  
+[2026-12-23 14:53:27.128] MKL62BA command received: 'selftest'
+[2026-12-23 14:53:27.128] selfTest 0000
+[2026-12-23 14:53:27.129] IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+[2026-12-23 14:53:27.129] IF Task received event 'String Response' (0x0703). Rx data = 0x30013d78
+[2026-12-23 14:53:27.129] Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 0000' (type 4)
+[2026-12-23 14:53:27.129] 000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 30 30 30 ....selfTest 000
+[2026-12-23 14:53:27.129] 010: 30 7f b8                                         0..             
+[2026-12-23 14:53:27.129] Assert inter-processor interrupt.
+[2026-12-23 14:53:27.129] IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+[2026-12-23 14:53:27.191] 8
+[2026-12-23 14:53:27.191] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000624
+[2026-12-23 14:53:27.191] Inter-processor interrupt released (message read).
+[2026-12-23 14:53:27.191] I2C transmission complete.
+[2026-12-23 14:53:27.191] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:53:27.254] .IM
+[2026-12-23 14:53:27.254] IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+[2026-12-23 14:53:27.254] Received I2C message.
+[2026-12-23 14:53:27.254] 000: 80 01 06 00 73 64 75 73  65 64 b7 16             ....sdused..    
+[2026-12-23 14:53:27.254] MKL62BA command received: 'sdused'
+[2026-12-23 14:53:27.254] IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+[2026-12-23 14:53:27.254] FatFS Task received event 'Get SD used' (0x0909). Rx data = 0x00000000
+[2026-12-23 14:53:27.254] sdused 3
+[2026-12-23 14:53:27.254] IF Task received event 'String Response' (0x0703). Rx data = 0x30013d78
+[2026-12-23 14:53:27.254] Sending 14 bytes: Header 4, payload 8, checksum 2 'sdused 3' (type 4)
+[2026-12-23 14:53:27.254] 000: 80 04 08 00 73 64 75 73  65 64 20 33 45 41       ....sdused 3EA  
+[2026-12-23 14:53:27.254] Assert inter-processor interrupt.
+[2026-12-23 14:53:27.254] IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+[2026-12-23 14:53:27.254] G
+[2026-12-23 14:53:27.254] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000068a
+[2026-12-23 14:53:27.254] Inter-processor interrupt released (message read).
+[2026-12-23 14:53:27.317] I2C transmission complete.
+[2026-12-23 14:53:27.318] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:53:27.318] firmware: current active slot is 0
+[2026-12-23 14:53:27.318] firmware: programming slot 1 from /MANIFEST/R6C23E18.IMG
+[2026-12-23 14:53:27.318] erase_firmware_slot: slot 1 — full erase  16 x 64KB blocks  0x00100000–0x001fffff
+[2026-12-23 14:53:27.338] >> firmware R6C23E18.IMG
+[2026-12-23 14:53:30.072] erase_firmware_slot: slot 1 erased OK  0x00100000–0x001fffff
+[2026-12-23 14:53:30.072] write_firmware_from_sd: slot 1 — full image
+[2026-12-23 14:53:30.072]   file  0x00000000–0x00080fff  →  flash 0x00100000–0x00180fff  (528384 bytes)
+[2026-12-23 14:53:30.116] ==== console.py: client 127.0.0.1:26030 disconnected
+[2026-12-23 14:53:31.638] write_firmware_from_sd: slot 1 written and chunk-verified OK
+[2026-12-23 14:53:31.638]   flash 0x00100000–0x00180fff  (528384 bytes)
+[2026-12-23 14:53:31.638] verify_firmware_slot: slot 1 — verifying flash 0x00100000 onwards
+[2026-12-23 14:53:32.013] verify_firmware_slot: slot 1 verify OK  0x00100000–0x00180fff  (528384 bytes)
+[2026-12-23 14:53:32.074] write_slot_selector: slot 1 selector written OK
+[2026-12-23 14:53:32.137] Slot B labelled variant 0 = unknown
+[2026-12-23 14:53:32.137] firmware: slot 1 updated OK. Type 'reset' to boot the new image.
+[2026-12-23 14:53:32.137] Firmware update OK. Executes at next reset.
+[2026-12-23 14:53:58.943] ==== console.py: client 127.0.0.1:26039 connected
+[2026-12-23 14:53:58.952] cmd> ^C
+[2026-12-23 14:53:59.046] ==== console_send: reset
+[2026-12-23 14:53:59.257] >> reset
+[2026-12-23 14:53:59.269] cmd> reset
+[2026-12-23 14:53:59.269] Forcing reset soon.
+[2026-12-23 14:54:00.823] ==== console.py: client 127.0.0.1:26039 disconnected
+[2026-12-23 14:54:01.105] ==== console.py: client 127.0.0.1:26041 connected
+[2026-12-23 14:54:59.316] cmd> Inactive for 60000ms
+[2026-12-23 14:54:59.316] IMAGE Task received event 'Image Event Inactivity' (0x0a00). Rx data = 0x00000000
+[2026-12-23 14:54:59.317] IMAGE Task state changed from 'Init' (1) to 'Save State' (5)
+[2026-12-23 14:54:59.317] IMAGE task sending event 0x0904. Rx data = 0x00000000
+[2026-12-23 14:54:59.317] FatFS Task received event 'Save State' (0x0904). Rx data = 0x00000000
+[2026-12-23 14:55:00.251] Saved state to SD card. Image sequence number = 264
+[2026-12-23 14:55:00.252] Fast-start record: unchanged (seq 289)
+[2026-12-23 14:55:00.252] IMAGE Task received event 'Image Event Disk Write Complete' (0x0a06). Rx data = 0x00000000
+[2026-12-23 14:55:02.942] RTC calibration: -45300 ppm (-4.53 %), saved
+[2026-12-23 14:55:02.943] Image task ready to sleep.
+[2026-12-23 14:55:02.943] IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+[2026-12-23 14:55:02.943] Sending 119 bytes: Header 4, payload 113, checksum 2 'Sleep 264 249 44 88 338 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 91 0 2 50 65 0 0 1 286 326 1 110 1 15 4 0 0 0 724 0 ' (type 12)
+[2026-12-23 14:55:02.943] 000: 80 0c 71 00 53 6c 65 65  70 20 32 36 34 20 32 34 ..q.Sleep 264 24
+[2026-12-23 14:55:02.943] 010: 39 20 34 34 20 38 38 20  33 33 38 20 31 20 31 30 9 44 88 338 1 10
+[2026-12-23 14:55:02.943] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20 00 0 2000 5 1 0 
+[2026-12-23 14:55:02.943] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30 100 0 3 1 57 2 0
+[2026-12-23 14:55:03.006] 040: 20 39 31 20 30 20 32 20  35 30 20 36 35 20 30 20  91 0 2 50 65 0 
+[2026-12-23 14:55:03.006] 050: 30 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31 0 1 286 326 1 11
+[2026-12-23 14:55:03.006] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37 0 1 15 4 0 0 0 7
+[2026-12-23 14:55:03.006] 070: 32 34 20 30 20 0e bc                             24 0 ..         
+[2026-12-23 14:55:03.006] Assert inter-processor interrupt.
+[2026-12-23 14:55:03.006] IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+[2026-12-23 14:55:03.007] IMAGE Task state changed from 'Save State' (5) to 'Uninitialised' (0)
+[2026-12-23 14:55:03.007] FatFS task sending event 0x0a06. Tx data = 0x00000000
+[2026-12-23 14:55:03.007] IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+[2026-12-23 14:55:03.007] Deferring event 0x070e
+[2026-12-23 14:55:03.007] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00017c60
+[2026-12-23 14:55:03.007] Inter-processor interrupt released (message read).
+[2026-12-23 14:55:03.007] I2C transmission complete.
+[2026-12-23 14:55:03.007] Dropping event 0x070e: the Sleep message was read
+[2026-12-23 14:55:03.007] IF task ready to sleep.
+[2026-12-23 14:55:03.007] DEBUG: ledFlashDisable()
+[2026-12-23 14:55:03.007] HM0360 MD sensitivity 2
+[2026-12-23 14:55:03.007] Preparing HM0360 for MD:   HM0360 Motion Detection off (the frame interval, op 11, is 0).
+[2026-12-23 14:55:03.007]    Inhibiting MD
+[2026-12-23 14:55:03.008]    Changing mode from 0 to 2 with nFrames=1, sleepTime=0 sleepCount = 0xffff
+[2026-12-23 14:55:03.008]  No LED flashes.
+[2026-12-23 14:55:03.008] >>> Reset by watchdog
+[2026-12-23 14:55:03.008] hx_drv_watchdog_start
+[2026-12-23 14:55:03.008] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:55:03.252] 1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+[2026-12-23 14:55:03.252] Please input any key to enter X-Modem mode in 30 ms 
+[2026-12-23 14:55:03.252] waiting input key...
+[2026-12-23 14:55:03.252] slot flash_offset 0x00100000
+[2026-12-23 14:55:03.252] New MemDesp himax_sec_SB_image_process PASS
+[2026-12-23 14:55:03.252] set_memory_s_ns
+[2026-12-23 14:55:03.252] HX_DSP_FLAG 1
+[2026-12-23 14:55:03.314] jump_addr=0x10000000
+[2026-12-23 14:55:03.315] Compiler Version: ARM GNU, 14.3.1 20250623
+[2026-12-23 14:55:03.315] **** WW500 MD. (WW500_C02) Built: 14:18:49 Dec 23 2026 ****
+[2026-12-23 14:55:03.315] Git branch: '261220_DayNightSwitching' 37a5da8a-dirty
+[2026-12-23 14:55:03.315] Compiler Version: ARM GNU, 14.3.1 20250623
+[2026-12-23 14:55:03.315] Wakeup_event = 0x0000, WakeupEvt1 = 0x0000 Cold boot
+[2026-12-23 14:55:03.315] PCA9574 present at 0x20
+[2026-12-23 14:55:03.315] DEBUG: ledFlashSelectLED(0)
+[2026-12-23 14:55:03.315] Initialised LED Flash
+[2026-12-23 14:55:03.315] ### Cold Boot ###
+[2026-12-23 14:55:03.315] FreeRTOS tickless idle is enabled. configMAX_PRIORITIES = 5
+[2026-12-23 14:55:04.605] ==== console.py: client 127.0.0.1:26055 connected
+[2026-12-23 14:55:04.706] ==== console_send: dpd
+[2026-12-23 14:55:04.761] Camera: RP v3 (IMX708)
+[2026-12-23 14:55:04.762] Enabling RP SENSOR_ENABLE
+[2026-12-23 14:55:04.762] HM0360 present at 0x24
+[2026-12-23 14:55:04.762] Main camera present at 0x1a
+[2026-12-23 14:55:04.762] Disabling RP SENSOR_ENABLE
+[2026-12-23 14:55:04.762] Initialising FreeRTOS tasks
+[2026-12-23 14:55:04.762] Created task 'CLI' Priority 4
+[2026-12-23 14:55:04.762] Created task 'IFTask' Priority 3
+[2026-12-23 14:55:04.762] Created task 'IMAGE' Priority 2
+[2026-12-23 14:55:04.762] Created task 'FAT' Priority 1
+[2026-12-23 14:55:04.762] FreeRTOS scheduler started.
+[2026-12-23 14:55:04.762] Starting CLI Task
+[2026-12-23 14:55:04.762] Enter 'help' to view a list of available commands.
+[2026-12-23 14:55:04.762] cmd> ^C
+[2026-12-23 14:55:04.762] cmd> dStarting IFTask
+[2026-12-23 14:55:04.762] I2C slave instance 0 configured at address 0x62
+[2026-12-23 14:55:04.762] I2C buffers have 256 bytes, payload is 244
+[2026-12-23 14:55:04.762] Inter-processor interrupt pulse short
+[2026-12-23 14:55:04.762] Starting FatFS Task
+[2026-12-23 14:55:04.762] Flash ID 0xEF initialised
+[2026-12-23 14:55:04.762] Fast-start record: seq 289 loaded (32 ops, 0 extra camera registers)
+[2026-12-23 14:55:04.762] Starting Image Task
+[2026-12-23 14:55:04.824] pSlot B labelled variant 2 = RP3 (day/colour)
+[2026-12-23 14:55:04.824] [LS] Auto camera switch is on, but the other slot holds 'RP3 (day/colour)', not 'HM0360 (night/IR)': no light checks for switching
+[2026-12-23 14:55:04.824] Image 2304 x 1296. Raw buffer 460800. JPEG buffer 115860. JPEG compression x4
+[2026-12-23 14:55:04.824] Enabling dRP SENSOR_ENABLE
+[2026-12-23 14:55:04.824] Initialising IMX708 at 0x1a (p.u. delay 10ms)
+[2026-12-23 14:55:04.824] Mounting FatFS on SD card AE: restored exposure 724 gain code 0
+[2026-12-23 14:55:04.824] WD1[340a6a20], WD2_J[340a6a20], WD3_RAW[34036220], JPAuto[340361a0]
+[2026-12-23 14:55:04.824] sensor_type: 15
+[2026-12-23 14:55:04.824] DEBUG: ledFlashBrightness(5%) [brbits = 0x0]
+[2026-12-23 14:55:04.824] DEBUG: ledFlashSelectLED(0)
+[2026-12-23 14:55:04.824] [LS] In ledFlashSetFlashModeFromOpParam with 0 Mode 0
+[2026-12-23 14:55:04.824] DEBUG: ledFlashDisable()
+[2026-12-23 14:55:04.858] >> dpd
+[2026-12-23 14:55:04.858] ==== console.py: client 127.0.0.1:26055 disconnected
+[2026-12-23 14:55:04.865] ==== console_send: slots
+[2026-12-23 14:55:04.887] Initialising HM0360 at 0x24 for MD only.
+[2026-12-23 14:55:04.887]    Inhibiting MD
+[2026-12-23 14:55:04.887]    Changing mode from 2 to 0 with nFrames=0, sleepTime=0 sleepCount = 0xffff
+[2026-12-23 14:55:04.887] Forcing DPD by clearing inactivity period
+[2026-12-23 14:55:04.887] cmd> ^C
+[2026-12-23 14:55:05.071] cmd> slotsHM0360 registers initialised for MD.
+[2026-12-23 14:55:05.071] Model file name in flash is '3V1.TFL'
+[2026-12-23 14:55:05.071] Initialising NN with 2412/ETHOS-U 2411 library. Arena size 524288
+[2026-12-23 14:55:05.071] Ethos-U55 device initialised
+[2026-12-23 14:55:05.071] Looking for model '3V1.TFL' in flash or SD card
+[2026-12-23 14:55:05.071] Meta data found in flash
+[2026-12-23 14:55:05.071] 000: 4c 42 41 4c 00 00 00 00  02 00 14 00 4e 6f 74 20 LBAL........Not 
+[2026-12-23 14:55:05.071] 010: 61 20 70 65 72 73 6f 6e  00 00 00 00 00 00 00 00 a person........
+[2026-12-23 14:55:05.071] 020: 50 65 72 73 6f 6e 00 00  00 00 00 00 00 00 00 00 Person..........
+[2026-12-23 14:55:05.071] 030: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.071] 040: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 050: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 060: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 070: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 080: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 090: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 0a0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 0b0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 0c0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 0d0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 0e0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 0f0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 100: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 110: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 120: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 130: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:55:05.072] 140: 00 00 00 00 00 00 00 00  00 00 00 00 33 56 31 2e ............3V1.
+[2026-12-23 14:55:05.072] 150: 54 46 4c 00 00 00 00 00  00 00 00 00             TFL.........    
+[2026-12-23 14:55:05.103] >> slots
+[2026-12-23 14:55:05.133] Active slot 1 running 'RP3 (day/colour)'. Slot A: 'RP3 (day/colour)', Slot B: 'RP3 (day/colour)'. Auto-switch: on
+[2026-12-23 14:55:05.133] cmd> Magic: 0x4c41424c Model '3V1.TFL' has 2 labels of 20 bytes:
+[2026-12-23 14:55:05.133] 0 = 'Not a person'
+[2026-12-23 14:55:05.133] 1 = 'Person'
+[2026-12-23 14:55:05.133] Model file name in flash is '3V1.TFL'
+[2026-12-23 14:55:05.133] Flash already contains model '3V1.TFL'; loading from flash.
+[2026-12-23 14:55:05.133] TFLM Ethos-U55 Model Fingerprint
+[2026-12-23 14:55:05.133] ---------------------------------
+[2026-12-23 14:55:05.133] Schema version : 3 (expected 3)
+[2026-12-23 14:55:05.134] Subgraphs      : 1
+[2026-12-23 14:55:05.134] Operators      : 1
+[2026-12-23 14:55:05.134]   Op 0: CUSTOM (ethos-u), weight bytes: 595020
+[2026-12-23 14:55:05.134] Input tensor   : i8 [1,32,32,3], scale 1/255, zero point -128
+[2026-12-23 14:55:05.134]                  'input.4_te_transform'
+[2026-12-23 14:55:05.134] Output tensor  : i8 [1,2], scale 1/256, zero point -128
+[2026-12-23 14:55:05.134]                  'Xq.1'
+[2026-12-23 14:55:05.134] Output values  : probabilities (softmax quantization, scale 1/256, zero point -128). Percent = (value + 128) / 2.56
+[2026-12-23 14:55:05.134] Total weight bytes : 595062
+[2026-12-23 14:55:05.134] ---------------------------------
+[2026-12-23 14:55:05.134] There are 2 classes (2)
+[2026-12-23 14:55:05.134] Initialised neural network.
+[2026-12-23 14:55:05.134] NN Initialisation took 50ms
+[2026-12-23 14:55:05.134] Image sensor and data path initialised for camera RP v3
+[2026-12-23 14:55:05.134]   Camera system enabled.
+[2026-12-23 14:55:05.134]   Neural network enabled.
+[2026-12-23 14:55:05.134]   Flash LED(s) in use: 0
+[2026-12-23 14:55:05.134]   Flash brightness: 5%
+[2026-12-23 14:55:05.134]   Flash is currently not armed.
+[2026-12-23 14:55:05.134]   Flash duration 100ms
+[2026-12-23 14:55:05.134]   MD disabled.
+[2026-12-23 14:55:05.134]   Timelapse disabled.
+[2026-12-23 14:55:05.134] OK
+[2026-12-23 14:55:05.134] Directory '/MANIFEST' exists
+[2026-12-23 14:55:05.134] SD card initialised. CWD is '0:/'
+[2026-12-23 14:55:05.134] Loading configuration: CWD is '0:/MANIFEST'
+[2026-12-23 14:55:05.134] 'CONFIG.TXT' found. (Next image #264), camera enabled. Flash brightness 5
+[2026-12-23 14:55:05.134] Retaining existing images directory (91 <= 100) '/MEDIA/a965e690/IMAGES.000'
+[2026-12-23 14:55:05.134] Directory '/MEDIA/a965e690/IMAGES.000' exists
+[2026-12-23 14:55:05.134] FatFs setup took 388ms
+[2026-12-23 14:55:05.134] Inactivity period set at 5000ms
+[2026-12-23 14:55:05.135] ==== console.py: client 127.0.0.1:26041 disconnected
+[2026-12-23 14:55:05.402] ==== console.py: client 127.0.0.1:26058 connected
+[2026-12-23 14:55:05.447] ^C
+[2026-12-23 14:55:05.520] ==== console_send: firmware H6C23E19.IMG
+[2026-12-23 14:55:06.134] cmd> firmware H6C23E19.IM
+[2026-12-23 14:55:06.135] IF Task received event 'Awake' (0x070f). Rx data = 0x00000000
+[2026-12-23 14:55:06.135] Fast-start record: seq 289 matches CONFIG.TXT
+[2026-12-23 14:55:06.135] IF Task received event 'FreeRTOS Initialised' (0x0710). Rx data = 0x00000000
+[2026-12-23 14:55:06.135] Sending 31 bytes: Header 4, payload 25, checksum 2 'Wake 2024-01-01T00:00:02Z' (type 12)
+[2026-12-23 14:55:06.135] 000: 80 0c 19 00 57 61 6b 65  20 32 30 32 34 2d 30 31 ....Wake 2024-01
+[2026-12-23 14:55:06.135] 010: 2d 30 31 54 30 30 3a 30  30 3a 30 32 5a 8b d0    -01T00:00:02Z.. 
+[2026-12-23 14:55:06.135] Assert inter-processor interrupt.
+[2026-12-23 14:55:06.135] IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+[2026-12-23 14:55:06.135] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000057a
+[2026-12-23 14:55:06.135] Inter-processor interrupt released (message read).
+[2026-12-23 14:55:06.135] I2C transmission complete.
+[2026-12-23 14:55:06.135] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:55:06.197] G
+[2026-12-23 14:55:06.197] IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+[2026-12-23 14:55:06.197] Received I2C message.
+[2026-12-23 14:55:06.197] 000: 80 01 08 00 73 65 6c 66  74 65 73 74 38 a9       ....selftest8.  
+[2026-12-23 14:55:06.197] MKL62BA command received: 'selftest'
+[2026-12-23 14:55:06.197] selfTest 0000
+[2026-12-23 14:55:06.197] IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+[2026-12-23 14:55:06.197] IF Task received event 'String Response' (0x0703). Rx data = 0x30013df8
+[2026-12-23 14:55:06.197] Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 0000' (type 4)
+[2026-12-23 14:55:06.197] 000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 30 30 30 ....selfTest 000
+[2026-12-23 14:55:06.197] 010: 30 7f b8                                         0..             
+[2026-12-23 14:55:06.197] Assert inter-processor interrupt.
+[2026-12-23 14:55:06.197] IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+[2026-12-23 14:55:06.197] firmware: current active slot is 1
+[2026-12-23 14:55:06.197] firmware: programming slot 0 from /MANIFEST/H6C23E19.IMG
+[2026-12-23 14:55:06.197] erase_firmware_slot: slot 0 — boot chain preserved 0x00000000–0x00026fff
+[2026-12-23 14:55:06.197] erase_firmware_slot: phase 0: 1 x 4KB sector   0x00027000  (descriptor)
+[2026-12-23 14:55:06.197] erase_firmware_slot: phase 1: 8 x 4KB sectors  0x00028000–0x0002ffff
+[2026-12-23 14:55:06.220] >> firmware H6C23E19.IMG
+[2026-12-23 14:55:06.258] erase_firmware_slot: phase 2: 13 x 64KB blocks  0x00030000–0x000fffff
+[2026-12-23 14:55:06.321] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000005dd
+[2026-12-23 14:55:06.383] Inter-processor interrupt released (message read).
+[2026-12-23 14:55:06.384] I2C transmission complete.
+[2026-12-23 14:55:06.445] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:55:06.508] IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+[2026-12-23 14:55:06.508] Received I2C message.
+[2026-12-23 14:55:06.570] 000: 80 01 06 00 73 64 75 73  65 64 b7 16             ....sdused..    
+[2026-12-23 14:55:06.571] MKL62BA command received: 'sdused'
+[2026-12-23 14:55:06.819] IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+[2026-12-23 14:55:08.819] erase_firmware_slot: slot 0 erased OK  0x00027000–0x000fffff
+[2026-12-23 14:55:08.819] write_firmware_from_sd: slot 0 — descriptor + application
+[2026-12-23 14:55:08.820]   file  0x00027000–0x0007afff  →  flash 0x00027000–0x0007afff  (344064 bytes)
+[2026-12-23 14:55:08.820]   boot chain (0x00000000–0x00026fff) preserved in flash
+[2026-12-23 14:55:09.815] write_firmware_from_sd: slot 0 written and chunk-verified OK
+[2026-12-23 14:55:09.816]   flash 0x00027000–0x0007afff  (344064 bytes)
+[2026-12-23 14:55:09.816] verify_firmware_slot: slot 0 — verifying flash 0x00027000 onwards
+[2026-12-23 14:55:10.065] verify_firmware_slot: slot 0 verify OK  0x00027000–0x0007afff  (344064 bytes)
+[2026-12-23 14:55:10.128] write_slot_selector: slot 0 selector written OK
+[2026-12-23 14:55:10.191] Slot A labelled variant 0 = unknown
+[2026-12-23 14:55:10.191] firmware: slot 0 updated OK. Type 'reset' to boot the new image.
+[2026-12-23 14:55:10.191] Firmware update OK. Executes at next reset.
+[2026-12-23 14:55:10.191] cmd> 
+[2026-12-23 14:55:10.191] FatFS Task received event 'Get SD used' (0x0909). Rx data = 0x00000000
+[2026-12-23 14:55:10.191] sdused 3
+[2026-12-23 14:55:10.191] IF Task received event 'String Response' (0x0703). Rx data = 0x30013df8
+[2026-12-23 14:55:10.191] Sending 14 bytes: Header 4, payload 8, checksum 2 'sdused 3' (type 4)
+[2026-12-23 14:55:10.191] 000: 80 04 08 00 73 64 75 73  65 64 20 33 45 41       ....sdused 3EA  
+[2026-12-23 14:55:10.191] Assert inter-processor interrupt.
+[2026-12-23 14:55:10.192] IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+[2026-12-23 14:55:10.192] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00001538
+[2026-12-23 14:55:10.192] Inter-processor interrupt released (message read).
+[2026-12-23 14:55:10.192] I2C transmission complete.
+[2026-12-23 14:55:10.192] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:55:10.192] ==== console.py: client 127.0.0.1:26058 disconnected
+[2026-12-23 14:55:10.376] ==== console.py: client 127.0.0.1:26060 connected
+[2026-12-23 14:55:10.380] ^C
+[2026-12-23 14:55:10.478] ==== console_send: reset
+[2026-12-23 14:55:10.690] cmd> reset
+[2026-12-23 14:55:10.690] Forcing reset soon.
+[2026-12-23 14:55:10.690] >> reset
+[2026-12-23 14:55:12.220] ==== console.py: client 127.0.0.1:26060 disconnected
+[2026-12-23 14:55:12.370] ==== console.py: client 127.0.0.1:26062 connected
+[2026-12-23 14:55:57.073] ==== console.py: client 127.0.0.1:26065 connected
+[2026-12-23 14:55:57.083] cmd> ^C
+[2026-12-23 14:55:57.194] ==== console_send: dpd
+[2026-12-23 14:55:57.325] >> dpd
+[2026-12-23 14:55:57.334] cmd> dpd
+[2026-12-23 14:55:57.334] Forcing DPD by clearing inactivity period
+[2026-12-23 14:55:57.523] cmd> Inactive for 200ms
+[2026-12-23 14:55:57.524] IMAGE Task received event 'Image Event Inactivity' (0x0a00). Rx data = 0x00000000
+[2026-12-23 14:55:57.524] IMAGE Task state changed from 'Init' (1) to 'Save State' (5)
+[2026-12-23 14:55:57.524] IMAGE task sending event 0x0904. Rx data = 0x00000000
+[2026-12-23 14:55:57.524] FatFS Task received event 'Save State' (0x0904). Rx data = 0x00000000
+[2026-12-23 14:55:58.462] Saved state to SD card. Image sequence number = 264
+[2026-12-23 14:55:58.462] Fast-start record: unchanged (seq 289)
+[2026-12-23 14:55:58.462] IMAGE Task received event 'Image Event Disk Write Complete' (0x0a06). Rx data = 0x00000000
+[2026-12-23 14:56:01.079] RTC calibration: -45244 ppm (-4.52 %), saved
+[2026-12-23 14:56:01.079] Image task ready to sleep.
+[2026-12-23 14:56:01.079] IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+[2026-12-23 14:56:01.079] Sending 119 bytes: Header 4, payload 113, checksum 2 'Sleep 264 249 44 89 338 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 91 0 2 50 65 0 0 1 286 326 1 110 1 15 4 0 0 0 724 0 ' (type 12)
+[2026-12-23 14:56:01.079] 000: 80 0c 71 00 53 6c 65 65  70 20 32 36 34 20 32 34 ..q.Sleep 264 24
+[2026-12-23 14:56:01.079] 010: 39 20 34 34 20 38 39 20  33 33 38 20 31 20 31 30 9 44 89 338 1 10
+[2026-12-23 14:56:01.079] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20 00 0 2000 5 1 0 
+[2026-12-23 14:56:01.079] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30 100 0 3 1 57 2 0
+[2026-12-23 14:56:01.079] 040: 20 39 31 20 30 20 32 20  35 30 20 36 35 20 30 20  91 0 2 50 65 0 
+[2026-12-23 14:56:01.079] 050: 30 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31 0 1 286 326 1 11
+[2026-12-23 14:56:01.079] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37 0 1 15 4 0 0 0 7
+[2026-12-23 14:56:01.079] 070: 32 34 20 30 20 1e d3                             24 0 ..         
+[2026-12-23 14:56:01.079] Assert inter-processor interrupt.
+[2026-12-23 14:56:01.079] IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+[2026-12-23 14:56:01.079] IMAGE Task state changed from 'Save State' (5) to 'Uninitialised' (0)
+[2026-12-23 14:56:01.079] FatFS task sending event 0x0a06. Tx data = 0x00000000
+[2026-12-23 14:56:01.079] IF Task received event 'Inactivity' (0x070e). Rx data = 0x00000000
+[2026-12-23 14:56:01.079] Deferring event 0x070e
+[2026-12-23 14:56:01.079] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000dc0e
+[2026-12-23 14:56:01.079] Inter-processor interrupt released (message read).
+[2026-12-23 14:56:01.079] I2C transmission complete.
+[2026-12-23 14:56:01.079] Dropping event 0x070e: the Sleep message was read
+[2026-12-23 14:56:01.079] IF task ready to sleep.
+[2026-12-23 14:56:01.079] DEBUG: ledFlashDisable()
+[2026-12-23 14:56:01.079] HM0360 MD sensitivity 2
+[2026-12-23 14:56:01.079] Preparing HM0360 for MD:   HM0360 Motion Detection off (the frame interval, op 11, is 0).
+[2026-12-23 14:56:01.079]    Inhibiting MD
+[2026-12-23 14:56:01.079]    Changing mode from 0 to 2 with nFrames=1, sleepTime=0 sleepCount = 0xffff
+[2026-12-23 14:56:01.079]  No LED flashes.
+[2026-12-23 14:56:01.079] >>> Reset by watchdog
+[2026-12-23 14:56:01.079] hx_drv_watchdog_start
+[2026-12-23 14:56:01.079] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:56:01.080] ==== console.py: client 127.0.0.1:26065 disconnected
+[2026-12-23 14:56:01.330] 1st BL Modem Build DATE=Jan 17 2025, Version: 2.12
+[2026-12-23 14:56:01.330] Please input any key to enter X-Modem mode in 30 ms 
+[2026-12-23 14:56:01.330] waiting input key...
+[2026-12-23 14:56:01.330] slot flash_offset 0x00000000
+[2026-12-23 14:56:01.330] New MemDesp himax_sec_SB_image_process PASS
+[2026-12-23 14:56:01.330] set_memory_s_ns
+[2026-12-23 14:56:01.330] HX_DSP_FLAG 1
+[2026-12-23 14:56:01.392] jump_addr=0x10000000
+[2026-12-23 14:56:01.392] Compiler Version: ARM GNU, 14.3.1 20250623
+[2026-12-23 14:56:01.392] **** WW500 MD. (WW500_C02) Built: 14:20:18 Dec 23 2026 ****
+[2026-12-23 14:56:01.392] Git branch: '261220_DayNightSwitching' 37a5da8a-dirty
+[2026-12-23 14:56:01.392] Compiler Version: ARM GNU, 14.3.1 20250623
+[2026-12-23 14:56:01.392] Wakeup_event = 0x0000, WakeupEvt1 = 0x0000 Cold boot
+[2026-12-23 14:56:01.392] PCA9574 present at 0x20
+[2026-12-23 14:56:01.392] DEBUG: ledFlashSelectLED(0)
+[2026-12-23 14:56:01.392] Initialised LED Flash
+[2026-12-23 14:56:01.392] ### Cold Boot ###
+[2026-12-23 14:56:01.392] FreeRTOS tickless idle is enabled. configMAX_PRIORITIES = 5
+[2026-12-23 14:56:03.770] Camera: HM0360
+[2026-12-23 14:56:03.770] Disabling RP SENSOR_ENABLE
+[2026-12-23 14:56:03.770] HM0360 present at 0x24
+[2026-12-23 14:56:03.770] Main camera present at 0x24
+[2026-12-23 14:56:03.770] Initialising FreeRTOS tasks
+[2026-12-23 14:56:03.770] Created task 'CLI' Priority 4
+[2026-12-23 14:56:03.770] Created task 'IFTask' Priority 3
+[2026-12-23 14:56:03.770] Created task 'IMAGE' Priority 2
+[2026-12-23 14:56:03.770] Created task 'FAT' Priority 1
+[2026-12-23 14:56:03.770] FreeRTOS scheduler started.
+[2026-12-23 14:56:03.770] Starting CLI Task
+[2026-12-23 14:56:03.771] Enter 'help' to view a list of available commands.
+[2026-12-23 14:56:03.771] cmd> Starting IFTask
+[2026-12-23 14:56:03.771] I2C slave instance 0 configured at address 0x62
+[2026-12-23 14:56:03.771] I2C buffers have 256 bytes, payload is 244
+[2026-12-23 14:56:03.771] Inter-processor interrupt pulse short
+[2026-12-23 14:56:03.771] Starting FatFS Task
+[2026-12-23 14:56:03.771] Flash ID 0xEF initialised
+[2026-12-23 14:56:03.771] Fast-start record: seq 289 loaded (32 ops, 0 extra camera registers, the record's are for the other camera)
+[2026-12-23 14:56:03.771] Starting Image Task
+[2026-12-23 14:56:03.832] ^C
+[2026-12-23 14:56:03.833] cmd> Slot A labelled variant 1 = HM0360 (night/IR)
+[2026-12-23 14:56:03.833] [LS] Light decision set to DARK to match the running 'HM0360 (night/IR)' image: a switch now needs two readings that disagree with it
+[2026-12-23 14:56:03.833] Image 640 x 480. Raw buffer 460800. JPEG buffer 115860. JPEG compression x4
+[2026-12-23 14:56:03.833] Initialising HM0360 at 0x24 (p.u. delay 1ms)
+[2026-12-23 14:56:03.833] Memory allocated: 460800 for raw buffer, 115860 for JPEG, 100 for JPEG header
+[2026-12-23 14:56:03.833] Mounting FatFS on SD card    Inhibiting MD
+[2026-12-23 14:56:03.833]    Changing mode from 2 to 0 with nFrames=0, sleepTime=0 sleepCount = 0xffff
+[2026-12-23 14:56:03.876] ==== console_send: slots
+[2026-12-23 14:56:04.083] slotsHM0360 Init 
+[2026-12-23 14:56:04.083] HM0360 Init Mirror Off
+[2026-12-23 14:56:04.084] HM0360 Init finished
+[2026-12-23 14:56:04.084] HM0360 MD sensitivity 2
+[2026-12-23 14:56:04.084] sensor_type: 8
+[2026-12-23 14:56:04.084] DEBUG: ledFlashBrightness(5%) [brbits = 0x0]
+[2026-12-23 14:56:04.084] DEBUG: ledFlashSelectLED(0)
+[2026-12-23 14:56:04.084] [LS] In ledFlashSetFlashModeFromOpParam with 0 Mode 0
+[2026-12-23 14:56:04.084] DEBUG: ledFlashDisable()
+[2026-12-23 14:56:04.084] Model file name in flash is '3V1.TFL'
+[2026-12-23 14:56:04.084] Initialising NN with 2412/ETHOS-U 2411 library. Arena size 524288
+[2026-12-23 14:56:04.084] Ethos-U55 device initialised
+[2026-12-23 14:56:04.084] Looking for model '3V1.TFL' in flash or SD card
+[2026-12-23 14:56:04.084] Meta data found in flash
+[2026-12-23 14:56:04.084] 000: 4c 42 41 4c 00 00 00 00  02 00 14 00 4e 6f 74 20 LBAL........Not 
+[2026-12-23 14:56:04.084] Active slot 0 running 'HM0360 (night/IR)'. Slot A: 'HM0360 (night/IR)', Slot B: 'RP3 (day/colour)'. Auto-switch: on
+[2026-12-23 14:56:04.084] cmd> 
+[2026-12-23 14:56:04.084] 010: 61 20 70 65 72 73 6f 6e  00 00 00 00 00 00 00 00 a person........
+[2026-12-23 14:56:04.084] 020: 50 65 72 73 6f 6e 00 00  00 00 00 00 00 00 00 00 Person..........
+[2026-12-23 14:56:04.084] 030: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.084] 040: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.084] 050: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.084] 060: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.084] 070: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.084] 080: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.084] 090: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.084] 0a0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 0b0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 0c0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 0d0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 0e0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 0f0: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 100: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 110: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 120: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 130: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 ................
+[2026-12-23 14:56:04.085] 140: 00 00 00 00 00 00 00 00  00 00 00 00 33 56 31 2e ............3V1.
+[2026-12-23 14:56:04.085] 150: 54 46 4c 00 00 00 00 00  00 00 00 00             TFL.........    
+[2026-12-23 14:56:04.088] >> slots
+[2026-12-23 14:56:04.089] ==== console.py: client 127.0.0.1:26062 disconnected
+[2026-12-23 14:56:04.146] Magic: 0x4c41424c Model '3V1.TFL' has 2 labels of 20 bytes:
+[2026-12-23 14:56:04.146] 0 = 'Not a person'
+[2026-12-23 14:56:04.146] 1 = 'Person'
+[2026-12-23 14:56:04.146] Model file name in flash is '3V1.TFL'
+[2026-12-23 14:56:04.146] Flash already contains model '3V1.TFL'; loading from flash.
+[2026-12-23 14:56:04.146] TFLM Ethos-U55 Model Fingerprint
+[2026-12-23 14:56:04.146] ---------------------------------
+[2026-12-23 14:56:04.146] Schema version : 3 (expected 3)
+[2026-12-23 14:56:04.146] Subgraphs      : 1
+[2026-12-23 14:56:04.146] Operators      : 1
+[2026-12-23 14:56:04.146]   Op 0: CUSTOM (ethos-u), weight bytes: 595020
+[2026-12-23 14:56:04.146] Input tensor   : i8 [1,32,32,3], scale 1/255, zero point -128
+[2026-12-23 14:56:04.146]                  'input.4_te_transform'
+[2026-12-23 14:56:04.146] Output tensor  : i8 [1,2], scale 1/256, zero point -128
+[2026-12-23 14:56:04.146]                  'Xq.1'
+[2026-12-23 14:56:04.146] Output values  : probabilities (softmax quantization, scale 1/256, zero point -128). Percent = (value + 128) / 2.56
+[2026-12-23 14:56:04.146] Total weight bytes : 595062
+[2026-12-23 14:56:04.146] ---------------------------------
+[2026-12-23 14:56:04.146] There are 2 classes (2)
+[2026-12-23 14:56:04.146] Initialised neural network.
+[2026-12-23 14:56:04.146] NN Initialisation took 51ms
+[2026-12-23 14:56:04.146] Image sensor and data path initialised for camera HM0360
+[2026-12-23 14:56:04.146]   Camera system enabled.
+[2026-12-23 14:56:04.146]   Neural network enabled.
+[2026-12-23 14:56:04.146]   Flash LED(s) in use: 0
+[2026-12-23 14:56:04.146]   Flash brightness: 5%
+[2026-12-23 14:56:04.146]   Flash is currently not armed.
+[2026-12-23 14:56:04.146]   MD disabled.
+[2026-12-23 14:56:04.146]   Timelapse disabled.
+[2026-12-23 14:56:04.146] OK
+[2026-12-23 14:56:04.146] Directory '/MANIFEST' exists
+[2026-12-23 14:56:04.146] SD card initialised. CWD is '0:/'
+[2026-12-23 14:56:04.146] Loading configuration: CWD is '0:/MANIFEST'
+[2026-12-23 14:56:04.146] 'CONFIG.TXT' found. (Next image #264), camera enabled. Flash brightness 5
+[2026-12-23 14:56:04.147] Retaining existing images directory (91 <= 100) '/MEDIA/a965e690/IMAGES.000'
+[2026-12-23 14:56:04.147] Directory '/MEDIA/a965e690/IMAGES.000' exists
+[2026-12-23 14:56:04.147] FatFs setup took 360ms
+[2026-12-23 14:56:04.147] Inactivity period set at 5000ms
+[2026-12-23 14:56:04.334] ==== console.py: client 127.0.0.1:26068 connected
+[2026-12-23 14:56:04.397] ^C
+[2026-12-23 14:56:04.454] ==== console_send: ver
+[2026-12-23 14:56:04.583] cmd> ver
+[2026-12-23 14:56:04.584] WW500_C02 14:20:18 Dec 23 2026
+[2026-12-23 14:56:04.605] >> ver
+[2026-12-23 14:56:04.605] ==== console.py: client 127.0.0.1:26068 disconnected
+[2026-12-23 14:56:04.810] ==== install_pair: done
+[2026-12-23 14:56:05.146] cmd> 
+[2026-12-23 14:56:05.146] IF Task received event 'Awake' (0x070f). Rx data = 0x00000000
+[2026-12-23 14:56:05.146] Fast-start record: seq 289 differs from CONFIG.TXT:
+[2026-12-23 14:56:05.146]   extra camera registers: the record's are from the other camera image
+[2026-12-23 14:56:05.146] IF Task received event 'FreeRTOS Initialised' (0x0710). Rx data = 0x00000000
+[2026-12-23 14:56:05.146] Sending 31 bytes: Header 4, payload 25, checksum 2 'Wake 2024-01-01T00:00:02Z' (type 12)
+[2026-12-23 14:56:05.146] 000: 80 0c 19 00 57 61 6b 65  20 32 30 32 34 2d 30 31 ....Wake 2024-01
+[2026-12-23 14:56:05.146] 010: 2d 30 31 54 30 30 3a 30  30 3a 30 32 5a 8b d0    -01T00:00:02Z.. 
+[2026-12-23 14:56:05.146] Assert inter-processor interrupt.
+[2026-12-23 14:56:05.146] IF Task state changed from 'Idle' (1) to 'I2C TX State' (3)
+[2026-12-23 14:56:05.146] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000560
+[2026-12-23 14:56:05.146] Inter-processor interrupt released (message read).
+[2026-12-23 14:56:05.146] I2C transmission complete.
+[2026-12-23 14:56:05.146] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:56:05.208] IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+[2026-12-23 14:56:05.208] Received I2C message.
+[2026-12-23 14:56:05.208] 000: 80 01 08 00 73 65 6c 66  74 65 73 74 38 a9       ....selftest8.  
+[2026-12-23 14:56:05.208] MKL62BA command received: 'selftest'
+[2026-12-23 14:56:05.208] selfTest 0000
+[2026-12-23 14:56:05.208] IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+[2026-12-23 14:56:05.208] IF Task received event 'String Response' (0x0703). Rx data = 0x30013a58
+[2026-12-23 14:56:05.208] Sending 19 bytes: Header 4, payload 13, checksum 2 'selfTest 0000' (type 4)
+[2026-12-23 14:56:05.208] 000: 80 04 0d 00 73 65 6c 66  54 65 73 74 20 30 30 30 ....selfTest 000
+[2026-12-23 14:56:05.208] 010: 30 7f b8                                         0..             
+[2026-12-23 14:56:05.208] Assert inter-processor interrupt.
+[2026-12-23 14:56:05.208] IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+[2026-12-23 14:56:05.270] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x000005c5
+[2026-12-23 14:56:05.270] Inter-processor interrupt released (message read).
+[2026-12-23 14:56:05.270] I2C transmission complete.
+[2026-12-23 14:56:05.270] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:56:05.270] IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+[2026-12-23 14:56:05.270] Received I2C message.
+[2026-12-23 14:56:05.270] 000: 80 01 1b 00 73 65 74 75  74 63 20 32 30 32 36 2d ....setutc 2026-
+[2026-12-23 14:56:05.270] 010: 31 32 2d 32 33 54 30 31  3a 35 36 3a 30 36 5a 3f 12-23T01:56:06Z?
+[2026-12-23 14:56:05.270] 020: 90                                               .               
+[2026-12-23 14:56:05.270] MKL62BA command received: 'setutc 2026-12-23T01:56:06Z'
+[2026-12-23 14:56:05.270] RTC set to 2026-12-23T01:56:06Z (was out by 93923764s)
+[2026-12-23 14:56:05.270] IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+[2026-12-23 14:56:05.270] IF Task received event 'String Response' (0x0703). Rx data = 0x30013a58
+[2026-12-23 14:56:05.270] Sending 60 bytes: Header 4, payload 54, checksum 2 'RTC set to 2026-12-23T01:56:06Z (was out by 93923764s)' (type 4)
+[2026-12-23 14:56:05.270] 000: 80 04 36 00 52 54 43 20  73 65 74 20 74 6f 20 32 ..6.RTC set to 2
+[2026-12-23 14:56:05.270] 010: 30 32 36 2d 31 32 2d 32  33 54 30 31 3a 35 36 3a 026-12-23T01:56:
+[2026-12-23 14:56:05.270] 020: 30 36 5a 20 28 77 61 73  20 6f 75 74 20 62 79 20 06Z (was out by 
+[2026-12-23 14:56:05.270] 030: 39 33 39 32 33 37 36 34  73 29 4e 50             93923764s)NP    
+[2026-12-23 14:56:05.333] Assert inter-processor interrupt.
+[2026-12-23 14:56:05.333] IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+[2026-12-23 14:56:05.334] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x00000629
+[2026-12-23 14:56:05.334] Inter-processor interrupt released (message read).
+[2026-12-23 14:56:05.334] I2C transmission complete.
+[2026-12-23 14:56:05.334] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)
+[2026-12-23 14:56:05.396] IF Task received event 'I2C Rx' (0x0700). Rx data = 0x00000000
+[2026-12-23 14:56:05.396] Received I2C message.
+[2026-12-23 14:56:05.396] 000: 80 01 06 00 73 64 75 73  65 64 b7 16             ....sdused..    
+[2026-12-23 14:56:05.396] MKL62BA command received: 'sdused'
+[2026-12-23 14:56:05.396] IF Task state changed from 'Idle' (1) to 'I2C RX State' (2)
+[2026-12-23 14:56:05.396] FatFS Task received event 'Get SD used' (0x0909). Rx data = 0x00000000
+[2026-12-23 14:56:05.459] sdused 3
+[2026-12-23 14:56:05.459] IF Task received event 'String Response' (0x0703). Rx data = 0x30013a58
+[2026-12-23 14:56:05.459] Sending 14 bytes: Header 4, payload 8, checksum 2 'sdused 3' (type 4)
+[2026-12-23 14:56:05.459] 000: 80 04 08 00 73 64 75 73  65 64 20 33 45 41       ....sdused 3EA  
+[2026-12-23 14:56:05.459] Assert inter-processor interrupt.
+[2026-12-23 14:56:05.459] IF Task state changed from 'I2C RX State' (2) to 'I2C TX State' (3)
+[2026-12-23 14:56:05.459] IF Task received event 'I2C Tx' (0x0701). Rx data = 0x0000068e
+[2026-12-23 14:56:05.459] Inter-processor interrupt released (message read).
+[2026-12-23 14:56:05.459] I2C transmission complete.
+[2026-12-23 14:56:05.459] IF Task state changed from 'I2C TX State' (3) to 'Idle' (1)

@@ -8,8 +8,9 @@
 ## Status
 
 **Open.** Plan written 20 December 2026; Victor agreed it on 21 December (answers in [CLAUDE_plan.md](CLAUDE_plan.md)).
-Steps 1 and 2 coded. Op 23 (`OP_PARAMETER_AE_DARK_THRESHOLD`) is now described as having no effect, in
-comments and docs only.
+Steps 1 to 4 coded, committed and benched on 23 December (both pass). Handed to Victor for the
+testing Charles's bench cannot do: see **Handover to Victor** below. Step 5 (durable docs) not started. Op 23
+(`OP_PARAMETER_AE_DARK_THRESHOLD`) is now described as having no effect, in comments and docs only.
 
 ## In short
 
@@ -28,6 +29,7 @@ Branch `261220_DayNightSwitching`, from `dev` at `f21e7702`.
 
 | Document | What it is | State |
 |---|---|---|
+| [CLAUDE_bench_steps_3_4.md](CLAUDE_bench_steps_3_4.md), [bench_3_4.sh](bench_3_4.sh) | Bench test for steps 3 and 4, run by Claude through the shared consoles | 23 Dec, run 2: pass |
 | [CLAUDE_bench_steps_1_2.md](CLAUDE_bench_steps_1_2.md) | Bench instructions for steps 1 and 2, both images | 23 Dec, not yet run |
 | [CLAUDE_plan.md](CLAUDE_plan.md) | Work plan, differences from PR #325, time-of-day option, questions and Victor's answers | Agreed 21 Dec |
 
@@ -37,8 +39,8 @@ Branch `261220_DayNightSwitching`, from `dev` at `f21e7702`.
 |---|---|---|
 | 1 | Two readings before a switch, see below | Committed 23 Dec (`789341b5`). To be benched with step 2 |
 | 2 | Start op 25 from the running image, see below | Coded 23 Dec, benched with step 1 (run 1, below): pass |
-| 3 | Check the light only if a switch is possible, see below | Coded 23 Dec |
-| 4 | No IR LED in the RP3 capture flash, see below | Coded 23 Dec |
+| 3 | Check the light only if a switch is possible, see below | Coded 23 Dec, benched (run 2, below): pass |
+| 4 | No IR LED in the RP3 capture flash, see below | Coded 23 Dec, benched (run 2, below): pass |
 
 ### Step 1: two readings before a switch
 
@@ -119,6 +121,44 @@ or making the two images read alike.
 **Also seen:** `conv=N` (auto-exposure not settled, just after a change of light) counts as DARK, giving single false
 dark readings; two readings cover it. Separately, every sleep logged `RTC correction` of about -45,200 ppm (about
 4.5%), far from the near-zero values of #245; to look at.
+
+## Bench run 2: steps 3 and 4 (23 December 2026)
+
+Builds 14:18:49 (RP3, `R6C23E18.IMG`) and 14:20:18 (HM0360, `H6C23E19.IMG`), loaded from the card by Claude through
+the shared consoles (`_Tools/console_automation.md`). Run by `bench_3_4.sh`; Charles pressed RESET twice. AI
+processor console in [logs/AI_261223_145241.log](logs/AI_261223_145241.log), steps marked `==== bench34`.
+
+| Step | Check | Result |
+|---|---|---|
+| S1 | HM0360 image, both cameras in the slots, op 24 = 1 | `Will wake to re-evaluate the flash in 60 seconds` (14:59:54). Pass |
+| S2 | The timed wake | `AE light check: AGain = 0 ... BRIGHT (change)` and `waiting for the next check to agree` (15:00:54). Pass |
+| S3 | HM0360 in both slots; `setop 25 0`, `setop 26 1` | `Auto camera switch is on, but the other slot holds 'HM0360 (night/IR)', not 'RP3 (day/colour)': no light checks for switching`; no `Light decision set` line; op 25 stayed 0. Pass |
+| S4 | Timelapse wake, then op 7 = 0 | No `AE light check` on the wake (15:01:28); sleep logged `No RTC wake` (15:01:32). Pass |
+| S6 | RP3 image back in slot A | `Slot A: 'RP3 (day/colour)', Slot B: 'HM0360 (night/IR)'`. Pass |
+| S7 | RP3, flash always on (op 34 = 2), IR LED only (op 13 = 2) | Only `ledFlashDisable()` around the capture, no `ledFlashEnable()` (15:02:07, photo `B2B2BA10.JPG`). Pass |
+| S8 | Same, both LEDs (op 13 = 3) | `ledFlashEnable()` before the capture (15:02:25, photo `B2B2BB30.JPG`). Pass |
+
+- **Wake time (step 3's flash read):** HM0360 timed wakes reached `frame ready` at 100 ms after `app_main()` (S4),
+  against 101 to 104 ms on the steps 1 and 2 build (run 1). No measurable cost.
+- **Not checked:** the EXIF flash field of the two RP3 photos. `B2B2BA10.JPG` should report no flash and
+  `B2B2BB30.JPG` the visible LED (1).
+- **Settings put back:** op 7, 13, 24, 25, 26 and 34 to 0. Left as found: op 5 = 1, op 11 = 0 (motion detection off).
+
+## Handover to Victor: not yet tested
+
+Steps 1 to 4 passed on the bench, with the HM0360 image in slot A and the RP3 image in slot B. Not tested:
+
+1. **A real dusk and dawn with op 26 = 1.** The bench had only a lamp and tape over the lens. Watch for the
+   back-and-forth switching that bench run 1 suggests (investigations 1 to 3 below).
+2. **EXIF flash field of the RP3 photos.** `B2B2BA10.JPG` (op 13 = 2, IR only) should report no flash, and
+   `B2B2BB30.JPG` (op 13 = 3) the visible LED. Both on the bench card.
+3. **The HM0360 image's IR flash at night** (op 13 = 2 or 3). Its code is unchanged by step 4, but not re-checked.
+4. **Motion-triggered photos on the RP3 image with op 13 = 2.** Step 4 leaves `ledFlashIsActive()` alone, so the
+   motion sensor's flash timing is still set up; the capture should still have no flash.
+5. **The other slot unlabelled** (a fresh `firmware` load, before that image has booted). Step 3 should treat it as
+   no switch possible. Only "same camera in both slots" was benched.
+6. **Settings from the app over BLE** (`setop 26 1` sent by the app, then a day of timed light checks): only the
+   console was used.
 
 ## Investigations suggested for Victor
 

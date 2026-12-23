@@ -1,1 +1,2020 @@
 [2026-12-23 14:52:42.089] ==== console.py: COM13 at 115200 baud, 0 ms per character typed, log D:\Development\wildlife.ai\Seeed_Grove_Vision_AI_Module_V2\_Documentation\development reports\2026-12-20_dayNightSwitching\logs\BLE_261223_145242.log
+[2026-12-23 14:53:12.671] ==== console.py: client 127.0.0.1:26026 connected
+[2026-12-23 14:53:23.322] <info> app: 'Reset' switch pressed. Software reset when released.
+[2026-12-23 14:53:23.945] <info> app: 
+[2026-12-23 14:53:23.946] **** Secure Bootloader (WW500_A00) Ver: 00.01.01 Built: 19:01:29 Oct 31 2025 ****
+[2026-12-23 14:53:23.946] <info> nrf_dfu_settings: Backing up settings page to address 0x7E000.
+[2026-12-23 14:53:23.946] <info> app: No firmware to activate.
+[2026-12-23 14:53:23.947] <info> nrf_dfu_settings: Backing up settings page to address 0x7E000.
+[2026-12-23 14:53:25.879] <info> app: 
+[2026-12-23 14:53:25.880] **** Wildlife Watcher 1 (WW500-C02) Ver: 00.30.66 Built: 09:22:07 Dec  6 2026 ****
+[2026-12-23 14:53:25.880] <info> app: BOARDTYPE bytes: 0x04 0x22
+[2026-12-23 14:53:25.880] <info> app: GCC version: 10.3.1
+[2026-12-23 14:53:25.880] <info> app: Compiler Version: ARM GNU, 10.3.1 20210824 (release)
+[2026-12-23 14:53:25.880] <info> app: Git branch: '261205_responseToApp99' caeef48-dirty
+[2026-12-23 14:53:25.880] <info> app_timer: RTC: initialized.
+[2026-12-23 14:53:25.880] <info> app: Watchdog already running: period 30 s (kept)
+[2026-12-23 14:53:25.880] <info> app: Watchdog early warning: 2 s before the reset
+[2026-12-23 14:53:25.942] <info> app: System time set successfully
+[2026-12-23 14:53:25.942] <info> app: 
+[2026-12-23 14:53:25.942] Initialising LoRaWAN
+[2026-12-23 14:53:25.942] <info> app: Initializing fds...
+[2026-12-23 14:53:25.942] <info> app: Reading flash usage statistics...
+[2026-12-23 14:53:25.942] <info> app: Found 6 valid records.
+[2026-12-23 14:53:25.942] <info> app: Found 29 dirty records (ready to be garbage collected).
+[2026-12-23 14:53:25.942] <debug> app: Record 12903 at 6D1D0
+[2026-12-23 14:53:25.942] <debug> app: Record 12907 at 6D4B8
+[2026-12-23 14:53:25.942] <debug> app: Record 12908 at 6D61C
+[2026-12-23 14:53:25.942] <debug> app: Record 12913 at 6D7B8
+[2026-12-23 14:53:25.942] <debug> app: Record 12914 at 6D7F8
+[2026-12-23 14:53:25.942] <debug> app: Record 6 at 70008
+[2026-12-23 14:53:25.942] <info> app: >>> LoraMac version = 0x01000300
+[2026-12-23 14:53:25.942] <info> app: MAC parameters reset: uplink dwell time ON
+[2026-12-23 14:53:25.942] <info> app: Data restored from NVM: 1064 bytes
+[2026-12-23 14:53:25.942] <info> app: LoRaWAN initialised
+[2026-12-23 14:53:26.004] <info> app: BLE initialised for WILD-CMSS - disconnect interval 60s
+[2026-12-23 14:53:26.004] <info> app: Max BLE packet length is 244. PDU length = 251
+[2026-12-23 14:53:26.004] <info> app: Reset cause:   software reset
+[2026-12-23 14:53:26.004] <info> app: AI processor reset at boot (/RST 100 ms)
+[2026-12-23 14:53:26.004] <info> app: Reset reason code 7. Resets since power-on: 8.
+[2026-12-23 14:53:26.004] <info> app: Board name: WILD-CMSS
+[2026-12-23 14:53:26.004] <info> app: Tests Wildlife Watcher BLE and LoRaWAN communications. Uses NUS
+[2026-12-23 14:53:26.004] <info> app: TODO - clean up LoRaWAN processing - esp. failures, incl. failure to join.
+[2026-12-23 14:53:26.004] <info> app: TODO - check RSSI outgoing vs incoming differences
+[2026-12-23 14:53:26.004] <info> app: Device Addr:   99:0A:7A:67:EF:DA
+[2026-12-23 14:53:26.004] <info> app: BLE address:   D9:0A:7A:67:EF:DA
+[2026-12-23 14:53:26.004] <info> app: BLE Name:      WILD-CMSS
+[2026-12-23 14:53:26.067] <info> app: Target DevEui: DA:EF:67:FE:FF:7A:0A:D9
+[2026-12-23 14:53:26.067] <info> app: Target AppEui: TBD
+[2026-12-23 14:53:26.067] <info> app: Softdevice ver: 0x00CB
+[2026-12-23 14:53:26.067] <info> app: Reset reason:  0x00000004 CPU
+[2026-12-23 14:53:26.067] <info> app: Firmware version 0.30.66
+[2026-12-23 14:53:26.067] <info> app: Temperature: 25.50C
+[2026-12-23 14:53:26.067] <info> app: Press SW1 to start BLE advertising.
+[2026-12-23 14:53:26.067] <info> app: Press SW1 at power-on to reset credentials
+[2026-12-23 14:53:26.067] <info> app: Press SW1 for > 10s to start Device Firmware Upgrade (DFU)
+[2026-12-23 14:53:26.067] <info> app: Press SW2 - prohibited. This signal is asserted by AI processor.
+[2026-12-23 14:53:26.067] <info> app: Hold magnet close at power-on to start Device Firmware Upgrade (DFU)
+[2026-12-23 14:53:26.067] <info> app: Press RESET button for a software reset.
+[2026-12-23 14:53:26.067] <info> app: UART RX Pin 2 is driven
+[2026-12-23 14:53:26.067] <info> app: SW1 Pin 22 is not driven
+[2026-12-23 14:53:26.129] <info> app: SW2 Pin 27 is not driven
+[2026-12-23 14:53:26.129] <info> app: Mag sensor Pin 25 is driven
+[2026-12-23 14:53:26.129] <info> app: Current DevEui is:   DA:EF:67:FE:FF:7A:0A:D9
+[2026-12-23 14:53:26.129] <info> app: Current JoinEui is:  70:B3:D5:7E:D0:03:C8:D4
+[2026-12-23 14:53:26.129] <info> app: Current ShortId is:   CMSS
+[2026-12-23 14:53:26.129] <info> app: InitCred DevEui is:  00:80:E1:01:01:01:01:01
+[2026-12-23 14:53:26.129] <info> app: InitCred JoinEui is: 70:B3:D5:7E:D0:03:C8:00
+[2026-12-23 14:53:26.129] <info> app: We have no need to fetch parameters
+[2026-12-23 14:53:26.129] <info> app: I2C link is initialised.
+[2026-12-23 14:53:26.130] <info> app: Enabled I2C (instance 1) on pins 7 and 8
+[2026-12-23 14:53:26.130] <info> app: I2C buffer sizes 250 and 250
+[2026-12-23 14:53:26.130] <info> app: AI processor initialised.
+[2026-12-23 14:53:26.130] <info> app: 
+[2026-12-23 14:53:26.130] Initialisation finished! Starting state machine.
+[2026-12-23 14:53:26.191] <info> app: Bumping state machine with 'Initialised' (Current state: RESET)
+[2026-12-23 14:53:26.191] <info> app:  LoRaWAN waits for op parameter 32 from the AI processor.
+[2026-12-23 14:53:26.192] <info> app: State changed from RESET to LORAWAN WAITING
+[2026-12-23 14:53:26.192] <info> app: AI state machine bumped with 'Initialised' (Current state: RESET)
+[2026-12-23 14:53:26.192] <info> app: AI state changed from RESET to SLEEP
+[2026-12-23 14:53:27.065] <info> app: !0 
+[2026-12-23 14:53:27.066] <info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0x8BD0)
+[2026-12-23 14:53:27.128] 000: 80 0C 19 00 57 61 6B 65  20 32 30 32 34 2D 30 31  ....Wake 2024-01
+[2026-12-23 14:53:27.128] 010: 2D 30 31 54 30 30 3A 30  30 3A 30 32 5A 00 D0 FF  -01T00:00:02Z...
+[2026-12-23 14:53:27.128] <info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+[2026-12-23 14:53:27.128] <info> app: BLE and AI time differ by 1s
+[2026-12-23 14:53:27.128] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 14:53:27.128] BLE out: Failed to send   5 bytes: 'Wake'
+[2026-12-23 14:53:27.128] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 14:53:27.128] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 14:53:27.128] <info> app: I2C link is initialised.
+[2026-12-23 14:53:27.128] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 14:53:27.191] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 14:53:27.191] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 14:53:27.191] <info> app: !1 
+[2026-12-23 14:53:27.191] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+[2026-12-23 14:53:27.191] <info> app: I2C link is initialised.
+[2026-12-23 14:53:27.191] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0x7FB8)
+[2026-12-23 14:53:27.191] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 14:53:27.191] 010: 30 00 B8 FF FF FF FF FF  FF FF FF FF FF FF FF FF  0...............
+[2026-12-23 14:53:27.191] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 14:53:27.191] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 14:53:27.191] <info> app: Can't send UTC
+[2026-12-23 14:53:27.254] <info> app: AI state changed from SELFTEST to IDLE
+[2026-12-23 14:53:27.254] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 14:53:27.254] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 14:53:27.254] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 14:53:27.254] <info> app: I2C link is initialised.
+[2026-12-23 14:53:27.254] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 14:53:27.254] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 14:53:27.254] <info> app: !2 
+[2026-12-23 14:53:27.254] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 38 A9 00 00  ....sdused..8...
+[2026-12-23 14:53:27.255] <info> app: I2C link is initialised.
+[2026-12-23 14:53:27.317] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x4541)
+[2026-12-23 14:53:27.317] 000: 80 04 08 00 73 64 75 73  65 64 20 33 00 41 FF FF  ....sdused 3.A..
+[2026-12-23 14:53:27.318] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 14:53:27.318] <info> app: AI processor replies: 'sdused 3'
+[2026-12-23 14:53:27.318] <info> app: AI processor: SD card 3% used
+[2026-12-23 14:53:27.318] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 14:55:03.006] <info> app: !3 
+[2026-12-23 14:55:03.006] <info> app: I2C link is initialised.
+[2026-12-23 14:55:03.006] <info> app: I2C RX payload 113/250 bytes. Response type is 12. CRC OK (0x0EBC)
+[2026-12-23 14:55:03.006] 000: 80 0C 71 00 53 6C 65 65  70 20 32 36 34 20 32 34  ..q.Sleep 264 24
+[2026-12-23 14:55:03.006] 010: 39 20 34 34 20 38 38 20  33 33 38 20 31 20 31 30  9 44 88 338 1 10
+[2026-12-23 14:55:03.006] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20  00 0 2000 5 1 0 
+[2026-12-23 14:55:03.006] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30  100 0 3 1 57 2 0
+[2026-12-23 14:55:03.006] 040: 20 39 31 20 30 20 32 20  35 30 20 36 35 20 30 20   91 0 2 50 65 0 
+[2026-12-23 14:55:03.006] 050: 30 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31  0 1 286 326 1 11
+[2026-12-23 14:55:03.068] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37  0 1 15 4 0 0 0 7
+[2026-12-23 14:55:03.068] 070: 32 34 20 30 20 00 BC FF  FF FF FF FF FF FF FF FF  24 0 ...........
+[2026-12-23 14:55:03.068] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 14:55:03.068] <info> app: AI processor sends stats: '264 249 44 88 338 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 91 0 2 50 65 0 0 1 286 326 1 110 1 15 4 0 0 0 724 0 '
+[2026-12-23 14:55:03.068] <info> app: Positive NN events changed from 0 to 44.
+[2026-12-23 14:55:03.068] <info> app: Op parameter 32 (LoRaWAN ping minutes) = 15
+[2026-12-23 14:55:03.068] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 14:55:03.069] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 14:55:03.130] <info> app: State machine scheduler called with event 14 'LoRaWAN Config'
+[2026-12-23 14:55:03.130] <info> app: Bumping state machine with 'LoRaWAN Config' (Current state: LORAWAN WAITING)
+[2026-12-23 14:55:03.130] <info> app:  Joining now...
+[2026-12-23 14:55:03.130] <info> app: MAC parameters reset: uplink dwell time ON
+[2026-12-23 14:55:03.130] <info> app: MLME-Request: MLME_JOIN, OK
+[2026-12-23 14:55:03.130] <info> app: State changed from LORAWAN WAITING to JOINING
+[2026-12-23 14:55:03.502] <info> app: MAC txDone
+[2026-12-23 14:55:06.134] <info> app: !4 
+[2026-12-23 14:55:06.135] <info> app: I2C link is initialised.
+[2026-12-23 14:55:06.135] <info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0x8BD0)
+[2026-12-23 14:55:06.135] 000: 80 0C 19 00 57 61 6B 65  20 32 30 32 34 2D 30 31  ....Wake 2024-01
+[2026-12-23 14:55:06.197] 010: 2D 30 31 54 30 30 3A 30  30 3A 30 32 5A 00 D0 FF  -01T00:00:02Z...
+[2026-12-23 14:55:06.197] <info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+[2026-12-23 14:55:06.197] <info> app: BLE and AI time differ by 98s
+[2026-12-23 14:55:06.197] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 14:55:06.197] BLE out: Failed to send   5 bytes: 'Wake'
+[2026-12-23 14:55:06.197] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 14:55:06.197] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 14:55:06.197] <info> app: I2C link is initialised.
+[2026-12-23 14:55:06.197] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 14:55:06.197] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 14:55:06.258] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 14:55:06.258] <info> app: !5 
+[2026-12-23 14:55:06.258] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+[2026-12-23 14:55:06.258] <info> app: I2C link is initialised.
+[2026-12-23 14:55:06.258] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0x7FB8)
+[2026-12-23 14:55:06.258] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 14:55:06.258] 010: 30 00 B8 FF FF FF FF FF  FF FF FF FF FF FF FF FF  0...............
+[2026-12-23 14:55:06.258] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 14:55:06.258] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 14:55:06.258] <info> app: Can't send UTC
+[2026-12-23 14:55:06.258] <info> app: AI state changed from SELFTEST to IDLE
+[2026-12-23 14:55:06.321] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 14:55:06.321] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 14:55:06.321] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 14:55:06.321] <info> app: I2C link is initialised.
+[2026-12-23 14:55:06.321] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 14:55:06.321] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 14:55:06.322] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 38 A9 00 00  ....sdused..8...
+[2026-12-23 14:55:08.943] <info> app: MAC rxDone
+[2026-12-23 14:55:08.944] ###### ===================== JOINED = OTAA ===================== 
+[2026-12-23 14:55:08.944] ###### NETWORK ID: 0x000013 DEVADDR: 0x260D8913
+[2026-12-23 14:55:08.950]  <info> app: Bumping state machine with 'Joined' (Current state: JOINING)
+[2026-12-23 14:55:08.950] <info> app: Joined at 103612ms. Time to join: 5841ms. Credentials nonce = 0xE1A9
+[2026-12-23 14:55:08.950] <info> app: Sending empty packet 1/3 to fetch MAC data. 
+[2026-12-23 14:55:08.950] <info> app: State changed from JOINING to GETMACS
+[2026-12-23 14:55:09.006] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 14:55:09.006] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 14:55:09.006] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x3
+[2026-12-23 14:55:09.006] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x4
+[2026-12-23 14:55:09.006] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x6
+[2026-12-23 14:55:09.006] <info> app: Data stored on NVM: 1040 bytes
+[2026-12-23 14:55:09.007] BLE out: Failed to send   8 bytes: 'Joined.'
+[2026-12-23 14:55:09.068] <info> app: SEND EMPTY PACKET
+[2026-12-23 14:55:09.068] <info> app:   Sending no MAC commands. FCtl = 0x80
+[2026-12-23 14:55:09.069] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 14:55:09.317] <info> app: MAC txDone
+[2026-12-23 14:55:10.191] <info> app: !6 
+[2026-12-23 14:55:10.191] <info> app: I2C link is initialised.
+[2026-12-23 14:55:10.191] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x4541)
+[2026-12-23 14:55:10.191] 000: 80 04 08 00 73 64 75 73  65 64 20 33 00 41 FF FF  ....sdused 3.A..
+[2026-12-23 14:55:10.191] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 14:55:10.191] <info> app: AI processor replies: 'sdused 3'
+[2026-12-23 14:55:10.191] <info> app: AI processor: SD card 3% used
+[2026-12-23 14:55:10.191] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 14:55:14.693] <info> app: MAC rxDone
+[2026-12-23 14:55:14.694] <info> app:    Unconfirmed downlink.
+[2026-12-23 14:55:14.694] <info> app:  AckReceived = 1, FramePending = 0, 13 bytes of MAC commands, FCtrl = 0xAD 
+[2026-12-23 14:55:14.757]    Received Mac Command 'TxParamSetupReq'
+[2026-12-23 14:55:14.757]    TxParamSetupReq accepted: uplink dwell time OFF, downlink dwell time OFF, max EIRP index 5
+[2026-12-23 14:55:14.757]    Received Mac Command 'NewChannelReq', freq=922000000
+[2026-12-23 14:55:14.757]    Received Mac Command 'LinkADRReq' set DR 3, txPwr = Max EIRP - 0dBm
+[2026-12-23 14:55:14.757] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 14:55:14.757] ###### U/L FRAME:0001 | PORT:0 | DR:2 | PWR:0 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 14:55:14.757] ###### At: 00:01:49 on 2024:01:01 UTC
+[2026-12-23 14:55:14.757] No bytes sent.
+[2026-12-23 14:55:14.757] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 14:55:14.757] In OnRxData() with appData NULL
+[2026-12-23 14:55:14.757] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 14:55:14.819] ###### D/L FRAME:0000 | SLOT:1 | PORT:0 | DR:2 | RSSI:-29 | SNR:9
+[2026-12-23 14:55:14.820] No downlink data received.
+[2026-12-23 14:55:14.820] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 14:55:14.820] <info> app: Sending empty packet to fetch MAC data. 2/3
+[2026-12-23 14:55:14.820] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 14:55:14.820] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 14:55:14.820] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 14:55:14.820] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x3
+[2026-12-23 14:55:14.882] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x6
+[2026-12-23 14:55:14.882] <info> app: Data stored on NVM: 620 bytes
+[2026-12-23 14:55:14.882] <info> app:   Sending 6 bytes of MAC commands in FRMPayload. FCtl = 0x80
+[2026-12-23 14:55:14.882] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 14:55:14.882] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 14:55:14.882] BLE out: Failed to send  51 bytes: 'Downlink message. RSSI=-29dBm SNR=9dB. Rx 0 bytes.'
+[2026-12-23 14:55:14.882] <info> app: SEND EMPTY PACKET
+[2026-12-23 14:55:14.882] <info> app: MCPS-Request: MCPS_CONFIRMED, Busy
+[2026-12-23 14:55:15.008] <info> app: MAC txDone
+[2026-12-23 14:55:20.200] <info> app: MAC rxDone
+[2026-12-23 14:55:20.200] <info> app:    Unconfirmed downlink.
+[2026-12-23 14:55:20.200] <info> app:  AckReceived = 1, FramePending = 0, 11 bytes of MAC commands, FCtrl = 0xAB 
+[2026-12-23 14:55:20.263]    Received Mac Command 'DeviceTimeAns' including 93923606.870s correction.
+[2026-12-23 14:55:20.263]    Received Mac Command 'LinkADRReq' set DR 4, txPwr = Max EIRP - 2dBm
+[2026-12-23 14:55:20.263] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 14:55:20.263] ###### U/L FRAME:0002 | PORT:0 | DR:3 | PWR:0 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 14:55:20.263] ###### At: 01:55:21 on 2026:12:23 UTC
+[2026-12-23 14:55:20.263] No bytes sent.
+[2026-12-23 14:55:20.263] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 14:55:20.263] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 14:55:20.263] ###### D/L FRAME:0001 | SLOT:1 | PORT:0 | DR:3 | RSSI:-28 | SNR:11
+[2026-12-23 14:55:20.263] No downlink data received.
+[2026-12-23 14:55:20.263] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 14:55:20.326] <info> app: Sending empty packet to fetch MAC data. 3/3
+[2026-12-23 14:55:20.326] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 14:55:20.326] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 14:55:20.327] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 14:55:20.327] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 14:55:20.327] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 14:55:20.327] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-28dBm SNR=11dB. Rx 0 bytes.'
+[2026-12-23 14:55:20.327] <info> app: SEND EMPTY PACKET
+[2026-12-23 14:55:20.327] <info> app:   Sending 3 bytes of MAC commands in FRMPayload. FCtl = 0x80
+[2026-12-23 14:55:20.389] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 14:55:20.451] <info> app: MAC txDone
+[2026-12-23 14:55:25.512] <info> app: MAC rxDone
+[2026-12-23 14:55:25.512] <info> app:    Unconfirmed downlink.
+[2026-12-23 14:55:25.575] <info> app:  AckReceived = 1, FramePending = 0, 6 bytes of MAC commands, FCtrl = 0xA6 
+[2026-12-23 14:55:25.575]    Received Mac Command 'DeviceTimeAns' including -0.001s correction.
+[2026-12-23 14:55:25.575] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 14:55:25.575] ###### U/L FRAME:0003 | PORT:0 | DR:4 | PWR:1 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 14:55:25.575] ###### At: 01:55:27 on 2026:12:23 UTC
+[2026-12-23 14:55:25.575] No bytes sent.
+[2026-12-23 14:55:25.575] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 14:55:25.575] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 14:55:25.575] ###### D/L FRAME:0002 | SLOT:1 | PORT:0 | DR:4 | RSSI:-29 | SNR:13
+[2026-12-23 14:55:25.575] No downlink data received.
+[2026-12-23 14:55:25.636] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 14:55:25.636] <info> app: Ping timer set to 5s (0 minutes, 0 hours)
+[2026-12-23 14:55:25.637] <info> app: State changed from GETMACS to ACTIVATED
+[2026-12-23 14:55:25.637] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 14:55:25.637] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 14:55:25.637] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 14:55:25.637] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 14:55:25.637] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-29dBm SNR=13dB. Rx 0 bytes.'
+[2026-12-23 14:55:30.583] <info> app:  Ping 1!
+[2026-12-23 14:55:30.583] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 14:55:30.583] <info> app: Bumping state machine with 'Ping' (Current state: ACTIVATED)
+[2026-12-23 14:55:30.583] <info> app: State changed from ACTIVATED to REPORTING
+[2026-12-23 14:55:30.583] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 14:55:30.646] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 14:55:30.646] <info> app: Part 1: NN total 249, positive 44, battery 9/254, SD free 97%
+[2026-12-23 14:55:30.646] <info> app: Part 2: temperature 26C
+[2026-12-23 14:55:30.646] <info> app: Health: self-test 0x0000, reset reason 7, resets 8, 0 hours, AI failures 0
+[2026-12-23 14:55:30.646] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 14:55:30.646] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 14:55:30.647] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 14:55:30.771] <info> app: MAC txDone
+[2026-12-23 14:55:35.846] <info> app: MAC rxDone
+[2026-12-23 14:55:35.846] <info> app:    Unconfirmed downlink.
+[2026-12-23 14:55:35.846] <info> app:  AckReceived = 1, FramePending = 0, 11 bytes of MAC commands, FCtrl = 0xAB 
+[2026-12-23 14:55:35.846]    Received Mac Command 'DeviceTimeAns' including 0.002s correction.
+[2026-12-23 14:55:35.908]    Received Mac Command 'LinkADRReq' set DR 5, txPwr = Max EIRP - 0dBm
+[2026-12-23 14:55:35.908] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 14:55:35.908] ###### U/L FRAME:0004 | PORT:2 | DR:4 | PWR:1 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 14:55:35.908] ###### At: 01:55:37 on 2026:12:23 UTC
+[2026-12-23 14:55:35.908] Sent these 20 bytes on port 2: 
+[2026-12-23 14:55:35.908] 53 F9 00 51 2C 00 13 09 54 61 12 1A 55 00 00 07 08 00 00 00 
+[2026-12-23 14:55:35.908] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: REPORTING)
+[2026-12-23 14:55:35.908] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 14:55:35.908] <info> app: State changed from REPORTING to ACTIVATED
+[2026-12-23 14:55:35.908] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 14:55:35.909] ###### D/L FRAME:0003 | SLOT:1 | PORT:0 | DR:4 | RSSI:-28 | SNR:14
+[2026-12-23 14:55:35.970] No downlink data received.
+[2026-12-23 14:55:35.970] <info> app: Bumping state machine with 'Downlink' (Current state: ACTIVATED)
+[2026-12-23 14:55:35.970] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 14:55:35.970] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 14:55:35.970] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 14:55:35.970] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 14:55:35.970] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-28dBm SNR=14dB. Rx 0 bytes.'
+[2026-12-23 14:56:01.079] <info> app: !7 
+[2026-12-23 14:56:01.079] <info> app: I2C link is initialised.
+[2026-12-23 14:56:01.079] <info> app: I2C RX payload 113/250 bytes. Response type is 12. CRC OK (0x1ED3)
+[2026-12-23 14:56:01.079] 000: 80 0C 71 00 53 6C 65 65  70 20 32 36 34 20 32 34  ..q.Sleep 264 24
+[2026-12-23 14:56:01.079] 010: 39 20 34 34 20 38 39 20  33 33 38 20 31 20 31 30  9 44 89 338 1 10
+[2026-12-23 14:56:01.079] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20  00 0 2000 5 1 0 
+[2026-12-23 14:56:01.143] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30  100 0 3 1 57 2 0
+[2026-12-23 14:56:01.143] 040: 20 39 31 20 30 20 32 20  35 30 20 36 35 20 30 20   91 0 2 50 65 0 
+[2026-12-23 14:56:01.143] 050: 30 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31  0 1 286 326 1 11
+[2026-12-23 14:56:01.143] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37  0 1 15 4 0 0 0 7
+[2026-12-23 14:56:01.143] 070: 32 34 20 30 20 00 D3 FF  FF FF FF FF FF FF FF FF  24 0 ...........
+[2026-12-23 14:56:01.143] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 14:56:01.143] <info> app: AI processor sends stats: '264 249 44 89 338 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 91 0 2 50 65 0 0 1 286 326 1 110 1 15 4 0 0 0 724 0 '
+[2026-12-23 14:56:01.143] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 14:56:01.143] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 14:56:05.146] <info> app: !8 
+[2026-12-23 14:56:05.146] <info> app: I2C link is initialised.
+[2026-12-23 14:56:05.146] <info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0x8BD0)
+[2026-12-23 14:56:05.146] 000: 80 0C 19 00 57 61 6B 65  20 32 30 32 34 2D 30 31  ....Wake 2024-01
+[2026-12-23 14:56:05.208] 010: 2D 30 31 54 30 30 3A 30  30 3A 30 32 5A 00 D0 FF  -01T00:00:02Z...
+[2026-12-23 14:56:05.208] <info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+[2026-12-23 14:56:05.208] <info> app: BLE and AI time differ by 93923764s - too much!
+[2026-12-23 14:56:05.208] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 14:56:05.208] BLE out: Failed to send   5 bytes: 'Wake'
+[2026-12-23 14:56:05.208] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 14:56:05.208] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 14:56:05.208] <info> app: I2C link is initialised.
+[2026-12-23 14:56:05.208] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 14:56:05.208] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 14:56:05.270] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 14:56:05.270] <info> app: !9 
+[2026-12-23 14:56:05.270] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+[2026-12-23 14:56:05.270] <info> app: I2C link is initialised.
+[2026-12-23 14:56:05.270] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0x7FB8)
+[2026-12-23 14:56:05.270] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 14:56:05.270] 010: 30 00 B8 FF FF FF FF FF  FF FF FF FF FF FF FF FF  0...............
+[2026-12-23 14:56:05.270] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 14:56:05.270] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 14:56:05.270] <info> app: Send 'setutc 2026-12-23T01:56:06Z'
+[2026-12-23 14:56:05.334] <info> app: I2C link is initialised.
+[2026-12-23 14:56:05.334] Sending 'setutc 2026-12-23T01:56:06Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+[2026-12-23 14:56:05.334] <info> app: I2C TX complete: 33 bytes.
+[2026-12-23 14:56:05.334] <info> app: !10 
+[2026-12-23 14:56:05.334] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 14:56:05.334] 000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+[2026-12-23 14:56:05.334] 010: 31 32 2D 32 33 54 30 31  3A 35 36 3A 30 36 5A 3F  12-23T01:56:06Z?
+[2026-12-23 14:56:05.334] 020: 90 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+[2026-12-23 14:56:05.334] <info> app: I2C link is initialised.
+[2026-12-23 14:56:05.334] <info> app: I2C RX payload 54/250 bytes. Response type is 4. CRC OK (0x4E50)
+[2026-12-23 14:56:05.396] 000: 80 04 36 00 52 54 43 20  73 65 74 20 74 6F 20 32  ..6.RTC set to 2
+[2026-12-23 14:56:05.396] 010: 30 32 36 2D 31 32 2D 32  33 54 30 31 3A 35 36 3A  026-12-23T01:56:
+[2026-12-23 14:56:05.396] 020: 30 36 5A 20 28 77 61 73  20 6F 75 74 20 62 79 20  06Z (was out by 
+[2026-12-23 14:56:05.396] 030: 39 33 39 32 33 37 36 34  73 29 00 50 FF FF FF FF  93923764s).P....
+[2026-12-23 14:56:05.396] <info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+[2026-12-23 14:56:05.396] <info> app: AI state changed from SETUTC to IDLE
+[2026-12-23 14:56:05.396] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 14:56:05.396] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 14:56:05.396] <info> app: I2C link is initialised.
+[2026-12-23 14:56:05.459] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 14:56:05.459] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 14:56:05.459] <info> app: !11 
+[2026-12-23 14:56:05.459] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+[2026-12-23 14:56:05.459] <info> app: I2C link is initialised.
+[2026-12-23 14:56:05.459] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x4541)
+[2026-12-23 14:56:05.459] 000: 80 04 08 00 73 64 75 73  65 64 20 33 00 41 FF FF  ....sdused 3.A..
+[2026-12-23 14:56:05.459] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 14:56:05.459] <info> app: AI processor replies: 'sdused 3'
+[2026-12-23 14:56:05.459] <info> app: AI processor: SD card 3% used
+[2026-12-23 14:56:05.521] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 14:57:22.064] <info> app: !12 
+[2026-12-23 14:57:22.064] <info> app: I2C link is initialised.
+[2026-12-23 14:57:22.064] <info> app: I2C RX payload 113/250 bytes. Response type is 12. CRC OK (0x04BE)
+[2026-12-23 14:57:22.065] 000: 80 0C 71 00 53 6C 65 65  70 20 32 36 34 20 32 34  ..q.Sleep 264 24
+[2026-12-23 14:57:22.065] 010: 39 20 34 34 20 39 30 20  33 33 38 20 31 20 31 30  9 44 90 338 1 10
+[2026-12-23 14:57:22.127] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20  00 0 2000 5 1 0 
+[2026-12-23 14:57:22.127] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30  100 0 3 1 57 2 0
+[2026-12-23 14:57:22.127] 040: 20 39 31 20 30 20 32 20  35 30 20 36 35 20 30 20   91 0 2 50 65 0 
+[2026-12-23 14:57:22.127] 050: 31 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31  1 1 286 326 1 11
+[2026-12-23 14:57:22.127] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37  0 1 15 4 0 0 0 7
+[2026-12-23 14:57:22.127] 070: 32 34 20 30 20 00 BE FF  FF FF FF FF FF FF FF FF  24 0 ...........
+[2026-12-23 14:57:22.127] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 14:57:22.127] <info> app: AI processor sends stats: '264 249 44 90 338 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 91 0 2 50 65 0 1 1 286 326 1 110 1 15 4 0 0 0 724 0 '
+[2026-12-23 14:57:22.190] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 14:57:22.190] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 14:59:46.237] <info> app: 'Reset' switch pressed. Software reset when released.
+[2026-12-23 14:59:46.923] <info> app: 
+[2026-12-23 14:59:46.923] **** Secure Bootloader (WW500_A00) Ver: 00.01.01 Built: 19:01:29 Oct 31 2025 ****
+[2026-12-23 14:59:46.923] <info> nrf_dfu_settings: Backing up settings page to address 0x7E000.
+[2026-12-23 14:59:46.923] <info> app: No firmware to activate.
+[2026-12-23 14:59:46.923] <info> nrf_dfu_settings: Backing up settings page to address 0x7E000.
+[2026-12-23 14:59:48.862] <info> app: 
+[2026-12-23 14:59:48.862] **** Wildlife Watcher 1 (WW500-C02) Ver: 00.30.66 Built: 09:22:07 Dec  6 2026 ****
+[2026-12-23 14:59:48.862] <info> app: BOARDTYPE bytes: 0x04 0x22
+[2026-12-23 14:59:48.862] <info> app: GCC version: 10.3.1
+[2026-12-23 14:59:48.862] <info> app: Compiler Version: ARM GNU, 10.3.1 20210824 (release)
+[2026-12-23 14:59:48.862] <info> app: Git branch: '261205_responseToApp99' caeef48-dirty
+[2026-12-23 14:59:48.862] <info> app_timer: RTC: initialized.
+[2026-12-23 14:59:48.926] <info> app: Watchdog already running: period 30 s (kept)
+[2026-12-23 14:59:48.926] <info> app: Watchdog early warning: 2 s before the reset
+[2026-12-23 14:59:48.926] <info> app: System time set successfully
+[2026-12-23 14:59:48.926] <info> app: 
+[2026-12-23 14:59:48.926] Initialising LoRaWAN
+[2026-12-23 14:59:48.926] <info> app: Initializing fds...
+[2026-12-23 14:59:48.926] <info> app: Reading flash usage statistics...
+[2026-12-23 14:59:48.926] <info> app: Found 6 valid records.
+[2026-12-23 14:59:48.926] <info> app: Found 44 dirty records (ready to be garbage collected).
+[2026-12-23 14:59:48.926] <debug> app: Record 12918 at 6D9E4
+[2026-12-23 14:59:48.926] <debug> app: Record 12922 at 6DCCC
+[2026-12-23 14:59:48.926] <debug> app: Record 12923 at 6DE30
+[2026-12-23 14:59:48.926] <debug> app: Record 12929 at 6DFCC
+[2026-12-23 14:59:48.926] <debug> app: Record 12928 at 6E454
+[2026-12-23 14:59:48.926] <debug> app: Record 6 at 70008
+[2026-12-23 14:59:48.926] <info> app: >>> LoraMac version = 0x01000300
+[2026-12-23 14:59:48.926] <info> app: MAC parameters reset: uplink dwell time ON
+[2026-12-23 14:59:48.987] <info> app: Data restored from NVM: 1064 bytes
+[2026-12-23 14:59:48.987] <info> app: LoRaWAN initialised
+[2026-12-23 14:59:48.987] <info> app: BLE initialised for WILD-CMSS - disconnect interval 60s
+[2026-12-23 14:59:48.987] <info> app: Max BLE packet length is 244. PDU length = 251
+[2026-12-23 14:59:48.987] <info> app: Reset cause:   software reset
+[2026-12-23 14:59:48.987] <info> app: AI processor reset at boot (/RST 100 ms)
+[2026-12-23 14:59:48.987] <info> app: Reset reason code 7. Resets since power-on: 9.
+[2026-12-23 14:59:48.987] <info> app: Board name: WILD-CMSS
+[2026-12-23 14:59:48.987] <info> app: Tests Wildlife Watcher BLE and LoRaWAN communications. Uses NUS
+[2026-12-23 14:59:48.987] <info> app: TODO - clean up LoRaWAN processing - esp. failures, incl. failure to join.
+[2026-12-23 14:59:48.987] <info> app: TODO - check RSSI outgoing vs incoming differences
+[2026-12-23 14:59:48.987] <info> app: Device Addr:   99:0A:7A:67:EF:DA
+[2026-12-23 14:59:49.050] <info> app: BLE address:   D9:0A:7A:67:EF:DA
+[2026-12-23 14:59:49.050] <info> app: BLE Name:      WILD-CMSS
+[2026-12-23 14:59:49.050] <info> app: Target DevEui: DA:EF:67:FE:FF:7A:0A:D9
+[2026-12-23 14:59:49.050] <info> app: Target AppEui: TBD
+[2026-12-23 14:59:49.050] <info> app: Softdevice ver: 0x00CB
+[2026-12-23 14:59:49.050] <info> app: Reset reason:  0x00000004 CPU
+[2026-12-23 14:59:49.050] <info> app: Firmware version 0.30.66
+[2026-12-23 14:59:49.050] <info> app: Temperature: 26.0C
+[2026-12-23 14:59:49.050] <info> app: Press SW1 to start BLE advertising.
+[2026-12-23 14:59:49.050] <info> app: Press SW1 at power-on to reset credentials
+[2026-12-23 14:59:49.050] <info> app: Press SW1 for > 10s to start Device Firmware Upgrade (DFU)
+[2026-12-23 14:59:49.050] <info> app: Press SW2 - prohibited. This signal is asserted by AI processor.
+[2026-12-23 14:59:49.050] <info> app: Hold magnet close at power-on to start Device Firmware Upgrade (DFU)
+[2026-12-23 14:59:49.050] <info> app: Press RESET button for a software reset.
+[2026-12-23 14:59:49.112] <info> app: UART RX Pin 2 is driven
+[2026-12-23 14:59:49.112] <info> app: SW1 Pin 22 is not driven
+[2026-12-23 14:59:49.112] <info> app: SW2 Pin 27 is not driven
+[2026-12-23 14:59:49.113] <info> app: Mag sensor Pin 25 is driven
+[2026-12-23 14:59:49.113] <info> app: Current DevEui is:   DA:EF:67:FE:FF:7A:0A:D9
+[2026-12-23 14:59:49.113] <info> app: Current JoinEui is:  70:B3:D5:7E:D0:03:C8:D4
+[2026-12-23 14:59:49.113] <info> app: Current ShortId is:   CMSS
+[2026-12-23 14:59:49.113] <info> app: InitCred DevEui is:  00:80:E1:01:01:01:01:01
+[2026-12-23 14:59:49.113] <info> app: InitCred JoinEui is: 70:B3:D5:7E:D0:03:C8:00
+[2026-12-23 14:59:49.113] <info> app: We have no need to fetch parameters
+[2026-12-23 14:59:49.113] <info> app: I2C link is initialised.
+[2026-12-23 14:59:49.113] <info> app: Enabled I2C (instance 1) on pins 7 and 8
+[2026-12-23 14:59:49.113] <info> app: I2C buffer sizes 250 and 250
+[2026-12-23 14:59:49.113] <info> app: AI processor initialised.
+[2026-12-23 14:59:49.113] <info> app: 
+[2026-12-23 14:59:49.174] Initialisation finished! Starting state machine.
+[2026-12-23 14:59:49.174] <info> app: Bumping state machine with 'Initialised' (Current state: RESET)
+[2026-12-23 14:59:49.174] <info> app:  LoRaWAN waits for op parameter 32 from the AI processor.
+[2026-12-23 14:59:49.174] <info> app: State changed from RESET to LORAWAN WAITING
+[2026-12-23 14:59:49.174] <info> app: AI state machine bumped with 'Initialised' (Current state: RESET)
+[2026-12-23 14:59:49.174] <info> app: AI state changed from RESET to SLEEP
+[2026-12-23 14:59:50.050] <info> app: !0 
+[2026-12-23 14:59:50.050] <info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0x8BD0)
+[2026-12-23 14:59:50.050] 000: 80 0C 19 00 57 61 6B 65  20 32 30 32 34 2D 30 31  ....Wake 2024-01
+[2026-12-23 14:59:50.050] 010: 2D 30 31 54 30 30 3A 30  30 3A 30 32 5A 00 D0 FF  -01T00:00:02Z...
+[2026-12-23 14:59:50.050] <info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+[2026-12-23 14:59:50.050] <info> app: BLE and AI time differ by 1s
+[2026-12-23 14:59:50.050] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 14:59:50.050] BLE out: Failed to send   5 bytes: 'Wake'
+[2026-12-23 14:59:50.112] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 14:59:50.113] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 14:59:50.113] <info> app: I2C link is initialised.
+[2026-12-23 14:59:50.113] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 14:59:50.113] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 14:59:50.113] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 14:59:50.113] <info> app: !1 
+[2026-12-23 14:59:50.113] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+[2026-12-23 14:59:50.113] <info> app: I2C link is initialised.
+[2026-12-23 14:59:50.113] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0x7FB8)
+[2026-12-23 14:59:50.175] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 14:59:50.175] 010: 30 00 B8 FF FF FF FF FF  FF FF FF FF FF FF FF FF  0...............
+[2026-12-23 14:59:50.175] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 14:59:50.175] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 14:59:50.175] <info> app: Can't send UTC
+[2026-12-23 14:59:50.175] <info> app: AI state changed from SELFTEST to IDLE
+[2026-12-23 14:59:50.175] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 14:59:50.175] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 14:59:50.175] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 14:59:50.175] <info> app: I2C link is initialised.
+[2026-12-23 14:59:50.236] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 14:59:50.236] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 14:59:50.236] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 38 A9 00 00  ....sdused..8...
+[2026-12-23 14:59:54.291] <info> app: !2 
+[2026-12-23 14:59:54.291] <info> app: I2C link is initialised.
+[2026-12-23 14:59:54.353] <info> app: I2C RX payload 10/250 bytes. Response type is 4. CRC OK (0x0790)
+[2026-12-23 14:59:54.354] 000: 80 04 0A 00 73 64 75 73  65 64 20 32 35 35 00 90  ....sdused 255..
+[2026-12-23 14:59:54.354] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 14:59:54.354] <info> app: AI processor replies: 'sdused 255'
+[2026-12-23 14:59:54.354] <info> app: AI processor: SD card 255% used
+[2026-12-23 14:59:54.354] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 14:59:54.539] <info> app: !3 
+[2026-12-23 14:59:54.539] <info> app: I2C link is initialised.
+[2026-12-23 14:59:54.539] <info> app: I2C RX payload 113/250 bytes. Response type is 12. CRC OK (0x327B)
+[2026-12-23 14:59:54.539] 000: 80 0C 71 00 53 6C 65 65  70 20 32 36 34 20 32 34  ..q.Sleep 264 24
+[2026-12-23 14:59:54.539] 010: 39 20 34 34 20 39 31 20  33 33 38 20 31 20 31 30  9 44 91 338 1 10
+[2026-12-23 14:59:54.602] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20  00 0 2000 5 1 0 
+[2026-12-23 14:59:54.602] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30  100 0 3 1 57 2 0
+[2026-12-23 14:59:54.602] 040: 20 39 31 20 30 20 32 20  35 30 20 36 35 20 31 20   91 0 2 50 65 1 
+[2026-12-23 14:59:54.602] 050: 31 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31  1 1 286 326 1 11
+[2026-12-23 14:59:54.602] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37  0 1 15 4 0 0 0 7
+[2026-12-23 14:59:54.602] 070: 32 34 20 30 20 00 7B FF  FF FF FF FF FF FF FF FF  24 0 .{.........
+[2026-12-23 14:59:54.602] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 14:59:54.602] <info> app: AI processor sends stats: '264 249 44 91 338 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 91 0 2 50 65 1 1 1 286 326 1 110 1 15 4 0 0 0 724 0 '
+[2026-12-23 14:59:54.665] <info> app: Positive NN events changed from 0 to 44.
+[2026-12-23 14:59:54.665] <info> app: Op parameter 32 (LoRaWAN ping minutes) = 15
+[2026-12-23 14:59:54.665] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 14:59:54.665] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 14:59:54.665] <info> app: State machine scheduler called with event 14 'LoRaWAN Config'
+[2026-12-23 14:59:54.665] <info> app: Bumping state machine with 'LoRaWAN Config' (Current state: LORAWAN WAITING)
+[2026-12-23 14:59:54.665] <info> app:  Joining now...
+[2026-12-23 14:59:54.665] <info> app: MAC parameters reset: uplink dwell time ON
+[2026-12-23 14:59:54.665] <info> app: MLME-Request: MLME_JOIN, OK
+[2026-12-23 14:59:54.665] <info> app: State changed from LORAWAN WAITING to JOINING
+[2026-12-23 14:59:55.041] <info> app: MAC txDone
+[2026-12-23 15:00:00.470] <info> app: MAC rxDone
+[2026-12-23 15:00:00.532] ###### ===================== JOINED = OTAA ===================== 
+[2026-12-23 15:00:00.533] ###### NETWORK ID: 0x000013 DEVADDR: 0x260DC3C0
+[2026-12-23 15:00:00.533]  <info> app: Bumping state machine with 'Joined' (Current state: JOINING)
+[2026-12-23 15:00:00.533] <info> app: Joined at 12188ms. Time to join: 5841ms. Credentials nonce = 0xDCDC
+[2026-12-23 15:00:00.533] <info> app: Sending empty packet 1/3 to fetch MAC data. 
+[2026-12-23 15:00:00.533] <info> app: State changed from JOINING to GETMACS
+[2026-12-23 15:00:00.594] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:00:00.594] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:00:00.594] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x3
+[2026-12-23 15:00:00.594] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x4
+[2026-12-23 15:00:00.594] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x6
+[2026-12-23 15:00:00.594] <info> app: Data stored on NVM: 1040 bytes
+[2026-12-23 15:00:00.595] BLE out: Failed to send   8 bytes: 'Joined.'
+[2026-12-23 15:00:00.595] <info> app: SEND EMPTY PACKET
+[2026-12-23 15:00:00.595] <info> app:   Sending no MAC commands. FCtl = 0x80
+[2026-12-23 15:00:00.595] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:00:00.910] <info> app: MAC txDone
+[2026-12-23 15:00:06.292] <info> app: MAC rxDone
+[2026-12-23 15:00:06.293] <info> app:    Unconfirmed downlink.
+[2026-12-23 15:00:06.293] <info> app:  AckReceived = 1, FramePending = 0, 13 bytes of MAC commands, FCtrl = 0xAD 
+[2026-12-23 15:00:06.293]    Received Mac Command 'TxParamSetupReq'
+[2026-12-23 15:00:06.293]    TxParamSetupReq accepted: uplink dwell time OFF, downlink dwell time OFF, max EIRP index 5
+[2026-12-23 15:00:06.293]    Received Mac Command 'NewChannelReq', freq=922000000
+[2026-12-23 15:00:06.293]    Received Mac Command 'LinkADRReq' set DR 5, txPwr = Max EIRP - 0dBm
+[2026-12-23 15:00:06.293] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:00:06.356] ###### U/L FRAME:0001 | PORT:0 | DR:2 | PWR:0 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 15:00:06.356] ###### At: 00:00:17 on 2024:01:01 UTC
+[2026-12-23 15:00:06.356] No bytes sent.
+[2026-12-23 15:00:06.356] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 15:00:06.356] In OnRxData() with appData NULL
+[2026-12-23 15:00:06.356] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 15:00:06.356] ###### D/L FRAME:0000 | SLOT:1 | PORT:0 | DR:2 | RSSI:-26 | SNR:9
+[2026-12-23 15:00:06.356] No downlink data received.
+[2026-12-23 15:00:06.356] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 15:00:06.356] <info> app: Sending empty packet to fetch MAC data. 2/3
+[2026-12-23 15:00:06.356] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:00:06.419] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:00:06.419] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:00:06.419] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x3
+[2026-12-23 15:00:06.419] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x6
+[2026-12-23 15:00:06.419] <info> app: Data stored on NVM: 620 bytes
+[2026-12-23 15:00:06.419] <info> app:   Sending 6 bytes of MAC commands in FRMPayload. FCtl = 0x80
+[2026-12-23 15:00:06.419] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:00:06.419] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 15:00:06.481] BLE out: Failed to send  51 bytes: 'Downlink message. RSSI=-26dBm SNR=9dB. Rx 0 bytes.'
+[2026-12-23 15:00:06.481] <info> app: SEND EMPTY PACKET
+[2026-12-23 15:00:06.481] <info> app: MCPS-Request: MCPS_CONFIRMED, Busy
+[2026-12-23 15:00:06.481] <info> app: MAC txDone
+[2026-12-23 15:00:11.478] <info> app: MAC rxDone
+[2026-12-23 15:00:11.539] <info> app:    Unconfirmed downlink.
+[2026-12-23 15:00:11.540] <info> app:  AckReceived = 1, FramePending = 0, 6 bytes of MAC commands, FCtrl = 0xA6 
+[2026-12-23 15:00:11.540]    Received Mac Command 'DeviceTimeAns' including 93923989.857s correction.
+[2026-12-23 15:00:11.540] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:00:11.540] ###### U/L FRAME:0002 | PORT:0 | DR:5 | PWR:0 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 15:00:11.540] ###### At: 02:00:13 on 2026:12:23 UTC
+[2026-12-23 15:00:11.540] No bytes sent.
+[2026-12-23 15:00:11.540] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 15:00:11.540] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 15:00:11.540] ###### D/L FRAME:0001 | SLOT:1 | PORT:0 | DR:5 | RSSI:-26 | SNR:14
+[2026-12-23 15:00:11.540] No downlink data received.
+[2026-12-23 15:00:11.602] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 15:00:11.603] <info> app: Sending empty packet to fetch MAC data. 3/3
+[2026-12-23 15:00:11.603] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:00:11.603] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:00:11.603] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:00:11.603] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:00:11.603] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 15:00:11.603] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-26dBm SNR=14dB. Rx 0 bytes.'
+[2026-12-23 15:00:11.603] <info> app: SEND EMPTY PACKET
+[2026-12-23 15:00:11.665] <info> app:   Sending 1 bytes of MAC commands in FRMPayload. FCtl = 0x80
+[2026-12-23 15:00:11.666] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:00:11.666] <info> app: MAC txDone
+[2026-12-23 15:00:16.730] <info> app: MAC rxDone
+[2026-12-23 15:00:16.730] <info> app:    Unconfirmed downlink.
+[2026-12-23 15:00:16.730] <info> app:  AckReceived = 1, FramePending = 0, 6 bytes of MAC commands, FCtrl = 0xA6 
+[2026-12-23 15:00:16.730]    Received Mac Command 'DeviceTimeAns' including 0.001s correction.
+[2026-12-23 15:00:16.730] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:00:16.792] ###### U/L FRAME:0003 | PORT:0 | DR:5 | PWR:0 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 15:00:16.793] ###### At: 02:00:18 on 2026:12:23 UTC
+[2026-12-23 15:00:16.793] No bytes sent.
+[2026-12-23 15:00:16.793] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 15:00:16.793] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 15:00:16.793] ###### D/L FRAME:0002 | SLOT:1 | PORT:0 | DR:5 | RSSI:-26 | SNR:14
+[2026-12-23 15:00:16.793] No downlink data received.
+[2026-12-23 15:00:16.793] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 15:00:16.793] <info> app: Ping timer set to 5s (0 minutes, 0 hours)
+[2026-12-23 15:00:16.793] <info> app: State changed from GETMACS to ACTIVATED
+[2026-12-23 15:00:16.855] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:00:16.856] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:00:16.856] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:00:16.856] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 15:00:16.856] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-26dBm SNR=14dB. Rx 0 bytes.'
+[2026-12-23 15:00:21.797] <info> app:  Ping 1!
+[2026-12-23 15:00:21.797] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 15:00:21.797] <info> app: Bumping state machine with 'Ping' (Current state: ACTIVATED)
+[2026-12-23 15:00:21.797] <info> app: State changed from ACTIVATED to REPORTING
+[2026-12-23 15:00:21.797] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:00:21.797] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:00:21.797] <info> app: Part 1: NN total 249, positive 44, battery 10/254, SD free 255%
+[2026-12-23 15:00:21.797] <info> app: Part 2: temperature 26C
+[2026-12-23 15:00:21.860] <info> app: Health: self-test 0x0000, reset reason 7, resets 9, 0 hours, AI failures 0
+[2026-12-23 15:00:21.860] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:00:21.860] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:00:21.860] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:00:21.860] <info> app: MAC txDone
+[2026-12-23 15:00:26.914] <info> app: MAC rxDone
+[2026-12-23 15:00:26.914] <info> app:    Unconfirmed downlink.
+[2026-12-23 15:00:26.977] <info> app:  AckReceived = 1, FramePending = 0, 6 bytes of MAC commands, FCtrl = 0xA6 
+[2026-12-23 15:00:26.977]    Received Mac Command 'DeviceTimeAns' including 0.000s correction.
+[2026-12-23 15:00:26.977] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:00:26.977] ###### U/L FRAME:0004 | PORT:2 | DR:5 | PWR:0 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 15:00:26.977] ###### At: 02:00:28 on 2026:12:23 UTC
+[2026-12-23 15:00:26.977] Sent these 20 bytes on port 2: 
+[2026-12-23 15:00:26.977] 53 F9 00 51 2C 00 13 0A 54 FF 12 1A 55 00 00 07 09 00 00 00 
+[2026-12-23 15:00:26.977] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: REPORTING)
+[2026-12-23 15:00:26.977] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 15:00:26.977] <info> app: State changed from REPORTING to ACTIVATED
+[2026-12-23 15:00:27.039] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 15:00:27.039] ###### D/L FRAME:0003 | SLOT:1 | PORT:0 | DR:5 | RSSI:-25 | SNR:15
+[2026-12-23 15:00:27.039] No downlink data received.
+[2026-12-23 15:00:27.039] <info> app: Bumping state machine with 'Downlink' (Current state: ACTIVATED)
+[2026-12-23 15:00:27.039] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:00:27.039] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:00:27.039] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:00:27.039] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 15:00:27.039] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-25dBm SNR=15dB. Rx 0 bytes.'
+[2026-12-23 15:00:54.458] <info> app: !4 
+[2026-12-23 15:00:54.520] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.520] <info> app: I2C RX payload 26/250 bytes. Response type is 12. CRC OK (0x15F5)
+[2026-12-23 15:00:54.520] 000: 80 0C 1A 00 54 69 6D 65  72 20 32 30 32 34 2D 30  ....Timer 2024-0
+[2026-12-23 15:00:54.520] 010: 31 2D 30 31 54 30 30 3A  30 31 3A 31 30 5A 00 F5  1-01T00:01:10Z..
+[2026-12-23 15:00:54.520] <info> app: AI state machine bumped with 'Wake (Timer)' (Current state: SLEEP)
+[2026-12-23 15:00:54.520] <info> app: BLE and AI time differ by 93923986s - too much!
+[2026-12-23 15:00:54.521] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 15:00:54.521] BLE out: Failed to send  13 bytes: 'Wake (Timer)'
+[2026-12-23 15:00:54.521] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 15:00:54.581] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 15:00:54.581] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.581] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 15:00:54.581] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 15:00:54.581] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 15:00:54.581] <info> app: !5 
+[2026-12-23 15:00:54.581] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+[2026-12-23 15:00:54.581] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.581] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0xFA7B)
+[2026-12-23 15:00:54.581] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 38 30 30  ....selfTest 800
+[2026-12-23 15:00:54.644] 010: 30 00 7B FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.{.............
+[2026-12-23 15:00:54.644] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 15:00:54.644] <info> app: AI self test bits = 0x8000 (all bits now 0x8000)
+[2026-12-23 15:00:54.644] <info> app: Send 'setutc 2026-12-23T02:00:56Z'
+[2026-12-23 15:00:54.644] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.644] Sending 'setutc 2026-12-23T02:00:56Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+[2026-12-23 15:00:54.644] <info> app: I2C TX complete: 33 bytes.
+[2026-12-23 15:00:54.644] <info> app: !6 
+[2026-12-23 15:00:54.644] BLE out: Failed to send  20 bytes: 'Error bits = 0x8000'
+[2026-12-23 15:00:54.644] <info> app: WW event: waiting for the AI processor's final self-test bits.
+[2026-12-23 15:00:54.707] 000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+[2026-12-23 15:00:54.707] 010: 31 32 2D 32 33 54 30 32  3A 30 30 3A 35 36 5A 92  12-23T02:00:56Z.
+[2026-12-23 15:00:54.707] 020: 91 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+[2026-12-23 15:00:54.707] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.707] <info> app: I2C RX payload 31/250 bytes. Response type is 4. CRC OK (0xEB73)
+[2026-12-23 15:00:54.707] 000: 80 04 1F 00 52 54 43 20  73 65 74 20 74 6F 20 32  ....RTC set to 2
+[2026-12-23 15:00:54.707] 010: 30 32 36 2D 31 32 2D 32  33 54 30 32 3A 30 30 3A  026-12-23T02:00:
+[2026-12-23 15:00:54.707] 020: 35 36 5A 00 73 FF FF FF  FF FF FF FF FF FF FF FF  56Z.s...........
+[2026-12-23 15:00:54.707] <info> app: !7 
+[2026-12-23 15:00:54.770] <info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+[2026-12-23 15:00:54.770] <info> app: AI state changed from SETUTC to IDLE
+[2026-12-23 15:00:54.770] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.770] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 15:00:54.770] <info> app: I2C RX payload 13/250 bytes. Response type is 12. CRC OK (0x6E3D)
+[2026-12-23 15:00:54.770] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 15:00:54.770] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.770] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 15:00:54.771] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 15:00:54.771] <info> app: !8 
+[2026-12-23 15:00:54.771] 000: 80 0C 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 15:00:54.832] 010: 30 00 3D FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.=.............
+[2026-12-23 15:00:54.832] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: PROCESSING)
+[2026-12-23 15:00:54.832] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 15:00:54.832] <info> app: Unprompted selfTest (type 12): still waiting for a reply
+[2026-12-23 15:00:54.832] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 15:00:54.832] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+[2026-12-23 15:00:54.832] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.832] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x4541)
+[2026-12-23 15:00:54.832] 000: 80 04 08 00 73 64 75 73  65 64 20 33 00 41 FF FF  ....sdused 3.A..
+[2026-12-23 15:00:54.894] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 15:00:54.894] <info> app: AI processor replies: 'sdused 3'
+[2026-12-23 15:00:54.894] <info> app: !9 
+[2026-12-23 15:00:54.894] <info> app: AI processor: SD card 3% used
+[2026-12-23 15:00:54.894] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 15:00:54.894] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.895] <info> app: I2C RX payload 52/250 bytes. Response type is 12. CRC OK (0x49AD)
+[2026-12-23 15:00:54.895] 000: 80 0C 34 00 41 45 20 6C  69 67 68 74 20 63 68 65  ..4.AE light che
+[2026-12-23 15:00:54.895] 010: 63 6B 3A 20 41 47 61 69  6E 20 3D 20 30 2C 20 63  ck: AGain = 0, c
+[2026-12-23 15:00:54.895] 020: 6F 6E 76 3D 59 20 2D 3E  20 42 52 49 47 48 54 20  onv=Y -> BRIGHT 
+[2026-12-23 15:00:54.956] 030: 28 63 68 61 6E 67 65 29  00 AD FF FF FF FF FF FF  (change)........
+[2026-12-23 15:00:54.956] <info> app: !10 
+[2026-12-23 15:00:54.956] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+[2026-12-23 15:00:54.956] BLE out: Failed to send  53 bytes: 'AE light check: AGain = 0, conv=Y -> BRIGHT (change)'
+[2026-12-23 15:00:54.956] <info> app: I2C link is initialised.
+[2026-12-23 15:00:54.956] <info> app: I2C RX payload 116/250 bytes. Response type is 12. CRC OK (0x715E)
+[2026-12-23 15:00:54.956] 000: 80 0C 74 00 48 4D 30 33  36 30 20 41 45 20 72 65  ..t.HM0360 AE re
+[2026-12-23 15:00:54.957] 010: 67 73 3A 0A 20 20 49 6E  74 65 67 72 61 74 69 6F  gs:.  Integratio
+[2026-12-23 15:00:54.957] 020: 6E 20 74 69 6D 65 20 3D  20 35 36 20 6C 69 6E 65  n time = 56 line
+[2026-12-23 15:00:54.957] <info> app: !11 
+[2026-12-23 15:00:55.019] 030: 73 0A 20 20 41 6E 61 6C  6F 67 20 67 61 69 6E 20  s.  Analog gain 
+[2026-12-23 15:00:55.019] 040: 3D 20 30 0A 20 20 44 69  67 69 74 61 6C 20 67 61  = 0.  Digital ga
+[2026-12-23 15:00:55.019] 050: 69 6E 20 3D 20 36 34 0A  20 20 41 45 20 4D 65 61  in = 64.  AE Mea
+[2026-12-23 15:00:55.019] 060: 6E 20 3D 20 36 39 0A 20  20 41 45 43 6F 6E 76 65  n = 69.  AEConve
+[2026-12-23 15:00:55.019] 070: 72 67 65 64 3F 3A 20 59  00 5E FF FF FF FF FF FF  rged?: Y.^......
+[2026-12-23 15:00:55.020] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+[2026-12-23 15:00:55.020] BLE out: Failed to send 117 bytes: 'HM0360 AE regs:
+[2026-12-23 15:00:55.020]   Integration time = 56 lines
+[2026-12-23 15:00:55.020]   Analog gain = 0
+[2026-12-23 15:00:55.020]   Digital gain = 64
+[2026-12-23 15:00:55.020]   AE Mean = 69
+[2026-12-23 15:00:55.020]   AEConverged?: Y'
+[2026-12-23 15:00:55.081] <info> app: I2C link is initialised.
+[2026-12-23 15:00:55.081] <info> app: I2C RX payload 49/250 bytes. Response type is 12. CRC OK (0x47D1)
+[2026-12-23 15:00:55.081] 000: 80 0C 31 00 43 61 70 74  75 72 65 64 20 31 20 69  ..1.Captured 1 i
+[2026-12-23 15:00:55.081] 010: 6D 61 67 65 73 2E 20 4C  61 73 74 20 69 73 20 20  mages. Last is  
+[2026-12-23 15:00:55.081] 020: 28 46 69 6C 65 20 77 72  69 74 65 20 30 6D 73 20  (File write 0ms 
+[2026-12-23 15:00:55.081] 030: 61 76 67 2E 29 00 D1 FF  FF FF FF FF FF FF FF FF  avg.)...........
+[2026-12-23 15:00:55.082] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+[2026-12-23 15:00:55.082] BLE out: Failed to send  50 bytes: 'Captured 1 images. Last is  (File write 0ms avg.)'
+[2026-12-23 15:01:06.806] <info> app: !12 
+[2026-12-23 15:01:06.806] <info> app: I2C link is initialised.
+[2026-12-23 15:01:06.869] <info> app: I2C RX payload 113/250 bytes. Response type is 12. CRC OK (0x196D)
+[2026-12-23 15:01:06.870] 000: 80 0C 71 00 53 6C 65 65  70 20 32 36 35 20 32 34  ..q.Sleep 265 24
+[2026-12-23 15:01:06.870] 010: 39 20 34 34 20 39 31 20  33 33 39 20 31 20 31 30  9 44 91 339 1 10
+[2026-12-23 15:01:06.870] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20  00 0 2000 5 1 0 
+[2026-12-23 15:01:06.870] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30  100 0 3 1 57 2 0
+[2026-12-23 15:01:06.870] 040: 20 39 31 20 30 20 32 20  35 30 20 36 35 20 31 20   91 0 2 50 65 1 
+[2026-12-23 15:01:06.870] 050: 30 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31  0 1 286 326 1 11
+[2026-12-23 15:01:06.870] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37  0 1 15 4 0 0 0 7
+[2026-12-23 15:01:06.934] 070: 32 34 20 30 20 00 6D FF  FF FF FF FF FF FF FF FF  24 0 .m.........
+[2026-12-23 15:01:06.935] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 15:01:06.935] <info> app: AI processor sends stats: '265 249 44 91 339 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 91 0 2 50 65 1 0 1 286 326 1 110 1 15 4 0 0 0 724 0 '
+[2026-12-23 15:01:06.935] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 15:01:06.935] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 15:01:09.973] <info> app: !13 
+[2026-12-23 15:01:09.974] <info> app: I2C link is initialised.
+[2026-12-23 15:01:09.974] <info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0x8BD0)
+[2026-12-23 15:01:09.974] 000: 80 0C 19 00 57 61 6B 65  20 32 30 32 34 2D 30 31  ....Wake 2024-01
+[2026-12-23 15:01:09.974] 010: 2D 30 31 54 30 30 3A 30  30 3A 30 32 5A 00 D0 FF  -01T00:00:02Z...
+[2026-12-23 15:01:09.974] <info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+[2026-12-23 15:01:09.974] <info> app: BLE and AI time differ by 93924069s - too much!
+[2026-12-23 15:01:10.036] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 15:01:10.036] BLE out: Failed to send   5 bytes: 'Wake'
+[2026-12-23 15:01:10.036] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 15:01:10.036] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 15:01:10.036] <info> app: I2C link is initialised.
+[2026-12-23 15:01:10.036] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 15:01:10.036] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 15:01:10.036] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 15:01:10.036] <info> app: !14 
+[2026-12-23 15:01:10.036] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 36 2D  ....selftest8.6-
+[2026-12-23 15:01:10.036] <info> app: I2C link is initialised.
+[2026-12-23 15:01:10.099] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0x7FB8)
+[2026-12-23 15:01:10.099] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 15:01:10.099] 010: 30 00 B8 FF FF FF FF FF  FF FF FF FF FF FF FF FF  0...............
+[2026-12-23 15:01:10.099] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 15:01:10.099] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 15:01:10.099] <info> app: Send 'setutc 2026-12-23T02:01:11Z'
+[2026-12-23 15:01:10.099] <info> app: I2C link is initialised.
+[2026-12-23 15:01:10.099] Sending 'setutc 2026-12-23T02:01:11Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+[2026-12-23 15:01:10.162] <info> app: I2C TX complete: 33 bytes.
+[2026-12-23 15:01:10.162] <info> app: !15 
+[2026-12-23 15:01:10.162] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 15:01:10.162] 000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+[2026-12-23 15:01:10.162] 010: 31 32 2D 32 33 54 30 32  3A 30 31 3A 31 31 5A 7D  12-23T02:01:11Z}
+[2026-12-23 15:01:10.162] 020: 97 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+[2026-12-23 15:01:10.162] <info> app: I2C link is initialised.
+[2026-12-23 15:01:10.162] <info> app: I2C RX payload 54/250 bytes. Response type is 4. CRC OK (0xB973)
+[2026-12-23 15:01:10.162] 000: 80 04 36 00 52 54 43 20  73 65 74 20 74 6F 20 32  ..6.RTC set to 2
+[2026-12-23 15:01:10.162] 010: 30 32 36 2D 31 32 2D 32  33 54 30 32 3A 30 31 3A  026-12-23T02:01:
+[2026-12-23 15:01:10.226] 020: 31 31 5A 20 28 77 61 73  20 6F 75 74 20 62 79 20  11Z (was out by 
+[2026-12-23 15:01:10.226] 030: 39 33 39 32 34 30 36 39  73 29 00 73 FF FF FF FF  93924069s).s....
+[2026-12-23 15:01:10.226] <info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+[2026-12-23 15:01:10.226] <info> app: AI state changed from SETUTC to IDLE
+[2026-12-23 15:01:10.226] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 15:01:10.226] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 15:01:10.226] <info> app: I2C link is initialised.
+[2026-12-23 15:01:10.226] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 15:01:10.226] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 15:01:10.289] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+[2026-12-23 15:01:11.875] <info> app: !16 
+[2026-12-23 15:01:11.875] <info> app: I2C link is initialised.
+[2026-12-23 15:01:11.875] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x8AA0)
+[2026-12-23 15:01:11.876] 000: 80 04 08 00 53 65 74 20  4F 70 50 61 00 A0 FF FF  ....Set OpPa....
+[2026-12-23 15:01:11.876] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 15:01:11.876] <info> app: AI processor replies: 'Set OpPa'
+[2026-12-23 15:01:11.876] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 15:01:11.876] BLE out: Failed to send   9 bytes: 'Set OpPa'
+[2026-12-23 15:01:19.109] <info> app: !17 
+[2026-12-23 15:01:19.109] <info> app: I2C link is initialised.
+[2026-12-23 15:01:19.109] <info> app: I2C RX payload 114/250 bytes. Response type is 12. CRC OK (0x9A3D)
+[2026-12-23 15:01:19.109] 000: 80 0C 72 00 53 6C 65 65  70 20 32 36 35 20 32 34  ..r.Sleep 265 24
+[2026-12-23 15:01:19.109] 010: 39 20 34 34 20 39 32 20  33 33 39 20 31 20 31 30  9 44 92 339 1 10
+[2026-12-23 15:01:19.109] 020: 30 30 20 31 30 20 32 30  30 30 20 35 20 31 20 30  00 10 2000 5 1 0
+[2026-12-23 15:01:19.109] 030: 20 31 30 30 20 30 20 33  20 31 20 35 37 20 32 20   100 0 3 1 57 2 
+[2026-12-23 15:01:19.172] 040: 30 20 39 31 20 30 20 32  20 35 30 20 36 35 20 31  0 91 0 2 50 65 1
+[2026-12-23 15:01:19.172] 050: 20 30 20 31 20 32 38 36  20 33 32 36 20 31 20 31   0 1 286 326 1 1
+[2026-12-23 15:01:19.172] 060: 31 30 20 31 20 31 35 20  34 20 30 20 30 20 30 20  10 1 15 4 0 0 0 
+[2026-12-23 15:01:19.172] 070: 37 32 34 20 30 20 00 3D  FF FF FF FF FF FF FF FF  724 0 .=........
+[2026-12-23 15:01:19.172] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 15:01:19.172] <info> app: AI processor sends stats: '265 249 44 92 339 1 1000 10 2000 5 1 0 100 0 3 1 57 2 0 91 0 2 50 65 1 0 1 286 326 1 110 1 15 4 0 0 0 724 0 '
+[2026-12-23 15:01:19.172] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 15:01:19.172] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 15:01:28.728] <info> app: !18 
+[2026-12-23 15:01:28.728] <info> app: I2C link is initialised.
+[2026-12-23 15:01:28.728] <info> app: I2C RX payload 26/250 bytes. Response type is 12. CRC OK (0x67C1)
+[2026-12-23 15:01:28.728] 000: 80 0C 1A 00 54 69 6D 65  72 20 32 30 32 36 2D 31  ....Timer 2026-1
+[2026-12-23 15:01:28.729] 010: 32 2D 32 33 54 30 32 3A  30 31 3A 32 30 5A 00 C1  2-23T02:01:20Z..
+[2026-12-23 15:01:28.729] <info> app: AI state machine bumped with 'Wake (Timer)' (Current state: SLEEP)
+[2026-12-23 15:01:28.729] <info> app: BLE and AI time differ by 10s
+[2026-12-23 15:01:28.729] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 15:01:28.729] BLE out: Failed to send  13 bytes: 'Wake (Timer)'
+[2026-12-23 15:01:28.790] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 15:01:28.790] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 15:01:28.790] <info> app: I2C link is initialised.
+[2026-12-23 15:01:28.790] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 15:01:28.790] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 15:01:28.790] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 15:01:28.790] <info> app: !19 
+[2026-12-23 15:01:28.790] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 36 2D  ....selftest8.6-
+[2026-12-23 15:01:28.790] <info> app: I2C link is initialised.
+[2026-12-23 15:01:28.790] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0xFA7B)
+[2026-12-23 15:01:28.853] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 38 30 30  ....selfTest 800
+[2026-12-23 15:01:28.853] 010: 30 00 7B FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.{.............
+[2026-12-23 15:01:28.853] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 15:01:28.853] <info> app: !20 
+[2026-12-23 15:01:28.853] <info> app: AI self test bits = 0x8000 (all bits now 0x8000)
+[2026-12-23 15:01:28.853] <info> app: Send 'setutc 2026-12-23T02:01:30Z'
+[2026-12-23 15:01:28.853] <info> app: I2C link is initialised.
+[2026-12-23 15:01:28.853] Sending 'setutc 2026-12-23T02:01:30Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+[2026-12-23 15:01:28.853] <info> app: I2C TX complete: 33 bytes.
+[2026-12-23 15:01:28.853] BLE out: Failed to send  20 bytes: 'Error bits = 0x8000'
+[2026-12-23 15:01:28.853] <info> app: I2C link is initialised.
+[2026-12-23 15:01:28.915] <info> app: WW event: waiting for the AI processor's final self-test bits.
+[2026-12-23 15:01:28.915] 000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+[2026-12-23 15:01:28.915] <info> app: I2C RX payload 3/250 bytes. Response type is 12. CRC OK (0x8B1A)
+[2026-12-23 15:01:28.915] 010: 31 32 2D 32 33 54 30 32  3A 30 31 3A 33 30 5A 20  12-23T02:01:30Z 
+[2026-12-23 15:01:28.915] <info> app: !21 
+[2026-12-23 15:01:28.915] 020: C6 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+[2026-12-23 15:01:28.916] 000: 80 0C 03 00 4E 4E 2D 00  1A FF FF FF FF FF FF FF  ....NN-.........
+[2026-12-23 15:01:28.916] <info> app: AI state machine bumped with 'NN-' (Current state: SETUTC)
+[2026-12-23 15:01:28.916] BLE out: Failed to send   4 bytes: 'NN-'
+[2026-12-23 15:01:28.916] <info> app: I2C link is initialised.
+[2026-12-23 15:01:28.977] <info> app: I2C RX payload 31/250 bytes. Response type is 4. CRC OK (0x5924)
+[2026-12-23 15:01:28.977] 000: 80 04 1F 00 52 54 43 20  73 65 74 20 74 6F 20 32  ....RTC set to 2
+[2026-12-23 15:01:28.977] 010: 30 32 36 2D 31 32 2D 32  33 54 30 32 3A 30 31 3A  026-12-23T02:01:
+[2026-12-23 15:01:28.977] 020: 33 30 5A 00 24 FF FF FF  FF FF FF FF FF FF FF FF  30Z.$...........
+[2026-12-23 15:01:28.977] <info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+[2026-12-23 15:01:28.977] <info> app: !22 
+[2026-12-23 15:01:28.977] <info> app: AI state changed from SETUTC to IDLE
+[2026-12-23 15:01:28.977] <info> app: I2C link is initialised.
+[2026-12-23 15:01:28.977] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 15:01:29.038] <info> app: I2C RX payload 116/250 bytes. Response type is 12. CRC OK (0x0BA4)
+[2026-12-23 15:01:29.039] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 15:01:29.039] <info> app: I2C link is initialised.
+[2026-12-23 15:01:29.039] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 15:01:29.039] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 15:01:29.039] <info> app: !23 
+[2026-12-23 15:01:29.039] 000: 80 0C 74 00 48 4D 30 33  36 30 20 41 45 20 72 65  ..t.HM0360 AE re
+[2026-12-23 15:01:29.039] 010: 67 73 3A 0A 20 20 49 6E  74 65 67 72 61 74 69 6F  gs:.  Integratio
+[2026-12-23 15:01:29.039] 020: 6E 20 74 69 6D 65 20 3D  20 35 38 20 6C 69 6E 65  n time = 58 line
+[2026-12-23 15:01:29.039] 030: 73 0A 20 20 41 6E 61 6C  6F 67 20 67 61 69 6E 20  s.  Analog gain 
+[2026-12-23 15:01:29.101] 040: 3D 20 30 0A 20 20 44 69  67 69 74 61 6C 20 67 61  = 0.  Digital ga
+[2026-12-23 15:01:29.101] 050: 69 6E 20 3D 20 36 34 0A  20 20 41 45 20 4D 65 61  in = 64.  AE Mea
+[2026-12-23 15:01:29.102] 060: 6E 20 3D 20 37 31 0A 20  20 41 45 43 6F 6E 76 65  n = 71.  AEConve
+[2026-12-23 15:01:29.102] 070: 72 67 65 64 3F 3A 20 59  00 A4 FF FF FF FF FF FF  rged?: Y........
+[2026-12-23 15:01:29.102] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: PROCESSING)
+[2026-12-23 15:01:29.102] BLE out: Failed to send 117 bytes: 'HM0360 AE regs:
+[2026-12-23 15:01:29.102]   Integration time = 58 lines
+[2026-12-23 15:01:29.102]   Analog gain = 0
+[2026-12-23 15:01:29.102]   Digital gain = 64
+[2026-12-23 15:01:29.102]   AE Mean = 71
+[2026-12-23 15:01:29.102]   AEConverged?: Y'
+[2026-12-23 15:01:29.102] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+[2026-12-23 15:01:29.163] <info> app: I2C link is initialised.
+[2026-12-23 15:01:29.163] <info> app: I2C RX payload 13/250 bytes. Response type is 12. CRC OK (0x6E3D)
+[2026-12-23 15:01:29.163] 000: 80 0C 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 15:01:29.163] 010: 30 00 3D FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.=.............
+[2026-12-23 15:01:29.164] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: PROCESSING)
+[2026-12-23 15:01:29.164] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 15:01:29.164] <info> app: Unprompted selfTest (type 12): still waiting for a reply
+[2026-12-23 15:01:29.164] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 15:01:29.225] <info> app: !24 
+[2026-12-23 15:01:29.225] <info> app: I2C link is initialised.
+[2026-12-23 15:01:29.289] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x4541)
+[2026-12-23 15:01:29.289] 000: 80 04 08 00 73 64 75 73  65 64 20 33 00 41 FF FF  ....sdused 3.A..
+[2026-12-23 15:01:29.289] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 15:01:29.289] <info> app: AI processor replies: 'sdused 3'
+[2026-12-23 15:01:29.289] <info> app: !25 
+[2026-12-23 15:01:29.289] <info> app: AI processor: SD card 3% used
+[2026-12-23 15:01:29.289] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 15:01:29.289] <info> app: I2C link is initialised.
+[2026-12-23 15:01:29.289] <info> app: I2C RX payload 63/250 bytes. Response type is 12. CRC OK (0xF9B7)
+[2026-12-23 15:01:29.289] 000: 80 0C 3F 00 43 61 70 74  75 72 65 64 20 31 20 69  ..?.Captured 1 i
+[2026-12-23 15:01:29.289] 010: 6D 61 67 65 73 2E 20 4C  61 73 74 20 69 73 20 42  mages. Last is B
+[2026-12-23 15:01:29.350] 020: 32 42 32 42 37 41 30 2E  4A 50 47 20 28 46 69 6C  2B2B7A0.JPG (Fil
+[2026-12-23 15:01:29.350] 030: 65 20 77 72 69 74 65 20  32 37 32 6D 73 20 61 76  e write 272ms av
+[2026-12-23 15:01:29.350] 040: 67 2E 29 00 B7 FF FF FF  FF FF FF FF FF FF FF FF  g.).............
+[2026-12-23 15:01:29.350] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+[2026-12-23 15:01:29.350] BLE out: Failed to send  64 bytes: 'Captured 1 images. Last is B2B2B7A0.JPG (File write 272ms avg.)'
+[2026-12-23 15:01:32.105] <info> app: !26 
+[2026-12-23 15:01:32.105] <info> app: I2C link is initialised.
+[2026-12-23 15:01:32.105] <info> app: I2C RX payload 113/250 bytes. Response type is 12. CRC OK (0x8D9F)
+[2026-12-23 15:01:32.105] 000: 80 0C 71 00 53 6C 65 65  70 20 32 36 36 20 32 35  ..q.Sleep 266 25
+[2026-12-23 15:01:32.167] 010: 30 20 34 34 20 39 32 20  33 34 30 20 31 20 31 30  0 44 92 340 1 10
+[2026-12-23 15:01:32.167] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20  00 0 2000 5 1 0 
+[2026-12-23 15:01:32.167] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30  100 0 3 1 57 2 0
+[2026-12-23 15:01:32.167] 040: 20 39 32 20 30 20 32 20  35 30 20 36 35 20 31 20   92 0 2 50 65 1 
+[2026-12-23 15:01:32.167] 050: 30 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31  0 1 286 326 1 11
+[2026-12-23 15:01:32.167] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37  0 1 15 4 0 0 0 7
+[2026-12-23 15:01:32.167] 070: 32 34 20 30 20 00 9F FF  FF FF FF FF FF FF FF FF  24 0 ...........
+[2026-12-23 15:01:32.167] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 15:01:32.229] <info> app: AI processor sends stats: '266 250 44 92 340 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 92 0 2 50 65 1 0 1 286 326 1 110 1 15 4 0 0 0 724 0 '
+[2026-12-23 15:01:32.230] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 15:01:32.230] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 15:01:35.914] <info> app: 'Reset' switch pressed. Software reset when released.
+[2026-12-23 15:01:36.541] <info> app: 
+[2026-12-23 15:01:36.541] **** Secure Bootloader (WW500_A00) Ver: 00.01.01 Built: 19:01:29 Oct 31 2025 ****
+[2026-12-23 15:01:36.541] <info> nrf_dfu_settings: Backing up settings page to address 0x7E000.
+[2026-12-23 15:01:36.541] <info> app: No firmware to activate.
+[2026-12-23 15:01:36.541] <info> nrf_dfu_settings: Backing up settings page to address 0x7E000.
+[2026-12-23 15:01:38.476] <info> app: 
+[2026-12-23 15:01:38.477] **** Wildlife Watcher 1 (WW500-C02) Ver: 00.30.66 Built: 09:22:07 Dec  6 2026 ****
+[2026-12-23 15:01:38.477] <info> app: BOARDTYPE bytes: 0x04 0x22
+[2026-12-23 15:01:38.477] <info> app: GCC version: 10.3.1
+[2026-12-23 15:01:38.477] <info> app: Compiler Version: ARM GNU, 10.3.1 20210824 (release)
+[2026-12-23 15:01:38.478] <info> app: Git branch: '261205_responseToApp99' caeef48-dirty
+[2026-12-23 15:01:38.540] <info> app_timer: RTC: initialized.
+[2026-12-23 15:01:38.540] <info> app: Watchdog already running: period 30 s (kept)
+[2026-12-23 15:01:38.540] <info> app: Watchdog early warning: 2 s before the reset
+[2026-12-23 15:01:38.540] <info> app: System time set successfully
+[2026-12-23 15:01:38.540] <info> app: 
+[2026-12-23 15:01:38.540] Initialising LoRaWAN
+[2026-12-23 15:01:38.540] <info> app: Initializing fds...
+[2026-12-23 15:01:38.540] <info> app: Reading flash usage statistics...
+[2026-12-23 15:01:38.540] <info> app: Found 6 valid records.
+[2026-12-23 15:01:38.540] <info> app: Found 59 dirty records (ready to be garbage collected).
+[2026-12-23 15:01:38.540] <debug> app: Record 12933 at 6E65C
+[2026-12-23 15:01:38.540] <debug> app: Record 12937 at 6E944
+[2026-12-23 15:01:38.540] <debug> app: Record 12938 at 6EAA8
+[2026-12-23 15:01:38.540] <debug> app: Record 12943 at 6EC44
+[2026-12-23 15:01:38.540] <debug> app: Record 12944 at 6EC84
+[2026-12-23 15:01:38.540] <debug> app: Record 6 at 70008
+[2026-12-23 15:01:38.540] <info> app: >>> LoraMac version = 0x01000300
+[2026-12-23 15:01:38.540] <info> app: MAC parameters reset: uplink dwell time ON
+[2026-12-23 15:01:38.603] <info> app: Data restored from NVM: 1064 bytes
+[2026-12-23 15:01:38.603] <info> app: LoRaWAN initialised
+[2026-12-23 15:01:38.603] <info> app: BLE initialised for WILD-CMSS - disconnect interval 60s
+[2026-12-23 15:01:38.603] <info> app: Max BLE packet length is 244. PDU length = 251
+[2026-12-23 15:01:38.603] <info> app: Reset cause:   software reset
+[2026-12-23 15:01:38.603] <info> app: AI processor reset at boot (/RST 100 ms)
+[2026-12-23 15:01:38.603] <info> app: Reset reason code 7. Resets since power-on: 10.
+[2026-12-23 15:01:38.603] <info> app: Board name: WILD-CMSS
+[2026-12-23 15:01:38.603] <info> app: Tests Wildlife Watcher BLE and LoRaWAN communications. Uses NUS
+[2026-12-23 15:01:38.603] <info> app: TODO - clean up LoRaWAN processing - esp. failures, incl. failure to join.
+[2026-12-23 15:01:38.603] <info> app: TODO - check RSSI outgoing vs incoming differences
+[2026-12-23 15:01:38.666] <info> app: Device Addr:   99:0A:7A:67:EF:DA
+[2026-12-23 15:01:38.666] <info> app: BLE address:   D9:0A:7A:67:EF:DA
+[2026-12-23 15:01:38.666] <info> app: BLE Name:      WILD-CMSS
+[2026-12-23 15:01:38.666] <info> app: Target DevEui: DA:EF:67:FE:FF:7A:0A:D9
+[2026-12-23 15:01:38.666] <info> app: Target AppEui: TBD
+[2026-12-23 15:01:38.667] <info> app: Softdevice ver: 0x00CB
+[2026-12-23 15:01:38.667] <info> app: Reset reason:  0x00000004 CPU
+[2026-12-23 15:01:38.667] <info> app: Firmware version 0.30.66
+[2026-12-23 15:01:38.667] <info> app: Temperature: 25.50C
+[2026-12-23 15:01:38.667] <info> app: Press SW1 to start BLE advertising.
+[2026-12-23 15:01:38.667] <info> app: Press SW1 at power-on to reset credentials
+[2026-12-23 15:01:38.667] <info> app: Press SW1 for > 10s to start Device Firmware Upgrade (DFU)
+[2026-12-23 15:01:38.667] <info> app: Press SW2 - prohibited. This signal is asserted by AI processor.
+[2026-12-23 15:01:38.667] <info> app: Hold magnet close at power-on to start Device Firmware Upgrade (DFU)
+[2026-12-23 15:01:38.727] <info> app: Press RESET button for a software reset.
+[2026-12-23 15:01:38.728] <info> app: UART RX Pin 2 is driven
+[2026-12-23 15:01:38.728] <info> app: SW1 Pin 22 is not driven
+[2026-12-23 15:01:38.728] <info> app: SW2 Pin 27 is not driven
+[2026-12-23 15:01:38.728] <info> app: Mag sensor Pin 25 is driven
+[2026-12-23 15:01:38.728] <info> app: Current DevEui is:   DA:EF:67:FE:FF:7A:0A:D9
+[2026-12-23 15:01:38.728] <info> app: Current JoinEui is:  70:B3:D5:7E:D0:03:C8:D4
+[2026-12-23 15:01:38.728] <info> app: Current ShortId is:   CMSS
+[2026-12-23 15:01:38.728] <info> app: InitCred DevEui is:  00:80:E1:01:01:01:01:01
+[2026-12-23 15:01:38.728] <info> app: InitCred JoinEui is: 70:B3:D5:7E:D0:03:C8:00
+[2026-12-23 15:01:38.728] <info> app: We have no need to fetch parameters
+[2026-12-23 15:01:38.728] <info> app: I2C link is initialised.
+[2026-12-23 15:01:38.728] <info> app: Enabled I2C (instance 1) on pins 7 and 8
+[2026-12-23 15:01:38.728] <info> app: I2C buffer sizes 250 and 250
+[2026-12-23 15:01:38.728] <info> app: AI processor initialised.
+[2026-12-23 15:01:38.789] <info> app: 
+[2026-12-23 15:01:38.789] Initialisation finished! Starting state machine.
+[2026-12-23 15:01:38.789] <info> app: Bumping state machine with 'Initialised' (Current state: RESET)
+[2026-12-23 15:01:38.789] <info> app:  LoRaWAN waits for op parameter 32 from the AI processor.
+[2026-12-23 15:01:38.789] <info> app: State changed from RESET to LORAWAN WAITING
+[2026-12-23 15:01:38.789] <info> app: AI state machine bumped with 'Initialised' (Current state: RESET)
+[2026-12-23 15:01:38.789] <info> app: AI state changed from RESET to SLEEP
+[2026-12-23 15:01:41.107] <info> app: !0 
+[2026-12-23 15:01:41.107] <info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0xB8E1)
+[2026-12-23 15:01:41.169] 000: 80 0C 19 00 57 61 6B 65  20 32 30 32 34 2D 30 31  ....Wake 2024-01
+[2026-12-23 15:01:41.170] 010: 2D 30 31 54 30 30 3A 30  30 3A 30 33 5A 00 E1 FF  -01T00:00:03Z...
+[2026-12-23 15:01:41.170] <info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+[2026-12-23 15:01:41.170] <info> app: BLE and AI time differ by 0s
+[2026-12-23 15:01:41.170] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 15:01:41.170] BLE out: Failed to send   5 bytes: 'Wake'
+[2026-12-23 15:01:41.170] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 15:01:41.170] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 15:01:41.170] <info> app: I2C link is initialised.
+[2026-12-23 15:01:41.233] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 15:01:41.233] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 15:01:41.233] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 15:01:41.233] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+[2026-12-23 15:01:43.048] <info> app: !1 
+[2026-12-23 15:01:43.048] <info> app: I2C link is initialised.
+[2026-12-23 15:01:43.048] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0x7FB8)
+[2026-12-23 15:01:43.111] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 15:01:43.111] 010: 30 00 B8 FF FF FF FF FF  FF FF FF FF FF FF FF FF  0...............
+[2026-12-23 15:01:43.111] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 15:01:43.111] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 15:01:43.111] <info> app: Can't send UTC
+[2026-12-23 15:01:43.111] <info> app: AI state changed from SELFTEST to IDLE
+[2026-12-23 15:01:43.111] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 15:01:43.111] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 15:01:43.111] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 15:01:43.111] <info> app: I2C link is initialised.
+[2026-12-23 15:01:43.174] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 15:01:43.174] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 15:01:43.174] <info> app: !2 
+[2026-12-23 15:01:43.174] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 38 A9 00 00  ....sdused..8...
+[2026-12-23 15:01:43.174] <info> app: I2C link is initialised.
+[2026-12-23 15:01:43.174] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x4541)
+[2026-12-23 15:01:43.174] 000: 80 04 08 00 73 64 75 73  65 64 20 33 00 41 FF FF  ....sdused 3.A..
+[2026-12-23 15:01:43.174] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 15:01:43.174] <info> app: AI processor replies: 'sdused 3'
+[2026-12-23 15:01:43.174] <info> app: AI processor: SD card 3% used
+[2026-12-23 15:01:43.236] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 15:01:47.732] <info> app: !3 
+[2026-12-23 15:01:47.732] <info> app: I2C link is initialised.
+[2026-12-23 15:01:47.732] <info> app: I2C RX payload 113/250 bytes. Response type is 12. CRC OK (0x9DF0)
+[2026-12-23 15:01:47.794] 000: 80 0C 71 00 53 6C 65 65  70 20 32 36 36 20 32 35  ..q.Sleep 266 25
+[2026-12-23 15:01:47.794] 010: 30 20 34 34 20 39 33 20  33 34 30 20 31 20 31 30  0 44 93 340 1 10
+[2026-12-23 15:01:47.794] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20  00 0 2000 5 1 0 
+[2026-12-23 15:01:47.794] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30  100 0 3 1 57 2 0
+[2026-12-23 15:01:47.794] 040: 20 39 32 20 30 20 32 20  35 30 20 36 35 20 31 20   92 0 2 50 65 1 
+[2026-12-23 15:01:47.794] 050: 30 20 31 20 32 38 36 20  33 32 36 20 31 20 31 31  0 1 286 326 1 11
+[2026-12-23 15:01:47.794] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 37  0 1 15 4 0 0 0 7
+[2026-12-23 15:01:47.794] 070: 32 34 20 30 20 00 F0 FF  FF FF FF FF FF FF FF FF  24 0 ...........
+[2026-12-23 15:01:47.857] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 15:01:47.857] <info> app: AI processor sends stats: '266 250 44 93 340 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 92 0 2 50 65 1 0 1 286 326 1 110 1 15 4 0 0 0 724 0 '
+[2026-12-23 15:01:47.857] <info> app: Positive NN events changed from 0 to 44.
+[2026-12-23 15:01:47.857] <info> app: Op parameter 32 (LoRaWAN ping minutes) = 15
+[2026-12-23 15:01:47.857] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 15:01:47.857] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 15:01:47.857] <info> app: State machine scheduler called with event 14 'LoRaWAN Config'
+[2026-12-23 15:01:47.857] <info> app: Bumping state machine with 'LoRaWAN Config' (Current state: LORAWAN WAITING)
+[2026-12-23 15:01:47.857] <info> app:  Joining now...
+[2026-12-23 15:01:47.920] <info> app: MAC parameters reset: uplink dwell time ON
+[2026-12-23 15:01:47.920] <info> app: MLME-Request: MLME_JOIN, OK
+[2026-12-23 15:01:47.920] <info> app: State changed from LORAWAN WAITING to JOINING
+[2026-12-23 15:01:48.233] <info> app: MAC txDone
+[2026-12-23 15:01:50.914] <info> app: !4 
+[2026-12-23 15:01:50.914] <info> app: I2C link is initialised.
+[2026-12-23 15:01:50.915] <info> app: I2C RX payload 25/250 bytes. Response type is 12. CRC OK (0x8BD0)
+[2026-12-23 15:01:50.915] 000: 80 0C 19 00 57 61 6B 65  20 32 30 32 34 2D 30 31  ....Wake 2024-01
+[2026-12-23 15:01:50.915] 010: 2D 30 31 54 30 30 3A 30  30 3A 30 32 5A 00 D0 FF  -01T00:00:02Z...
+[2026-12-23 15:01:50.915] <info> app: AI state machine bumped with 'Wake' (Current state: SLEEP)
+[2026-12-23 15:01:50.977] <info> app: BLE and AI time differ by 11s
+[2026-12-23 15:01:50.977] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 15:01:50.977] BLE out: Failed to send   5 bytes: 'Wake'
+[2026-12-23 15:01:50.977] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 15:01:50.977] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 15:01:50.977] <info> app: I2C link is initialised.
+[2026-12-23 15:01:50.977] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 15:01:50.977] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 15:01:50.977] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 15:01:50.977] <info> app: !5 
+[2026-12-23 15:01:50.977] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+[2026-12-23 15:01:51.039] <info> app: I2C link is initialised.
+[2026-12-23 15:01:51.039] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0x7FB8)
+[2026-12-23 15:01:51.039] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 15:01:51.039] 010: 30 00 B8 FF FF FF FF FF  FF FF FF FF FF FF FF FF  0...............
+[2026-12-23 15:01:51.039] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 15:01:51.039] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 15:01:51.039] <info> app: Can't send UTC
+[2026-12-23 15:01:51.039] <info> app: AI state changed from SELFTEST to IDLE
+[2026-12-23 15:01:51.039] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 15:01:51.101] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 15:01:51.101] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 15:01:51.101] <info> app: I2C link is initialised.
+[2026-12-23 15:01:51.101] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 15:01:51.101] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 15:01:51.101] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 38 A9 00 00  ....sdused..8...
+[2026-12-23 15:01:51.978] <info> app: !6 
+[2026-12-23 15:01:51.979] <info> app: I2C link is initialised.
+[2026-12-23 15:01:51.979] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x8AA0)
+[2026-12-23 15:01:52.041] 000: 80 04 08 00 53 65 74 20  4F 70 50 61 00 A0 FF FF  ....Set OpPa....
+[2026-12-23 15:01:52.041] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 15:01:52.042] <info> app: AI processor replies: 'Set OpPa'
+[2026-12-23 15:01:52.042] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 15:01:52.042] BLE out: Failed to send   9 bytes: 'Set OpPa'
+[2026-12-23 15:01:53.730] <info> app: MAC rxDone
+[2026-12-23 15:01:53.730] ###### ===================== JOINED = OTAA ===================== 
+[2026-12-23 15:01:53.730] ###### NETWORK ID: 0x000013 DEVADDR: 0x260DE392
+[2026-12-23 15:01:53.730]  <info> app: Bumping state machine with 'Joined' (Current state: JOINING)
+[2026-12-23 15:01:53.730] <info> app: Joined at 15786ms. Time to join: 5842ms. Credentials nonce = 0xC634
+[2026-12-23 15:01:53.730] <info> app: Sending empty packet 1/3 to fetch MAC data. 
+[2026-12-23 15:01:53.730] <info> app: State changed from JOINING to GETMACS
+[2026-12-23 15:01:53.793] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:01:53.793] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:01:53.793] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x3
+[2026-12-23 15:01:53.793] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x4
+[2026-12-23 15:01:53.793] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x6
+[2026-12-23 15:01:53.793] <info> app: Data stored on NVM: 1040 bytes
+[2026-12-23 15:01:53.793] BLE out: Failed to send   8 bytes: 'Joined.'
+[2026-12-23 15:01:53.793] <info> app: SEND EMPTY PACKET
+[2026-12-23 15:01:53.793] <info> app:   Sending no MAC commands. FCtl = 0x80
+[2026-12-23 15:01:53.856] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:01:54.106] <info> app: MAC txDone
+[2026-12-23 15:01:58.100] <info> app: !7 
+[2026-12-23 15:01:58.100] <info> app: I2C link is initialised.
+[2026-12-23 15:01:58.100] <info> app: I2C RX payload 114/250 bytes. Response type is 12. CRC OK (0xE338)
+[2026-12-23 15:01:58.100] 000: 80 0C 72 00 53 6C 65 65  70 20 32 36 36 20 32 35  ..r.Sleep 266 25
+[2026-12-23 15:01:58.162] 010: 30 20 34 34 20 39 34 20  33 34 30 20 31 20 31 30  0 44 94 340 1 10
+[2026-12-23 15:01:58.162] 020: 30 30 20 31 30 20 32 30  30 30 20 35 20 31 20 30  00 10 2000 5 1 0
+[2026-12-23 15:01:58.163] 030: 20 31 30 30 20 32 20 33  20 31 20 35 37 20 32 20   100 2 3 1 57 2 
+[2026-12-23 15:01:58.163] 040: 30 20 39 32 20 30 20 32  20 35 30 20 36 35 20 31  0 92 0 2 50 65 1
+[2026-12-23 15:01:58.163] 050: 20 30 20 30 20 32 38 36  20 33 32 36 20 31 20 31   0 0 286 326 1 1
+[2026-12-23 15:01:58.163] 060: 31 30 20 31 20 31 35 20  34 20 32 20 30 20 30 20  10 1 15 4 2 0 0 
+[2026-12-23 15:01:58.163] 070: 37 32 34 20 30 20 00 38  FF FF FF FF FF FF FF FF  724 0 .8........
+[2026-12-23 15:01:58.163] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 15:01:58.224] <info> app: AI processor sends stats: '266 250 44 94 340 1 1000 10 2000 5 1 0 100 2 3 1 57 2 0 92 0 2 50 65 1 0 0 286 326 1 110 1 15 4 2 0 0 724 0 '
+[2026-12-23 15:01:58.224] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 15:01:58.224] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 15:01:59.472] <info> app: MAC rxDone
+[2026-12-23 15:01:59.472] <info> app:    Unconfirmed downlink.
+[2026-12-23 15:01:59.472] <info> app:  AckReceived = 1, FramePending = 0, 13 bytes of MAC commands, FCtrl = 0xAD 
+[2026-12-23 15:01:59.472]    Received Mac Command 'TxParamSetupReq'
+[2026-12-23 15:01:59.534]    TxParamSetupReq accepted: uplink dwell time OFF, downlink dwell time OFF, max EIRP index 5
+[2026-12-23 15:01:59.535]    Received Mac Command 'NewChannelReq', freq=922000000
+[2026-12-23 15:01:59.535]    Received Mac Command 'LinkADRReq' set DR 5, txPwr = Max EIRP - 2dBm
+[2026-12-23 15:01:59.535] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:01:59.535] ###### U/L FRAME:0001 | PORT:0 | DR:2 | PWR:0 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 15:01:59.535] ###### At: 00:00:21 on 2024:01:01 UTC
+[2026-12-23 15:01:59.535] No bytes sent.
+[2026-12-23 15:01:59.535] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 15:01:59.535] In OnRxData() with appData NULL
+[2026-12-23 15:01:59.535] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 15:01:59.535] ###### D/L FRAME:0000 | SLOT:1 | PORT:0 | DR:2 | RSSI:-25 | SNR:10
+[2026-12-23 15:01:59.597] No downlink data received.
+[2026-12-23 15:01:59.597] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 15:01:59.597] <info> app: Sending empty packet to fetch MAC data. 2/3
+[2026-12-23 15:01:59.597] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:01:59.597] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:01:59.597] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:01:59.597] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x3
+[2026-12-23 15:01:59.660] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x6
+[2026-12-23 15:01:59.660] <info> app: Data stored on NVM: 620 bytes
+[2026-12-23 15:01:59.660] <info> app:   Sending 6 bytes of MAC commands in FRMPayload. FCtl = 0x80
+[2026-12-23 15:01:59.660] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:01:59.660] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 15:01:59.660] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-25dBm SNR=10dB. Rx 0 bytes.'
+[2026-12-23 15:01:59.660] <info> app: SEND EMPTY PACKET
+[2026-12-23 15:01:59.660] <info> app: MCPS-Request: MCPS_CONFIRMED, Busy
+[2026-12-23 15:01:59.661] <info> app: MAC txDone
+[2026-12-23 15:02:04.718] <info> app: MAC rxDone
+[2026-12-23 15:02:04.718] <info> app:    Unconfirmed downlink.
+[2026-12-23 15:02:04.718] <info> app:  AckReceived = 1, FramePending = 0, 6 bytes of MAC commands, FCtrl = 0xA6 
+[2026-12-23 15:02:04.718]    Received Mac Command 'DeviceTimeAns' including 93924099.470s correction.
+[2026-12-23 15:02:04.718] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:02:04.780] ###### U/L FRAME:0002 | PORT:0 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 15:02:04.780] ###### At: 02:02:06 on 2026:12:23 UTC
+[2026-12-23 15:02:04.780] No bytes sent.
+[2026-12-23 15:02:04.780] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 15:02:04.780] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 15:02:04.780] ###### D/L FRAME:0001 | SLOT:1 | PORT:0 | DR:5 | RSSI:-26 | SNR:14
+[2026-12-23 15:02:04.780] No downlink data received.
+[2026-12-23 15:02:04.780] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 15:02:04.780] <info> app: Sending empty packet to fetch MAC data. 3/3
+[2026-12-23 15:02:04.780] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:02:04.780] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:02:04.842] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:02:04.843] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:02:04.843] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 15:02:04.843] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-26dBm SNR=14dB. Rx 0 bytes.'
+[2026-12-23 15:02:04.843] <info> app: SEND EMPTY PACKET
+[2026-12-23 15:02:04.843] <info> app:   Sending 1 bytes of MAC commands in FRMPayload. FCtl = 0x80
+[2026-12-23 15:02:04.843] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:02:04.904] <info> app: MAC txDone
+[2026-12-23 15:02:07.714] <info> app: !8 
+[2026-12-23 15:02:07.714] <info> app: I2C link is initialised.
+[2026-12-23 15:02:07.714] <info> app: I2C RX payload 26/250 bytes. Response type is 12. CRC OK (0xBFA4)
+[2026-12-23 15:02:07.714] 000: 80 0C 1A 00 54 69 6D 65  72 20 32 30 32 34 2D 30  ....Timer 2024-0
+[2026-12-23 15:02:07.778] 010: 31 2D 30 31 54 30 30 3A  30 30 3A 31 30 5A 00 A4  1-01T00:00:10Z..
+[2026-12-23 15:02:07.778] <info> app: AI state machine bumped with 'Wake (Timer)' (Current state: SLEEP)
+[2026-12-23 15:02:07.779] <info> app: BLE and AI time differ by 93924119s - too much!
+[2026-12-23 15:02:07.779] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 15:02:07.779] BLE out: Failed to send  13 bytes: 'Wake (Timer)'
+[2026-12-23 15:02:07.779] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 15:02:07.779] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 15:02:07.779] <info> app: I2C link is initialised.
+[2026-12-23 15:02:07.779] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 15:02:07.841] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 15:02:07.841] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 15:02:07.841] <info> app: !9 
+[2026-12-23 15:02:07.841] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 00 00  ....selftest8...
+[2026-12-23 15:02:07.841] <info> app: I2C link is initialised.
+[2026-12-23 15:02:07.841] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0xFA7B)
+[2026-12-23 15:02:07.841] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 38 30 30  ....selfTest 800
+[2026-12-23 15:02:07.841] 010: 30 00 7B FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.{.............
+[2026-12-23 15:02:07.841] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 15:02:07.841] <info> app: !10 
+[2026-12-23 15:02:07.841] <info> app: AI self test bits = 0x8000 (all bits now 0x8000)
+[2026-12-23 15:02:07.904] <info> app: Send 'setutc 2026-12-23T02:02:09Z'
+[2026-12-23 15:02:07.905] <info> app: I2C link is initialised.
+[2026-12-23 15:02:07.905] Sending 'setutc 2026-12-23T02:02:09Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+[2026-12-23 15:02:07.905] <info> app: I2C TX complete: 33 bytes.
+[2026-12-23 15:02:07.905] BLE out: Failed to send  20 bytes: 'Error bits = 0x8000'
+[2026-12-23 15:02:07.905] <info> app: I2C link is initialised.
+[2026-12-23 15:02:07.905] 000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+[2026-12-23 15:02:07.905] <info> app: I2C RX payload 3/250 bytes. Response type is 12. CRC OK (0x8B1A)
+[2026-12-23 15:02:07.905] 010: 31 32 2D 32 33 54 30 32  3A 30 32 3A 30 39 5A 2D  12-23T02:02:09Z-
+[2026-12-23 15:02:07.968] 020: DC 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+[2026-12-23 15:02:07.969] <info> app: !11 
+[2026-12-23 15:02:07.969] 000: 80 0C 03 00 4E 4E 2D 00  1A FF FF FF FF FF FF FF  ....NN-.........
+[2026-12-23 15:02:07.969] <info> app: AI state machine bumped with 'NN-' (Current state: SETUTC)
+[2026-12-23 15:02:07.969] BLE out: Failed to send   4 bytes: 'NN-'
+[2026-12-23 15:02:07.969] <info> app: I2C link is initialised.
+[2026-12-23 15:02:07.969] <info> app: I2C RX payload 31/250 bytes. Response type is 4. CRC OK (0x543E)
+[2026-12-23 15:02:07.969] 000: 80 04 1F 00 52 54 43 20  73 65 74 20 74 6F 20 32  ....RTC set to 2
+[2026-12-23 15:02:07.969] 010: 30 32 36 2D 31 32 2D 32  33 54 30 32 3A 30 32 3A  026-12-23T02:02:
+[2026-12-23 15:02:07.969] 020: 30 39 5A 00 3E FF FF FF  FF FF FF FF FF FF FF FF  09Z.>...........
+[2026-12-23 15:02:08.030] <info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+[2026-12-23 15:02:08.031] <info> app: !12 
+[2026-12-23 15:02:08.031] <info> app: AI state changed from SETUTC to IDLE
+[2026-12-23 15:02:08.031] <info> app: I2C link is initialised.
+[2026-12-23 15:02:08.031] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 15:02:08.031] <info> app: I2C RX payload 116/250 bytes. Response type is 12. CRC OK (0x79A4)
+[2026-12-23 15:02:08.031] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 15:02:08.031] <info> app: I2C link is initialised.
+[2026-12-23 15:02:08.031] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 15:02:08.031] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 15:02:08.031] <info> app: !13 
+[2026-12-23 15:02:08.094] 000: 80 0C 74 00 48 4D 30 33  36 30 20 41 45 20 72 65  ..t.HM0360 AE re
+[2026-12-23 15:02:08.094] 010: 67 73 3A 0A 20 20 49 6E  74 65 67 72 61 74 69 6F  gs:.  Integratio
+[2026-12-23 15:02:08.094] 020: 6E 20 74 69 6D 65 20 3D  20 35 38 20 6C 69 6E 65  n time = 58 line
+[2026-12-23 15:02:08.094] 030: 73 0A 20 20 41 6E 61 6C  6F 67 20 67 61 69 6E 20  s.  Analog gain 
+[2026-12-23 15:02:08.094] 040: 3D 20 30 0A 20 20 44 69  67 69 74 61 6C 20 67 61  = 0.  Digital ga
+[2026-12-23 15:02:08.094] 050: 69 6E 20 3D 20 36 34 0A  20 20 41 45 20 4D 65 61  in = 64.  AE Mea
+[2026-12-23 15:02:08.094] 060: 6E 20 3D 20 37 32 0A 20  20 41 45 43 6F 6E 76 65  n = 72.  AEConve
+[2026-12-23 15:02:08.094] 070: 72 67 65 64 3F 3A 20 59  00 A4 FF FF FF FF FF FF  rged?: Y........
+[2026-12-23 15:02:08.094] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: PROCESSING)
+[2026-12-23 15:02:08.157] BLE out: Failed to send 117 bytes: 'HM0360 AE regs:
+[2026-12-23 15:02:08.157]   Integration time = 58 lines
+[2026-12-23 15:02:08.157]   Analog gain = 0
+[2026-12-23 15:02:08.157]   Digital gain = 64
+[2026-12-23 15:02:08.157]   AE Mean = 72
+[2026-12-23 15:02:08.157]   AEConverged?: Y'
+[2026-12-23 15:02:08.157] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+[2026-12-23 15:02:08.157] <info> app: I2C link is initialised.
+[2026-12-23 15:02:08.157] <info> app: I2C RX payload 13/250 bytes. Response type is 12. CRC OK (0x6E3D)
+[2026-12-23 15:02:08.157] 000: 80 0C 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 15:02:08.157] 010: 30 00 3D FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.=.............
+[2026-12-23 15:02:08.157] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: PROCESSING)
+[2026-12-23 15:02:08.219] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 15:02:08.219] <info> app: Unprompted selfTest (type 12): still waiting for a reply
+[2026-12-23 15:02:08.219] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 15:02:08.283] <info> app: !14 
+[2026-12-23 15:02:08.283] <info> app: I2C link is initialised.
+[2026-12-23 15:02:08.347] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x4541)
+[2026-12-23 15:02:08.347] 000: 80 04 08 00 73 64 75 73  65 64 20 33 00 41 FF FF  ....sdused 3.A..
+[2026-12-23 15:02:08.347] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 15:02:08.347] <info> app: AI processor replies: 'sdused 3'
+[2026-12-23 15:02:08.347] <info> app: AI processor: SD card 3% used
+[2026-12-23 15:02:08.347] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 15:02:09.285] <info> app: !15 
+[2026-12-23 15:02:09.286] <info> app: I2C link is initialised.
+[2026-12-23 15:02:09.286] <info> app: I2C RX payload 63/250 bytes. Response type is 12. CRC OK (0x8A0D)
+[2026-12-23 15:02:09.286] 000: 80 0C 3F 00 43 61 70 74  75 72 65 64 20 31 20 69  ..?.Captured 1 i
+[2026-12-23 15:02:09.286] 010: 6D 61 67 65 73 2E 20 4C  61 73 74 20 69 73 20 42  mages. Last is B
+[2026-12-23 15:02:09.286] 020: 32 42 32 42 41 31 30 2E  4A 50 47 20 28 46 69 6C  2B2BA10.JPG (Fil
+[2026-12-23 15:02:09.349] 030: 65 20 77 72 69 74 65 20  39 36 31 6D 73 20 61 76  e write 961ms av
+[2026-12-23 15:02:09.349] 040: 67 2E 29 00 0D FF FF FF  FF FF FF FF FF FF FF FF  g.).............
+[2026-12-23 15:02:09.349] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+[2026-12-23 15:02:09.349] BLE out: Failed to send  64 bytes: 'Captured 1 images. Last is B2B2BA10.JPG (File write 961ms avg.)'
+[2026-12-23 15:02:09.974] <info> app: MAC rxDone
+[2026-12-23 15:02:09.974] <info> app:    Unconfirmed downlink.
+[2026-12-23 15:02:09.974] <info> app:  AckReceived = 1, FramePending = 0, 6 bytes of MAC commands, FCtrl = 0xA6 
+[2026-12-23 15:02:09.974]    Received Mac Command 'DeviceTimeAns' including 0.001s correction.
+[2026-12-23 15:02:09.974] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:02:09.974] ###### U/L FRAME:0003 | PORT:0 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 15:02:09.974] ###### At: 02:02:11 on 2026:12:23 UTC
+[2026-12-23 15:02:09.974] No bytes sent.
+[2026-12-23 15:02:09.974] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: GETMACS)
+[2026-12-23 15:02:09.975] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 15:02:09.975] ###### D/L FRAME:0002 | SLOT:1 | PORT:0 | DR:5 | RSSI:-26 | SNR:13
+[2026-12-23 15:02:10.036] No downlink data received.
+[2026-12-23 15:02:10.037] <info> app: Bumping state machine with 'Downlink' (Current state: GETMACS)
+[2026-12-23 15:02:10.037] <info> app: Ping timer set to 5s (0 minutes, 0 hours)
+[2026-12-23 15:02:10.037] <info> app: State changed from GETMACS to ACTIVATED
+[2026-12-23 15:02:10.037] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:02:10.037] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:02:10.037] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:02:10.037] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 15:02:10.037] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-26dBm SNR=13dB. Rx 0 bytes.'
+[2026-12-23 15:02:14.967] <info> app:  Ping 1!
+[2026-12-23 15:02:14.967] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 15:02:15.028] <info> app: Bumping state machine with 'Ping' (Current state: ACTIVATED)
+[2026-12-23 15:02:15.028] <info> app: State changed from ACTIVATED to REPORTING
+[2026-12-23 15:02:15.028] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:02:15.028] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:02:15.028] <info> app: Part 1: NN total 250, positive 44, battery 3/254, SD free 97%
+[2026-12-23 15:02:15.028] <info> app: Part 2: temperature 26C
+[2026-12-23 15:02:15.028] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:02:15.028] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:02:15.028] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:02:15.090] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:02:15.091] <info> app: MAC txDone
+[2026-12-23 15:02:16.281] <info> app: !16 
+[2026-12-23 15:02:16.281] <info> app: I2C link is initialised.
+[2026-12-23 15:02:16.281] <info> app: I2C RX payload 114/250 bytes. Response type is 12. CRC OK (0xCC69)
+[2026-12-23 15:02:16.281] 000: 80 0C 72 00 53 6C 65 65  70 20 32 36 37 20 32 35  ..r.Sleep 267 25
+[2026-12-23 15:02:16.281] 010: 31 20 34 34 20 39 34 20  33 34 31 20 31 20 31 30  1 44 94 341 1 10
+[2026-12-23 15:02:16.281] 020: 30 30 20 31 30 20 32 30  30 30 20 35 20 31 20 30  00 10 2000 5 1 0
+[2026-12-23 15:02:16.281] 030: 20 31 30 30 20 33 20 33  20 31 20 35 37 20 32 20   100 3 3 1 57 2 
+[2026-12-23 15:02:16.281] 040: 30 20 39 33 20 30 20 32  20 35 30 20 36 35 20 31  0 93 0 2 50 65 1
+[2026-12-23 15:02:16.281] 050: 20 30 20 30 20 32 38 36  20 33 32 36 20 31 20 31   0 0 286 326 1 1
+[2026-12-23 15:02:16.281] 060: 31 30 20 31 20 31 35 20  34 20 32 20 30 20 30 20  10 1 15 4 2 0 0 
+[2026-12-23 15:02:16.344] 070: 34 38 33 20 30 20 00 69  FF FF FF FF FF FF FF FF  483 0 .i........
+[2026-12-23 15:02:16.344] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 15:02:16.344] <info> app: AI processor sends stats: '267 251 44 94 341 1 1000 10 2000 5 1 0 100 3 3 1 57 2 0 93 0 2 50 65 1 0 0 286 326 1 110 1 15 4 2 0 0 483 0 '
+[2026-12-23 15:02:16.344] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 15:02:16.344] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 15:02:20.152] <info> app: MAC rxDone
+[2026-12-23 15:02:20.153] <info> app:    Unconfirmed downlink.
+[2026-12-23 15:02:20.153] <info> app:  AckReceived = 1, FramePending = 0, 6 bytes of MAC commands, FCtrl = 0xA6 
+[2026-12-23 15:02:20.153]    Received Mac Command 'DeviceTimeAns' including 0.000s correction.
+[2026-12-23 15:02:20.153] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:02:20.215] ###### U/L FRAME:0004 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [ACK]
+[2026-12-23 15:02:20.216] ###### At: 02:02:21 on 2026:12:23 UTC
+[2026-12-23 15:02:20.216] Sent these 20 bytes on port 2: 
+[2026-12-23 15:02:20.216] 53 FA 00 51 2C 00 13 03 54 61 12 1A 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:02:20.216] <info> app: Bumping state machine with 'Uplink_Ack' (Current state: REPORTING)
+[2026-12-23 15:02:20.216] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 15:02:20.216] <info> app: State changed from REPORTING to ACTIVATED
+[2026-12-23 15:02:20.216] ###### ===================== MCPS-Indication ===================== 
+[2026-12-23 15:02:20.216] ###### D/L FRAME:0003 | SLOT:1 | PORT:0 | DR:5 | RSSI:-26 | SNR:14
+[2026-12-23 15:02:20.216] No downlink data received.
+[2026-12-23 15:02:20.216] <info> app: Bumping state machine with 'Downlink' (Current state: ACTIVATED)
+[2026-12-23 15:02:20.279] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:02:20.279] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:02:20.279] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:02:20.279] BLE out: Failed to send  29 bytes: 'Uplink message acknowledged.'
+[2026-12-23 15:02:20.279] BLE out: Failed to send  52 bytes: 'Downlink message. RSSI=-26dBm SNR=14dB. Rx 0 bytes.'
+[2026-12-23 15:02:25.854] <info> app: !17 
+[2026-12-23 15:02:25.854] <info> app: I2C link is initialised.
+[2026-12-23 15:02:25.854] <info> app: I2C RX payload 26/250 bytes. Response type is 12. CRC OK (0x49D4)
+[2026-12-23 15:02:25.916] 000: 80 0C 1A 00 54 69 6D 65  72 20 32 30 32 36 2D 31  ....Timer 2026-1
+[2026-12-23 15:02:25.917] 010: 32 2D 32 33 54 30 32 3A  30 32 3A 31 37 5A 00 D4  2-23T02:02:17Z..
+[2026-12-23 15:02:25.917] <info> app: AI state machine bumped with 'Wake (Timer)' (Current state: SLEEP)
+[2026-12-23 15:02:25.917] <info> app: BLE and AI time differ by 10s
+[2026-12-23 15:02:25.917] <info> app: AI state changed from SLEEP to WOKEN
+[2026-12-23 15:02:25.917] BLE out: Failed to send  13 bytes: 'Wake (Timer)'
+[2026-12-23 15:02:25.917] <info> app: AI State machine scheduler called with event 8 'Send SelfTest'
+[2026-12-23 15:02:25.917] <info> app: AI state machine bumped with 'Send SelfTest' (Current state: WOKEN)
+[2026-12-23 15:02:25.917] <info> app: I2C link is initialised.
+[2026-12-23 15:02:25.917] Sending 'selftest' to AI processor (4 ctrl bytes, 8 payload, 2 CRC)<info> app: OK
+[2026-12-23 15:02:25.980] <info> app: AI state changed from WOKEN to SELFTEST
+[2026-12-23 15:02:25.980] <info> app: I2C TX complete: 14 bytes.
+[2026-12-23 15:02:25.980] <info> app: !18 
+[2026-12-23 15:02:25.980] 000: 80 01 08 00 73 65 6C 66  74 65 73 74 38 A9 36 2D  ....selftest8.6-
+[2026-12-23 15:02:25.980] <info> app: I2C link is initialised.
+[2026-12-23 15:02:25.980] <info> app: I2C RX payload 13/250 bytes. Response type is 4. CRC OK (0xFA7B)
+[2026-12-23 15:02:25.980] 000: 80 04 0D 00 73 65 6C 66  54 65 73 74 20 38 30 30  ....selfTest 800
+[2026-12-23 15:02:25.980] 010: 30 00 7B FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.{.............
+[2026-12-23 15:02:25.980] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: SELFTEST)
+[2026-12-23 15:02:25.980] <info> app: !19 
+[2026-12-23 15:02:25.980] <info> app: AI self test bits = 0x8000 (all bits now 0x8000)
+[2026-12-23 15:02:26.042] <info> app: Send 'setutc 2026-12-23T02:02:27Z'
+[2026-12-23 15:02:26.042] <info> app: I2C link is initialised.
+[2026-12-23 15:02:26.042] Sending 'setutc 2026-12-23T02:02:27Z' to AI processor (4 ctrl bytes, 27 payload, 2 CRC)<info> app: AI state changed from SELFTEST to SETUTC
+[2026-12-23 15:02:26.042] <info> app: I2C TX complete: 33 bytes.
+[2026-12-23 15:02:26.042] BLE out: Failed to send  20 bytes: 'Error bits = 0x8000'
+[2026-12-23 15:02:26.042] <info> app: I2C link is initialised.
+[2026-12-23 15:02:26.042] <info> app: WW event: waiting for the AI processor's final self-test bits.
+[2026-12-23 15:02:26.042] 000: 80 01 1B 00 73 65 74 75  74 63 20 32 30 32 36 2D  ....setutc 2026-
+[2026-12-23 15:02:26.042] <info> app: I2C RX payload 3/250 bytes. Response type is 12. CRC OK (0x8B1A)
+[2026-12-23 15:02:26.104] 010: 31 32 2D 32 33 54 30 32  3A 30 32 3A 32 37 5A 60  12-23T02:02:27Z`
+[2026-12-23 15:02:26.104] <info> app: !20 
+[2026-12-23 15:02:26.104] 020: B3 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+[2026-12-23 15:02:26.104] 000: 80 0C 03 00 4E 4E 2D 00  1A FF FF FF FF FF FF FF  ....NN-.........
+[2026-12-23 15:02:26.104] <info> app: AI state machine bumped with 'NN-' (Current state: SETUTC)
+[2026-12-23 15:02:26.105] BLE out: Failed to send   4 bytes: 'NN-'
+[2026-12-23 15:02:26.105] <info> app: I2C link is initialised.
+[2026-12-23 15:02:26.105] <info> app: I2C RX payload 31/250 bytes. Response type is 4. CRC OK (0x1951)
+[2026-12-23 15:02:26.105] 000: 80 04 1F 00 52 54 43 20  73 65 74 20 74 6F 20 32  ....RTC set to 2
+[2026-12-23 15:02:26.105] 010: 30 32 36 2D 31 32 2D 32  33 54 30 32 3A 30 32 3A  026-12-23T02:02:
+[2026-12-23 15:02:26.166] 020: 32 37 5A 00 51 FF FF FF  FF FF FF FF FF FF FF FF  27Z.Q...........
+[2026-12-23 15:02:26.166] <info> app: !21 
+[2026-12-23 15:02:26.166] <info> app: AI state machine bumped with 'UTC Rx' (Current state: SETUTC)
+[2026-12-23 15:02:26.166] <info> app: AI state changed from SETUTC to IDLE
+[2026-12-23 15:02:26.166] <info> app: I2C link is initialised.
+[2026-12-23 15:02:26.166] <info> app: AI State machine scheduler called with event 12 'Msg to AI'
+[2026-12-23 15:02:26.166] <info> app: I2C RX payload 13/250 bytes. Response type is 12. CRC OK (0x6E3D)
+[2026-12-23 15:02:26.166] <info> app: AI state machine bumped with 'Msg to AI' (Current state: IDLE)
+[2026-12-23 15:02:26.166] <info> app: I2C link is initialised.
+[2026-12-23 15:02:26.228] Sending 'sdused' to AI processor (4 ctrl bytes, 6 payload, 2 CRC)<info> app: AI state changed from IDLE to PROCESSING
+[2026-12-23 15:02:26.228] <info> app: I2C TX complete: 12 bytes.
+[2026-12-23 15:02:26.228] <info> app: !22 
+[2026-12-23 15:02:26.228] 000: 80 0C 0D 00 73 65 6C 66  54 65 73 74 20 30 30 30  ....selfTest 000
+[2026-12-23 15:02:26.228] 010: 30 00 3D FF FF FF FF FF  FF FF FF FF FF FF FF FF  0.=.............
+[2026-12-23 15:02:26.228] <info> app: AI state machine bumped with 'Selftest Rx' (Current state: PROCESSING)
+[2026-12-23 15:02:26.228] <info> app: AI self test bits = 0x0000 (all bits now 0x0000)
+[2026-12-23 15:02:26.228] <info> app: Unprompted selfTest (type 12): still waiting for a reply
+[2026-12-23 15:02:26.228] BLE out: Failed to send  20 bytes: 'Error bits = 0x0000'
+[2026-12-23 15:02:26.228] 000: 80 01 06 00 73 64 75 73  65 64 B7 16 30 32 36 2D  ....sdused..026-
+[2026-12-23 15:02:26.229] <info> app: I2C link is initialised.
+[2026-12-23 15:02:26.290] <info> app: I2C RX payload 116/250 bytes. Response type is 12. CRC OK (0x79A4)
+[2026-12-23 15:02:26.290] 000: 80 0C 74 00 48 4D 30 33  36 30 20 41 45 20 72 65  ..t.HM0360 AE re
+[2026-12-23 15:02:26.290] 010: 67 73 3A 0A 20 20 49 6E  74 65 67 72 61 74 69 6F  gs:.  Integratio
+[2026-12-23 15:02:26.290] 020: 6E 20 74 69 6D 65 20 3D  20 35 38 20 6C 69 6E 65  n time = 58 line
+[2026-12-23 15:02:26.290] 030: 73 0A 20 20 41 6E 61 6C  6F 67 20 67 61 69 6E 20  s.  Analog gain 
+[2026-12-23 15:02:26.290] 040: 3D 20 30 0A 20 20 44 69  67 69 74 61 6C 20 67 61  = 0.  Digital ga
+[2026-12-23 15:02:26.290] 050: 69 6E 20 3D 20 36 34 0A  20 20 41 45 20 4D 65 61  in = 64.  AE Mea
+[2026-12-23 15:02:26.290] 060: 6E 20 3D 20 37 32 0A 20  20 41 45 43 6F 6E 76 65  n = 72.  AEConve
+[2026-12-23 15:02:26.354] 070: 72 67 65 64 3F 3A 20 59  00 A4 FF FF FF FF FF FF  rged?: Y........
+[2026-12-23 15:02:26.354] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: PROCESSING)
+[2026-12-23 15:02:26.354] BLE out: Failed to send 117 bytes: 'HM0360 AE regs:
+[2026-12-23 15:02:26.355]   Integration time = 58 lines
+[2026-12-23 15:02:26.355]   Analog gain = 0
+[2026-12-23 15:02:26.355]   Digital gain = 64
+[2026-12-23 15:02:26.355]   AE Mean = 72
+[2026-12-23 15:02:26.355]   AEConverged?: Y'
+[2026-12-23 15:02:26.418] <info> app: !23 
+[2026-12-23 15:02:26.419] <info> app: I2C link is initialised.
+[2026-12-23 15:02:26.480] <info> app: I2C RX payload 8/250 bytes. Response type is 4. CRC OK (0x4541)
+[2026-12-23 15:02:26.480] 000: 80 04 08 00 73 64 75 73  65 64 20 33 00 41 FF FF  ....sdused 3.A..
+[2026-12-23 15:02:26.480] <info> app: AI state machine bumped with 'Msg from AI' (Current state: PROCESSING)
+[2026-12-23 15:02:26.480] <info> app: AI processor replies: 'sdused 3'
+[2026-12-23 15:02:26.480] <info> app: AI processor: SD card 3% used
+[2026-12-23 15:02:26.480] <info> app: AI state changed from PROCESSING to IDLE
+[2026-12-23 15:02:26.729] <info> app: !24 
+[2026-12-23 15:02:26.729] <info> app: I2C link is initialised.
+[2026-12-23 15:02:26.729] <info> app: I2C RX payload 63/250 bytes. Response type is 12. CRC OK (0xAF3C)
+[2026-12-23 15:02:26.729] 000: 80 0C 3F 00 43 61 70 74  75 72 65 64 20 31 20 69  ..?.Captured 1 i
+[2026-12-23 15:02:26.729] 010: 6D 61 67 65 73 2E 20 4C  61 73 74 20 69 73 20 42  mages. Last is B
+[2026-12-23 15:02:26.729] 020: 32 42 32 42 42 33 30 2E  4A 50 47 20 28 46 69 6C  2B2BB30.JPG (Fil
+[2026-12-23 15:02:26.729] 030: 65 20 77 72 69 74 65 20  32 34 36 6D 73 20 61 76  e write 246ms av
+[2026-12-23 15:02:26.729] 040: 67 2E 29 00 3C FF FF FF  FF FF FF FF FF FF FF FF  g.).<...........
+[2026-12-23 15:02:26.729] <info> app: AI state machine bumped with 'Unprompted from AI' (Current state: IDLE)
+[2026-12-23 15:02:26.790] BLE out: Failed to send  64 bytes: 'Captured 1 images. Last is B2B2BB30.JPG (File write 246ms avg.)'
+[2026-12-23 15:02:34.235] <info> app: !25 
+[2026-12-23 15:02:34.235] <info> app: I2C link is initialised.
+[2026-12-23 15:02:34.235] <info> app: I2C RX payload 113/250 bytes. Response type is 12. CRC OK (0x1C90)
+[2026-12-23 15:02:34.235] 000: 80 0C 71 00 53 6C 65 65  70 20 32 36 38 20 32 35  ..q.Sleep 268 25
+[2026-12-23 15:02:34.235] 010: 32 20 34 34 20 39 34 20  33 34 32 20 31 20 31 30  2 44 94 342 1 10
+[2026-12-23 15:02:34.295] 020: 30 30 20 30 20 32 30 30  30 20 35 20 31 20 30 20  00 0 2000 5 1 0 
+[2026-12-23 15:02:34.296] 030: 31 30 30 20 30 20 33 20  31 20 35 37 20 32 20 30  100 0 3 1 57 2 0
+[2026-12-23 15:02:34.296] 040: 20 39 34 20 30 20 32 20  35 30 20 36 35 20 30 20   94 0 2 50 65 0 
+[2026-12-23 15:02:34.296] 050: 30 20 30 20 32 38 36 20  33 32 36 20 31 20 31 31  0 0 286 326 1 11
+[2026-12-23 15:02:34.296] 060: 30 20 31 20 31 35 20 34  20 30 20 30 20 30 20 34  0 1 15 4 0 0 0 4
+[2026-12-23 15:02:34.296] 070: 31 38 20 30 20 00 90 FF  FF FF FF FF FF FF FF FF  18 0 ...........
+[2026-12-23 15:02:34.296] <info> app: AI state machine bumped with 'Sleep' (Current state: IDLE)
+[2026-12-23 15:02:34.296] <info> app: AI processor sends stats: '268 252 44 94 342 1 1000 0 2000 5 1 0 100 0 3 1 57 2 0 94 0 2 50 65 0 0 0 286 326 1 110 1 15 4 0 0 0 418 0 '
+[2026-12-23 15:02:34.359] <info> app: AI state changed from IDLE to SLEEP
+[2026-12-23 15:02:34.359] BLE out: Failed to send   6 bytes: 'Sleep'
+[2026-12-23 15:17:20.175] <info> app:  Ping 2!
+[2026-12-23 15:17:20.177] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 15:17:20.177] <info> app: Bumping state machine with 'Ping' (Current state: ACTIVATED)
+[2026-12-23 15:17:20.177] <info> app: State changed from ACTIVATED to REPORTING
+[2026-12-23 15:17:20.177] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:17:20.177] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:17:20.177] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:17:20.177] <info> app: Part 2: temperature 25C
+[2026-12-23 15:17:20.177] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:17:20.177] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:17:20.238] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:17:20.238] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:17:20.238] <info> app: MAC txDone
+[2026-12-23 15:17:25.305] <info> app: MAC rxTimeOut
+[2026-12-23 15:17:26.320] <info> app: MAC rxTimeOut
+[2026-12-23 15:17:27.783] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:17:27.783] ###### U/L FRAME:0005 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:17:27.783] Sent these 20 bytes on port 2: 
+[2026-12-23 15:17:27.783] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:17:27.783] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:17:27.783] <info> app: Retry (attempt 1/6) in 5 seconds (0 minutes)
+[2026-12-23 15:17:27.783] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:17:27.783] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:17:27.783] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:17:27.846] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:17:32.731] <info> app: Retrying transmission now.
+[2026-12-23 15:17:32.795] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:17:32.795] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:17:32.795] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:17:32.795] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:17:32.795] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:17:32.795] <info> app: Part 2: temperature 25C
+[2026-12-23 15:17:32.795] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:17:32.795] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:17:32.795] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:17:32.795] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:17:32.858] <info> app: MAC txDone
+[2026-12-23 15:17:37.874] <info> app: MAC rxTimeOut
+[2026-12-23 15:17:38.949] <info> app: MAC rxTimeOut
+[2026-12-23 15:17:40.980] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:17:40.980] ###### U/L FRAME:0006 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:17:40.980] Sent these 20 bytes on port 2: 
+[2026-12-23 15:17:40.980] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:17:41.043] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:17:41.043] <info> app: Retry (attempt 2/6) in 10 seconds (0 minutes)
+[2026-12-23 15:17:41.043] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:17:41.043] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:17:41.043] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:17:41.043] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:17:51.843] <info> app: Retrying transmission now.
+[2026-12-23 15:17:51.844] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:17:51.844] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:17:51.844] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:17:51.844] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:17:51.844] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:17:51.844] <info> app: Part 2: temperature 25C
+[2026-12-23 15:17:51.907] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:17:51.907] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:17:51.907] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:17:51.908] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:17:51.908] <info> app: MAC txDone
+[2026-12-23 15:17:56.975] <info> app: MAC rxTimeOut
+[2026-12-23 15:17:57.987] <info> app: MAC rxTimeOut
+[2026-12-23 15:17:59.766] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:17:59.829] ###### U/L FRAME:0007 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:17:59.829] Sent these 20 bytes on port 2: 
+[2026-12-23 15:17:59.829] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:17:59.829] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:17:59.830] <info> app: Retry (attempt 3/6) in 22 seconds (0 minutes)
+[2026-12-23 15:17:59.830] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:17:59.830] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:17:59.830] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:17:59.830] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:18:22.351] <info> app: Retrying transmission now.
+[2026-12-23 15:18:22.352] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:18:22.415] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:18:22.415] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:18:22.415] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:18:22.415] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:18:22.415] <info> app: Part 2: temperature 25C
+[2026-12-23 15:18:22.415] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:18:22.415] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:18:22.415] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:18:22.415] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:18:22.478] <info> app: MAC txDone
+[2026-12-23 15:18:27.489] <info> app: MAC rxTimeOut
+[2026-12-23 15:18:28.569] <info> app: MAC rxTimeOut
+[2026-12-23 15:18:30.851] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:18:30.851] ###### U/L FRAME:0008 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:18:30.851] Sent these 20 bytes on port 2: 
+[2026-12-23 15:18:30.851] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:18:30.915] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:18:30.915] <info> app: Retry (attempt 4/6) in 45 seconds (0 minutes)
+[2026-12-23 15:18:30.915] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:18:30.915] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:18:30.915] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:18:30.915] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:19:16.439] <info> app: Retrying transmission now.
+[2026-12-23 15:19:16.440] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:19:16.440] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:19:16.440] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:19:16.440] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:19:16.503] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:19:16.503] <info> app: Part 2: temperature 25C
+[2026-12-23 15:19:16.503] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:19:16.503] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:19:16.503] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:19:16.503] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:19:16.565] <info> app: MAC txDone
+[2026-12-23 15:19:21.577] <info> app: MAC rxTimeOut
+[2026-12-23 15:19:22.593] <info> app: MAC rxTimeOut
+[2026-12-23 15:19:24.626] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:19:24.626] ###### U/L FRAME:0009 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:19:24.626] Sent these 20 bytes on port 2: 
+[2026-12-23 15:19:24.626] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:19:24.626] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:19:24.626] <info> app: Retry (attempt 5/6) in 91 seconds (1 minutes)
+[2026-12-23 15:19:24.626] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:19:24.627] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:19:24.627] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:19:24.627] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:20:55.872] <info> app: Retrying transmission now.
+[2026-12-23 15:20:55.873] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:20:55.873] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:20:55.873] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:20:55.873] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:20:55.873] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:20:55.873] <info> app: Part 2: temperature 25C
+[2026-12-23 15:20:55.873] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:20:55.873] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:20:55.936] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:20:55.936] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:20:55.936] <info> app: MAC txDone
+[2026-12-23 15:21:00.948] <info> app: MAC rxTimeOut
+[2026-12-23 15:21:02.026] <info> app: MAC rxTimeOut
+[2026-12-23 15:21:03.426] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:21:03.427] ###### U/L FRAME:0010 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:21:03.427] Sent these 20 bytes on port 2: 
+[2026-12-23 15:21:03.427] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:21:03.427] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:21:03.427] <info> app: Retry (attempt 6/6) in 182 seconds (3 minutes)
+[2026-12-23 15:21:03.427] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:21:03.427] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:21:03.489] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:21:03.489] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:24:06.105] <info> app: Retrying transmission now.
+[2026-12-23 15:24:06.106] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:24:06.106] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:24:06.169] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:24:06.169] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:24:06.169] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:24:06.169] <info> app: Part 2: temperature 25C
+[2026-12-23 15:24:06.169] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:24:06.169] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:24:06.169] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:24:06.169] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:24:06.232] <info> app: MAC txDone
+[2026-12-23 15:24:11.230] <info> app: MAC rxTimeOut
+[2026-12-23 15:24:12.303] <info> app: MAC rxTimeOut
+[2026-12-23 15:24:13.308] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:24:13.308] ###### U/L FRAME:0011 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:24:13.308] Sent these 20 bytes on port 2: 
+[2026-12-23 15:24:13.371] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:24:13.371] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:24:13.371] <info> app:  Uplink failed after 6 retries. Ping timer will try again in 900s (15 minutes, 0 hours).
+[2026-12-23 15:24:13.371] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 15:24:13.371] <info> app: State changed from REPORTING to ACTIVATED
+[2026-12-23 15:24:13.372] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:24:13.372] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:24:13.372] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:24:13.372] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:24:13.422] BLE out: Failed to send  65 bytes: 'Uplink failed after 6 retries. Ping timer will try again in 15m.'
+[2026-12-23 15:39:13.313] <info> app:  Ping 3!
+[2026-12-23 15:39:13.313] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 15:39:13.314] <info> app: Bumping state machine with 'Ping' (Current state: ACTIVATED)
+[2026-12-23 15:39:13.314] <info> app: State changed from ACTIVATED to REPORTING
+[2026-12-23 15:39:13.314] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:39:13.376] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:39:13.376] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:39:13.376] <info> app: Part 2: temperature 25C
+[2026-12-23 15:39:13.376] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:39:13.376] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:39:13.376] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:39:13.376] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:39:13.440] <info> app: MAC txDone
+[2026-12-23 15:39:18.452] <info> app: MAC rxTimeOut
+[2026-12-23 15:39:19.527] <info> app: MAC rxTimeOut
+[2026-12-23 15:39:20.670] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:39:20.670] ###### U/L FRAME:0012 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:39:20.670] Sent these 20 bytes on port 2: 
+[2026-12-23 15:39:20.670] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:39:20.733] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:39:20.733] <info> app: Retry (attempt 1/6) in 5 seconds (0 minutes)
+[2026-12-23 15:39:20.734] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:39:20.734] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:39:20.734] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:39:20.734] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:39:25.692] <info> app: Retrying transmission now.
+[2026-12-23 15:39:25.692] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:39:25.692] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:39:25.692] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:39:25.692] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:39:25.692] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:39:25.693] <info> app: Part 2: temperature 25C
+[2026-12-23 15:39:25.693] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:39:25.754] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:39:25.754] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:39:25.754] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:39:25.754] <info> app: MAC txDone
+[2026-12-23 15:39:30.828] <info> app: MAC rxTimeOut
+[2026-12-23 15:39:31.845] <info> app: MAC rxTimeOut
+[2026-12-23 15:39:34.263] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:39:34.263] ###### U/L FRAME:0013 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:39:34.263] Sent these 20 bytes on port 2: 
+[2026-12-23 15:39:34.263] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:39:34.263] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:39:34.263] <info> app: Retry (attempt 2/6) in 10 seconds (0 minutes)
+[2026-12-23 15:39:34.263] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:39:34.263] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:39:34.328] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:39:34.328] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:39:44.422] <info> app: Retrying transmission now.
+[2026-12-23 15:39:44.422] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:39:44.422] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:39:44.422] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:39:44.422] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:39:44.485] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:39:44.485] <info> app: Part 2: temperature 25C
+[2026-12-23 15:39:44.485] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:39:44.485] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:39:44.485] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:39:44.485] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:39:44.548] <info> app: MAC txDone
+[2026-12-23 15:39:49.563] <info> app: MAC rxTimeOut
+[2026-12-23 15:39:50.579] <info> app: MAC rxTimeOut
+[2026-12-23 15:39:51.850] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:39:51.850] ###### U/L FRAME:0014 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:39:51.850] Sent these 20 bytes on port 2: 
+[2026-12-23 15:39:51.850] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:39:51.851] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:39:51.913] <info> app: Retry (attempt 3/6) in 21 seconds (0 minutes)
+[2026-12-23 15:39:51.914] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:39:51.914] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:39:51.914] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:39:51.914] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:40:13.032] <info> app: Retrying transmission now.
+[2026-12-23 15:40:13.032] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:40:13.032] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:40:13.033] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:40:13.033] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:40:13.033] <info> app: Part 1: NN total 252, positive 44, battery 11/254, SD free 97%
+[2026-12-23 15:40:13.033] <info> app: Part 2: temperature 25C
+[2026-12-23 15:40:13.033] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:40:13.033] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:40:13.095] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:40:13.095] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:40:13.095] <info> app: MAC txDone
+[2026-12-23 15:40:18.110] <info> app: MAC rxTimeOut
+[2026-12-23 15:40:19.187] <info> app: MAC rxTimeOut
+[2026-12-23 15:40:20.457] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:40:20.458] ###### U/L FRAME:0015 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:40:20.458] Sent these 20 bytes on port 2: 
+[2026-12-23 15:40:20.458] 53 FC 00 51 2C 00 13 0B 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:40:20.458] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:40:20.458] <info> app: Retry (attempt 4/6) in 42 seconds (0 minutes)
+[2026-12-23 15:40:20.521] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:40:20.521] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:40:20.521] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:40:20.521] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:41:02.915] <info> app: Retrying transmission now.
+[2026-12-23 15:41:02.915] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:41:02.915] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:41:02.915] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:41:02.915] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:41:02.915] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:41:02.915] <info> app: Part 2: temperature 25C
+[2026-12-23 15:41:02.915] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:41:02.915] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:41:02.978] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:41:02.978] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:41:02.978] <info> app: MAC txDone
+[2026-12-23 15:41:07.988] <info> app: MAC rxTimeOut
+[2026-12-23 15:41:09.066] <info> app: MAC rxTimeOut
+[2026-12-23 15:41:11.661] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:41:11.662] ###### U/L FRAME:0016 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:41:11.662] Sent these 20 bytes on port 2: 
+[2026-12-23 15:41:11.662] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:41:11.662] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:41:11.662] <info> app: Retry (attempt 5/6) in 85 seconds (1 minutes)
+[2026-12-23 15:41:11.662] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:41:11.662] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:41:11.662] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:41:11.662] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:42:37.438] <info> app: Retrying transmission now.
+[2026-12-23 15:42:37.438] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:42:37.439] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:42:37.502] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:42:37.502] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:42:37.502] <info> app: Part 1: NN total 252, positive 44, battery 11/254, SD free 97%
+[2026-12-23 15:42:37.502] <info> app: Part 2: temperature 25C
+[2026-12-23 15:42:37.502] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:42:37.502] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:42:37.502] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:42:37.502] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:42:37.567] <info> app: MAC txDone
+[2026-12-23 15:42:42.577] <info> app: MAC rxTimeOut
+[2026-12-23 15:42:43.643] <info> app: MAC rxTimeOut
+[2026-12-23 15:42:46.145] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:42:46.145] ###### U/L FRAME:0017 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:42:46.145] Sent these 20 bytes on port 2: 
+[2026-12-23 15:42:46.145] 53 FC 00 51 2C 00 13 0B 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:42:46.145] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:42:46.145] <info> app: Retry (attempt 6/6) in 172 seconds (2 minutes)
+[2026-12-23 15:42:46.145] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:42:46.208] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:42:46.209] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:42:46.209] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:45:38.167] <info> app: Retrying transmission now.
+[2026-12-23 15:45:38.230] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 15:45:38.230] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 15:45:38.230] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 15:45:38.230] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 15:45:38.230] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 15:45:38.230] <info> app: Part 2: temperature 25C
+[2026-12-23 15:45:38.231] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 15:45:38.231] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 15:45:38.231] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 15:45:38.231] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 15:45:38.293] <info> app: MAC txDone
+[2026-12-23 15:45:43.305] <info> app: MAC rxTimeOut
+[2026-12-23 15:45:44.388] <info> app: MAC rxTimeOut
+[2026-12-23 15:45:46.289] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 15:45:46.289] ###### U/L FRAME:0018 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 15:45:46.289] Sent these 20 bytes on port 2: 
+[2026-12-23 15:45:46.289] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 00 00 00 
+[2026-12-23 15:45:46.353] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 15:45:46.354] <info> app:  Uplink failed after 6 retries. Ping timer will try again in 900s (15 minutes, 0 hours).
+[2026-12-23 15:45:46.354] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 15:45:46.354] <info> app: State changed from REPORTING to ACTIVATED
+[2026-12-23 15:45:46.354] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 15:45:46.354] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 15:45:46.354] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 15:45:46.354] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 15:45:46.354] BLE out: Failed to send  65 bytes: 'Uplink failed after 6 retries. Ping timer will try again in 15m.'
+[2026-12-23 16:00:46.260] <info> app:  Ping 4!
+[2026-12-23 16:00:46.260] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 16:00:46.322] <info> app: Bumping state machine with 'Ping' (Current state: ACTIVATED)
+[2026-12-23 16:00:46.322] <info> app: State changed from ACTIVATED to REPORTING
+[2026-12-23 16:00:46.322] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 16:00:46.322] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 16:00:46.322] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 16:00:46.322] <info> app: Part 2: temperature 26C
+[2026-12-23 16:00:46.322] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 16:00:46.322] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 16:00:46.322] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 16:00:46.385] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 16:00:46.385] <info> app: MAC txDone
+[2026-12-23 16:00:51.400] <info> app: MAC rxTimeOut
+[2026-12-23 16:00:52.478] <info> app: MAC rxTimeOut
+[2026-12-23 16:00:54.826] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 16:00:54.826] ###### U/L FRAME:0019 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 16:00:54.826] Sent these 20 bytes on port 2: 
+[2026-12-23 16:00:54.826] 53 FC 00 51 2C 00 13 0A 54 61 12 1A 55 00 00 07 0A 00 00 00 
+[2026-12-23 16:00:54.826] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 16:00:54.889] <info> app: Retry (attempt 1/6) in 5 seconds (0 minutes)
+[2026-12-23 16:00:54.889] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 16:00:54.889] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 16:00:54.889] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 16:00:54.889] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 16:00:59.834] <info> app: Retrying transmission now.
+[2026-12-23 16:00:59.834] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 16:00:59.834] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 16:00:59.834] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 16:00:59.834] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 16:00:59.834] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 16:00:59.834] <info> app: Part 2: temperature 26C
+[2026-12-23 16:00:59.898] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 16:00:59.898] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 16:00:59.898] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 16:00:59.898] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 16:00:59.899] <info> app: MAC txDone
+[2026-12-23 16:01:04.984] <info> app: MAC rxTimeOut
+[2026-12-23 16:01:05.990] <info> app: MAC rxTimeOut
+[2026-12-23 16:01:07.771] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 16:01:07.771] ###### U/L FRAME:0020 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 16:01:07.771] Sent these 20 bytes on port 2: 
+[2026-12-23 16:01:07.771] 53 FC 00 51 2C 00 13 0A 54 61 12 1A 55 00 00 07 0A 00 00 00 
+[2026-12-23 16:01:07.834] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 16:01:07.834] <info> app: Retry (attempt 2/6) in 10 seconds (0 minutes)
+[2026-12-23 16:01:07.834] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 16:01:07.834] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 16:01:07.834] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 16:01:07.834] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 16:01:18.116] <info> app: Retrying transmission now.
+[2026-12-23 16:01:18.116] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 16:01:18.116] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 16:01:18.116] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 16:01:18.116] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 16:01:18.116] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 16:01:18.116] <info> app: Part 2: temperature 26C
+[2026-12-23 16:01:18.116] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 0 hours, AI failures 0
+[2026-12-23 16:01:18.178] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 16:01:18.178] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 16:01:18.178] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 16:01:18.178] <info> app: MAC txDone
+[2026-12-23 16:01:23.257] <info> app: MAC rxTimeOut
+[2026-12-23 16:01:24.271] <info> app: MAC rxTimeOut
+[2026-12-23 16:01:26.113] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 16:01:26.113] ###### U/L FRAME:0021 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 16:01:26.113] Sent these 20 bytes on port 2: 
+[2026-12-23 16:01:26.113] 53 FC 00 51 2C 00 13 0A 54 61 12 1A 55 00 00 07 0A 00 00 00 
+[2026-12-23 16:01:26.113] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 16:01:26.176] <info> app: Retry (attempt 3/6) in 21 seconds (0 minutes)
+[2026-12-23 16:01:26.176] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 16:01:26.176] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 16:01:26.176] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 16:01:26.176] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 16:01:47.174] <info> app: Retrying transmission now.
+[2026-12-23 16:01:47.174] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 16:01:47.175] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 16:01:47.175] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 16:01:47.175] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 16:01:47.236] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 16:01:47.237] <info> app: Part 2: temperature 26C
+[2026-12-23 16:01:47.237] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 1 hours, AI failures 0
+[2026-12-23 16:01:47.237] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 16:01:47.237] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 16:01:47.237] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 16:01:47.299] <info> app: MAC txDone
+[2026-12-23 16:01:52.309] <info> app: MAC rxTimeOut
+[2026-12-23 16:01:53.321] <info> app: MAC rxTimeOut
+[2026-12-23 16:01:55.293] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 16:01:55.293] ###### U/L FRAME:0022 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 16:01:55.293] Sent these 20 bytes on port 2: 
+[2026-12-23 16:01:55.293] 53 FC 00 51 2C 00 13 0A 54 61 12 1A 55 00 00 07 0A 01 00 00 
+[2026-12-23 16:01:55.293] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 16:01:55.293] <info> app: Retry (attempt 4/6) in 42 seconds (0 minutes)
+[2026-12-23 16:01:55.357] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 16:01:55.357] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 16:01:55.357] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 16:01:55.357] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 16:02:37.598] <info> app: Retrying transmission now.
+[2026-12-23 16:02:37.599] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 16:02:37.599] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 16:02:37.599] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 16:02:37.599] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 16:02:37.662] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 16:02:37.662] <info> app: Part 2: temperature 26C
+[2026-12-23 16:02:37.662] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 1 hours, AI failures 0
+[2026-12-23 16:02:37.662] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 16:02:37.662] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 16:02:37.662] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 16:02:37.725] <info> app: MAC txDone
+[2026-12-23 16:02:42.716] <info> app: MAC rxTimeOut
+[2026-12-23 16:02:43.795] <info> app: MAC rxTimeOut
+[2026-12-23 16:02:44.749] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 16:02:44.749] ###### U/L FRAME:0023 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 16:02:44.749] Sent these 20 bytes on port 2: 
+[2026-12-23 16:02:44.749] 53 FC 00 51 2C 00 13 0A 54 61 12 1A 55 00 00 07 0A 01 00 00 
+[2026-12-23 16:02:44.813] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 16:02:44.813] <info> app: Retry (attempt 5/6) in 84 seconds (1 minutes)
+[2026-12-23 16:02:44.813] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 16:02:44.813] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 16:02:44.813] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 16:02:44.814] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 16:04:09.459] <info> app: Retrying transmission now.
+[2026-12-23 16:04:09.459] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 16:04:09.460] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 16:04:09.460] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 16:04:09.522] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 16:04:09.522] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 16:04:09.522] <info> app: Part 2: temperature 25C
+[2026-12-23 16:04:09.522] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 1 hours, AI failures 0
+[2026-12-23 16:04:09.522] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 16:04:09.522] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 16:04:09.522] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 16:04:09.585] <info> app: MAC txDone
+[2026-12-23 16:04:14.569] <info> app: MAC rxTimeOut
+[2026-12-23 16:04:15.644] <info> app: MAC rxTimeOut
+[2026-12-23 16:04:17.661] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 16:04:17.661] ###### U/L FRAME:0024 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 16:04:17.661] Sent these 20 bytes on port 2: 
+[2026-12-23 16:04:17.661] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 01 00 00 
+[2026-12-23 16:04:17.661] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 16:04:17.661] <info> app: Retry (attempt 6/6) in 170 seconds (2 minutes)
+[2026-12-23 16:04:17.661] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 16:04:17.725] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 16:04:17.726] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 16:04:17.726] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 16:07:07.628] <info> app: Retrying transmission now.
+[2026-12-23 16:07:07.692] BLE out: Failed to send  27 bytes: 'Retrying transmission now.'
+[2026-12-23 16:07:07.692] <info> app: Bumping state machine with 'Retry Tx' (Current state: REPORTING)
+[2026-12-23 16:07:07.692] <info> app: MLME-Request: MLME_DEVICE_TIME, OK
+[2026-12-23 16:07:07.692] <info> app: Uplink room: 241 of 242 bytes after MAC commands. Need 20: fits.
+[2026-12-23 16:07:07.692] <info> app: Part 1: NN total 252, positive 44, battery 10/254, SD free 97%
+[2026-12-23 16:07:07.692] <info> app: Part 2: temperature 25C
+[2026-12-23 16:07:07.692] <info> app: Health: self-test 0x0000, reset reason 7, resets 10, 1 hours, AI failures 0
+[2026-12-23 16:07:07.693] <info> app: WW uplink: one frame, 20 bytes on port 2
+[2026-12-23 16:07:07.693] <info> app:   Sending 1 bytes of MAC commands in Fopts. FCtl = 0x81
+[2026-12-23 16:07:07.693] <info> app: MCPS-Request: MCPS_CONFIRMED, OK
+[2026-12-23 16:07:07.754] <info> app: MAC txDone
+[2026-12-23 16:07:12.783] <info> app: MAC rxTimeOut
+[2026-12-23 16:07:13.861] <info> app: MAC rxTimeOut
+[2026-12-23 16:07:16.090] ###### ===================== MCPS-Confirm ===================== 
+[2026-12-23 16:07:16.090] ###### U/L FRAME:0025 | PORT:2 | DR:5 | PWR:1 | MSG TYPE: CONFIRMED [NACK]
+[2026-12-23 16:07:16.090] Sent these 20 bytes on port 2: 
+[2026-12-23 16:07:16.090] 53 FC 00 51 2C 00 13 0A 54 61 12 19 55 00 00 07 0A 01 00 00 
+[2026-12-23 16:07:16.090] <info> app: Bumping state machine with 'Uplink_Nack' (Current state: REPORTING)
+[2026-12-23 16:07:16.090] <info> app:  Uplink failed after 6 retries. Ping timer will try again in 900s (15 minutes, 0 hours).
+[2026-12-23 16:07:16.090] <info> app: Ping timer set to 900s (15 minutes, 0 hours)
+[2026-12-23 16:07:16.090] <info> app: State changed from REPORTING to ACTIVATED
+[2026-12-23 16:07:16.153] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x1
+[2026-12-23 16:07:16.153] <debug> app: FDS update success! FileId: 0x3E8 RecKey:0x2
+[2026-12-23 16:07:16.153] <info> app: Data stored on NVM: 76 bytes
+[2026-12-23 16:07:16.153] BLE out: Failed to send  33 bytes: 'Uplink message NOT acknowledged.'
+[2026-12-23 16:07:16.153] BLE out: Failed to send  65 bytes: 'Uplink failed after 6 retries. Ping timer will try again in 15m.'
+[2026-12-23 16:09:16.352] ==== console.py: client 127.0.0.1:48095 connected
+[2026-12-23 16:09:16.921] ==== console.py: client 127.0.0.1:48095 disconnected

@@ -34,8 +34,8 @@
 
 /*********************************************** Global Function Declarations *********************************/
 
-// True if something (the AE-driven flash or automatic camera switching)
-// actually needs a light-level reading this wake.
+// True if something (the AE-driven flash, or automatic camera switching when
+// a switch is possible) actually needs a light-level reading this wake.
 bool lightSensor_isRequired(void);
 
 // Take a fresh light-level reading and update the dark/bright decision.

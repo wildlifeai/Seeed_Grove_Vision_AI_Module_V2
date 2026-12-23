@@ -69,7 +69,12 @@ const char * cameraSwitch_variantName(uint8_t variant);
 void cameraSwitch_labelBootSlot(void);
 
 /**
- * @brief Set op 25 to the running image's own light decision, if switching is on (#326).
+ * @brief True if op 26 = 1 and the other slot holds the opposite camera (#326, #184).
+ */
+bool cameraSwitch_isPossible(void);
+
+/**
+ * @brief Set op 25 to the running image's own light decision, if a switch is possible (#326).
  */
 bool cameraSwitch_alignDecisionToImage(void);
 

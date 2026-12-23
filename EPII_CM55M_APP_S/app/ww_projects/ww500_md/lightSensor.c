@@ -20,6 +20,7 @@
 #include "fatfs_task.h"
 #include "ww500_md.h"	// app_getElapsedMs()
 #include "image_task.h"	// sendMsgToMaster()
+#include "camera_switch.h"	// cameraSwitch_isPossible()
 #include "xprintf.h"
 #include "printf_x.h"	// Print colours
 
@@ -361,8 +362,11 @@ static void decideDarkBright(const LightSensorStats_t *stats) {
 /*********************************************** Global Function Definitions *********************************/
 
 bool lightSensor_isRequired(void) {
+	// Switching counts only when it can happen: op 26 = 1 and the other slot
+	// holds the opposite camera. So a single-camera device with op 26 = 1 takes
+	// no readings and no timed wakes for it (#326, #184 item 2).
 	return (ledFlashGetFlashMode() == FLASH_MODE_AE)
-			|| (fatfs_getOperationalParameter(OP_PARAMETER_SLOT_SWITCH) == 1);
+			|| cameraSwitch_isPossible();
 }
 
 void lightSensor_takeReading(void) {

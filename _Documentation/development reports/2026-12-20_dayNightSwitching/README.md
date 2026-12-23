@@ -36,7 +36,8 @@ Branch `261220_DayNightSwitching`, from `dev` at `f21e7702`.
 | Step | What | State |
 |---|---|---|
 | 1 | Two readings before a switch, see below | Committed 23 Dec (`789341b5`). To be benched with step 2 |
-| 2 | Start op 25 from the running image, see below | Coded 23 Dec |
+| 2 | Start op 25 from the running image, see below | Coded 23 Dec, benched with step 1 (run 1, below): pass |
+| 3 | Check the light only if a switch is possible, see below | Coded 23 Dec |
 
 ### Step 1: two readings before a switch
 
@@ -65,6 +66,60 @@ Branch `261220_DayNightSwitching`, from `dev` at `f21e7702`.
   next wake.
 - Until step 3, this also runs on a single-camera device with op 26 = 1. Step 3 limits it to devices that can
   switch.
+
+### Step 3: check the light only if a switch is possible
+
+- New `cameraSwitch_isPossible()` (`camera_switch.c`): true only when `OP_PARAMETER_SLOT_SWITCH` (op 26) = 1, this
+  build takes part in switching, and the other slot is labelled with the opposite camera. Otherwise it logs once per
+  wake `Auto camera switch is on, but the other slot holds '...', not '...': no light checks for switching`.
+- The other slot's label is read from flash once per wake and kept; op 26 is read every time.
+- `lightSensor_isRequired()` (`lightSensor.c`) uses it in place of `op 26 == 1`. A single-camera device with op 26 = 1
+  therefore takes no light readings and no `OP_PARAMETER_FLASH_EVALUATE_INTERVAL` (op 24) timed wakes for switching,
+  unless the flash follows the light (`OP_PARAMETER_FLASH_MODE` (op 34) = 1) (#184 item 2).
+- `cameraSwitch_alignDecisionToImage()` (step 2) uses it too, so op 25 is no longer changed on a device that cannot
+  switch.
+- **Cost:** with op 26 = 1, each wake reads the slot label from flash before the first photo. To measure on the bench.
+
+## Bench run 1: steps 1 and 2 (23 December 2026)
+
+Build 12:56:13 23 Dec 2026, both images loaded with `firmware`. Following
+[CLAUDE_bench_steps_1_2.md](CLAUDE_bench_steps_1_2.md), with op 5 = 1, op 7 = 10, and motion detection off (op 11 = 0)
+for Part D. AI processor console in [logs/log1](logs/log1).
+
+| Part | What | Result |
+|---|---|---|
+| B | `setop 26 1` on the HM0360 image with op 25 = 0 | `Light decision set to DARK to match the running 'HM0360 (night/IR)' image`, op 25 = 1. Pass |
+| C | HM0360 image in bright light | BRIGHT (change) and `waiting` at 13:40:42; BRIGHT and the switch to the RP3 at 13:40:49. Pass |
+| D | RP3 image, covered for one reading | DARK (change) and `waiting` at 13:45:10; BRIGHT (change) at 13:45:24, no switch. Pass |
+| E | Covered for two readings, then uncovered | DARK at 13:43:34 and 13:43:47, switch to the HM0360; BRIGHT at 13:44:16 and 13:44:29, switch back. Pass. No `Light decision set` line at either boot: op 25 already matched |
+
+**Finding: the two images read the same light differently.** In bench daylight (13:38 to 13:40), the HM0360 image read
+analog gain 2 (BRIGHT) and the RP3 image read gain 3 (DARK). Each image decided it was the wrong camera, so the device
+switched back and forth about every 40 seconds, each switch after two agreeing readings. In the RP3 image the HM0360
+is only the motion detector, set up differently, which probably shifts its gain by a step; the cause is not yet found.
+With a lamp close, both images read gain 0 and the switching stopped. In the field this would happen at dusk and dawn,
+while the light sits at gain 2 to 3. Steps 1 and 2 cannot prevent it. Needs a decision: a margin in the decision (#204),
+or making the two images read alike.
+
+**Also seen:** `conv=N` (auto-exposure not settled, just after a change of light) counts as DARK, giving single false
+dark readings; two readings cover it. Separately, every sleep logged `RTC correction` of about -45,200 ppm (about
+4.5%), far from the near-zero values of #245; to look at.
+
+## Investigations suggested for Victor
+
+Charles's bench has only a lamp and tape over the lens, so these are left to Victor, who has a closet and field cameras.
+
+1. **Why the two images read the same light differently** (bench run 1: gain 2 on the HM0360 image, 3 on the RP3
+   image). In the HM0360 image the HM0360 is the main camera, set up by `configure_image_sensor()`. In the RP3 image
+   it is only the motion detector, set up by `hm0360_md_init()`. Compare the two set-ups (auto-exposure target and
+   window, context A or B, frame rate, binning) and the registers read with `camreg` in each image, in the same light.
+2. **How big the difference is across a real dusk and dawn.** One camera, both images, the same scene: log the
+   `AE light check` lines from each image (switching off, `switchslot` between runs) as the light falls.
+3. **Then choose the fix:** make the two images read alike, or give the decision a margin, for example colour only at
+   gain 1 or less and night only at gain 3 or more (#204). Without one of these, the camera switches back and forth
+   whenever dusk or dawn sits between the two readings.
+4. **`RTC correction` of about -45,200 ppm on every sleep** (bench run 1). Check on another board whether this is
+   real; #245's values were near zero.
 
 ## Outcome
 

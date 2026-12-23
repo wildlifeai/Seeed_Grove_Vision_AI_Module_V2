@@ -18,6 +18,8 @@
 
 ## Settings used
 
+- `OP_PARAMETER_NUM_PICTURES` (op 5): photos per wake. Set to 1 for the test, which keeps the log short. The light is
+  checked once per wake whatever its value, after the last photo.
 - `OP_PARAMETER_TIMELAPSE_INTERVAL` (op 7): seconds between timelapse wakes. Set to 10 for the test, 0 afterwards.
 - `OP_PARAMETER_AE_FLASH_STATE` (op 25): the stored light decision, 0 = BRIGHT, 1 = DARK.
 - `OP_PARAMETER_SLOT_SWITCH` (op 26): automatic camera switching, 0 = off, 1 = on.
@@ -69,7 +71,7 @@ Start on the HM0360 image (where Part A finished), in room light.
 
 Still on the HM0360 image, in room light.
 
-13. **Type `AI setop 7 10`.** Reply: `Set OpParam 7 = 10`. The camera now wakes every 10 seconds, takes a photo, then
+13. **Type `AI setop 5 1`**, then **`AI setop 7 10`**. Reply: `Set OpParam 7 = 10`. The camera now wakes every 10 seconds, takes a photo, then
     reads the light.
 14. **At the first timelapse wake, expect on the AI console:**
     `[LS] AE light check: AGain = 0, conv=Y -> BRIGHT (change)`, then

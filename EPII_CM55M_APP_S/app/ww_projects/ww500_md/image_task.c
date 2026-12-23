@@ -2110,7 +2110,8 @@ static void vImageTask(void *pvParameters) {
 
     // Whether this wake needs to be repeated periodically even with no motion/
     // BLE activity: a fresh light-level reading (the AE-driven flash, op13, or
-    // automatic day/night camera switching, op26 - lightSensor_isRequired()),
+    // automatic day/night camera switching when a switch is possible, op26 -
+    // lightSensor_isRequired()),
     // or FLASH_MODE_TIME_OF_DAY needing to notice the window has closed.
     // lightSensor.c only knows about the light-sensing half of this - the
     // time-of-day half is a ledFlash/mode concern, added here instead.

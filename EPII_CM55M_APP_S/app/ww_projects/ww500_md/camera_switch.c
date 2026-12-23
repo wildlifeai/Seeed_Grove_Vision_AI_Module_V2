@@ -115,6 +115,47 @@ void cameraSwitch_labelBootSlot(void) {
 }
 
 /**
+ * @brief Start the light decision (OP_PARAMETER_AE_FLASH_STATE) from the camera that is running.
+ *
+ * Automatic switching needs two light decisions in a row to agree, and the
+ * first of the two is the stored op 25. If op 25 disagrees with the running
+ * image (bright while on the HM0360 image, or dark while on the RP3 image), one
+ * reading would be enough to switch. That happens after a manual 'switchslot',
+ * a firmware update, or the app's deployment reset, which writes op 25 = 0
+ * before op 26 = 1 (bench, Victor, 18 Dec 2026). So set op 25 to the running
+ * image's own value: dark for the HM0360 image, bright for the RP3 image.
+ *
+ * Does nothing unless OP_PARAMETER_SLOT_SWITCH == 1 and this build takes part
+ * in switching, so op 25 is unchanged on a device that does not switch.
+ * Called at cold boot (image_task.c) and after 'setop 26' (CLI-commands.c).
+ *
+ * @return true if op 25 was changed.
+ */
+bool cameraSwitch_alignDecisionToImage(void) {
+	uint8_t self;
+	bool imageWantsDark;
+
+	if (fatfs_getOperationalParameter(OP_PARAMETER_SLOT_SWITCH) != 1) {
+		return false;	// automatic switching not enabled
+	}
+
+	self = cameraSwitch_thisVariant();
+	if (self == XIP_SLOT_VARIANT_UNKNOWN) {
+		return false;	// this build does not participate (e.g. RP2)
+	}
+
+	imageWantsDark = (self == XIP_SLOT_VARIANT_HM0360);
+	if (lightSensor_isDark() == imageWantsDark) {
+		return false;	// already matches
+	}
+
+	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, imageWantsDark ? 1 : 0);
+	XP_CYAN xprintf("[LS] Light decision set to %s to match the running '%s' image: a switch now needs two readings that disagree with it\n",
+			imageWantsDark ? "DARK" : "BRIGHT", cameraSwitch_variantName(self)); XP_WHITE
+	return true;
+}
+
+/**
  * @brief Automatic day/night camera switching (OP_PARAMETER_SLOT_SWITCH == 1).
  *
  * Called by the image task after each AE light check (every capture, and the

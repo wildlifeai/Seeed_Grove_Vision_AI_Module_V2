@@ -2035,6 +2035,11 @@ static void vImageTask(void *pvParameters) {
 
     if (woken == APP_WAKE_REASON_COLD) {
     	cameraSwitch_labelBootSlot();
+    	// A 'switchslot', a firmware update or a power-up can leave the stored
+    	// light decision (op 25) disagreeing with this image, so that one reading
+    	// would switch the camera. Start it from this image (camera_switch.c).
+    	// Before configure_image_sensor() below, so the flash uses the new value.
+    	cameraSwitch_alignDecisionToImage();
         // For the record: Verbose AI generated comment follows:
 
         // Record this image's camera variant against the active firmware slot, so

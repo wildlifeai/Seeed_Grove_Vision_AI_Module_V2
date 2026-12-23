@@ -8,7 +8,7 @@
 ## Status
 
 **Open.** Plan written 20 December 2026; Victor agreed it on 21 December (answers in [CLAUDE_plan.md](CLAUDE_plan.md)).
-Step 1 coded 21 December. Op 23 (`OP_PARAMETER_AE_DARK_THRESHOLD`) is now described as having no effect, in
+Steps 1 and 2 coded. Op 23 (`OP_PARAMETER_AE_DARK_THRESHOLD`) is now described as having no effect, in
 comments and docs only.
 
 ## In short
@@ -28,13 +28,15 @@ Branch `261220_DayNightSwitching`, from `dev` at `f21e7702`.
 
 | Document | What it is | State |
 |---|---|---|
+| [CLAUDE_bench_steps_1_2.md](CLAUDE_bench_steps_1_2.md) | Bench instructions for steps 1 and 2, both images | 23 Dec, not yet run |
 | [CLAUDE_plan.md](CLAUDE_plan.md) | Work plan, differences from PR #325, time-of-day option, questions and Victor's answers | Agreed 21 Dec |
 
 ## Progress
 
 | Step | What | State |
 |---|---|---|
-| 1 | Two readings before a switch, see below | Coded 21 Dec. To be benched together with step 2 |
+| 1 | Two readings before a switch, see below | Committed 23 Dec (`789341b5`). To be benched with step 2 |
+| 2 | Start op 25 from the running image, see below | Coded 23 Dec |
 
 ### Step 1: two readings before a switch
 
@@ -47,6 +49,22 @@ Branch `261220_DayNightSwitching`, from `dev` at `f21e7702`.
   agreeing (PR #325 did not do this).
 - A `light` command's reading counts as one of the two.
 - Comments corrected: the decision has no hysteresis of its own (#204).
+
+### Step 2: start op 25 from the running image
+
+- New `cameraSwitch_alignDecisionToImage()` (`camera_switch.c`): sets op 25 to the running image's own value, DARK for
+  the HM0360 image and BRIGHT for the RP3 image, and logs `Light decision set to ... to match the running ... image`.
+  It does nothing unless `OP_PARAMETER_SLOT_SWITCH` (op 26) = 1.
+- Called at cold boot (`image_task.c`, after the slot is labelled and before the flash is set up, so the flash uses
+  the new value), and after `setop 26` (`CLI-commands.c`). Not after `setop 25`, so the `setop` reply always shows
+  the value written. Victor confirmed the app writes op 26 last.
+- Covers a manual `switchslot`, a firmware update, and the app's deployment reset (op 25 = 0, then op 26 = 1).
+- **Side effect:** an HM0360 image that starts in daylight now starts with op 25 = DARK. If the flash follows the
+  light (`OP_PARAMETER_FLASH_MODE` (op 34) = 1), it is armed until the first reading says BRIGHT. That reading does
+  not switch the camera on its own; the second one does. After `setop 26`, the flash picks up the new op 25 at the
+  next wake.
+- Until step 3, this also runs on a single-camera device with op 26 = 1. Step 3 limits it to devices that can
+  switch.
 
 ## Outcome
 

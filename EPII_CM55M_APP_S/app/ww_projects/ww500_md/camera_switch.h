@@ -69,6 +69,11 @@ const char * cameraSwitch_variantName(uint8_t variant);
 void cameraSwitch_labelBootSlot(void);
 
 /**
+ * @brief Set op 25 to the running image's own light decision, if switching is on (#326).
+ */
+bool cameraSwitch_alignDecisionToImage(void);
+
+/**
  * @brief Automatic switching check - call after each AE light-level decision.
  *
  * When OP_PARAMETER_SLOT_SWITCH == 1 and two light decisions in a row want

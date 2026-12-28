@@ -54,7 +54,7 @@ Op 13 = 2, op 34 = 1, op 7 = 10, op 26 = 1, from 15:19:55:
 | Switch back when the door opened | Pass: two BRIGHT readings about 12 s apart |
 | Stays on the RP3 image | Pass: 4 BRIGHT readings in a row |
 | No IR flash for RP3 photos (step 4) | Pass: never enabled, even when the flash was armed |
-| IR flash for HM0360 photos | Armed for all 24; not confirmed that the LED lit |
+| IR flash for HM0360 photos | Fired for 23 of 24, see section 5. The last photo was taken after the check had read BRIGHT |
 
 ## 4. Switched on from the app
 
@@ -64,7 +64,14 @@ Op 13 = 2, op 34 = 1, op 7 = 10, op 26 = 1, from 15:19:55:
 - 43 colour photos after that, none with the flash armed.
 - The camera has not been through a dark period since, so this shows the setup, not a switch.
 
-## 5. Also seen
+## 5. The photos on the SD card
+
+- **The IR LED almost certainly lit.** All 22 HM0360 photos from the dark closet have a soft bright spot in the middle of the wall, about 20 grey levels above the wall around it. The 9 unflashed HM0360 closet photos have none, but they were taken in dim light, not full darkness, so there is no unflashed photo of the same scene to compare.
+- **The EXIF flash field is right.** It says IR for those 22 and for the first photo after the door opened (taken before the next light check), and no flash for the other 13 HM0360 photos and all 614 RP3 photos.
+- **The EXIF light values match the console** in all 206 photos that could be paired with the log.
+- The flash was at 5% in this test. The app sets 50%.
+
+## 6. Also seen
 
 - **RTC correction** of -46,625 to -46,985 ppm on this board. Yours read about -45,200, so it is not one faulty board.
 - **Clock:** it went back to 1 January 2024 at each image switch in the first test, when the BLE firmware was still 0.30.48. Not re-checked on 0.30.66.
@@ -73,7 +80,7 @@ Op 13 = 2, op 34 = 1, op 7 = 10, op 26 = 1, from 15:19:55:
 ## Not tested
 
 1. A real dusk and dawn.
-2. The EXIF flash field, and whether the IR LED lit on HM0360 photos (needs the SD card).
+2. The IR flash against an unflashed photo in the same darkness, and at 50%.
 3. Motion-triggered RP3 photos with op 13 = 2.
 4. The other slot unlabelled.
 5. A switch to night and back during a deployment started from the app.

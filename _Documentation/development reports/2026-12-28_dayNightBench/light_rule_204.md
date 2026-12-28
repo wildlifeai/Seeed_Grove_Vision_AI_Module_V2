@@ -42,4 +42,5 @@ The highest level seen is 18,048 on both images. In the door-ajar light above, t
 - The higher limits switched later at dusk than today's rule: typically 16 minutes after sunset in the row test, against 2 minutes before. Not measured yet for 12,000 and 4,000.
 - Nearly all the daylight evidence is from the spread test. The other two have 307 and 73 daylight wakes.
 - RP3 at night comes from three cameras only. Moonlit and lamp-lit nights are not separated out.
+- **The camera's own IR flash may lower the level.** In the same closed closet the RP3 image read 14,758 and the HM0360 image, with IR photos at 5%, about 7,000. The light check turns the strobe off, but it reads after a 200 ms wait, which may be too short for auto-exposure to forget the lit photo. Light leaking round the door is another possible cause. At 50%, with something close to the camera, the level could fall below 4,000 and read bright, so check this before relying on the limits.
 - The timed checks that take no photo are not recorded, so there are few readings around dusk and dawn.

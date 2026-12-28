@@ -24,24 +24,16 @@ The full results are in [REPORT.md](REPORT.md). In short:
 
 ## Open items
 
-Proposed issues, to be filed in the repository that owns each and linked here once filed.
+Filed 29 Dec 2026. The other findings were either judged not needed or belong to an issue that already exists.
 
-| # | Repository | Issue | Report section |
-|---|---|---|---|
-| 1 | Seeed firmware | Night trigger flood: back off after repeated triggers with nothing new; the 5 to 7 s instant re-wake | Row test |
-| 2 | Seeed firmware | Daytime triggers from slow sun and shadow changes | Spread test, Daytime |
-| 3 | Seeed firmware | Day and night choice flips in shade during the day | Day and night switching |
-| 4 | Seeed firmware | First colour burst after dawn is white | Day and night switching |
-| 5 | Seeed firmware | Photo folders lost mid-run on two cards | Differences between the seven cameras |
-| 6 | ww-mobile-app | Photo flash 5% against motion light 50%: pick one tested brightness (already in hand with the 0.0.77 release work) | Summary, point 5 |
-| 7 | ww-mobile-app | Store each camera's settings with the deployment | What to change |
-| 8 | ww-mobile-app | Two cameras reset at the start of a deployment; one left an extra 10-second deployment | Differences between the seven cameras |
-| 9 | ww-website | Upload drops the last photos of a card and reports "stored" before storage | Card copy and upload |
-| 10 | ww-website | Cloud AI: skip near-black frames, take Gemini out of the results-writing step, store its cost | Cloud AI |
-| 11 | ww-website | Camera rat result stored as a species record; blank-species detections; people labelled animal | Cloud AI, False positives |
-| 12 | ww-website | Flag a flood at the first LoRaWAN check-in | What to change |
-| 13 | ww-hardware | Colour lens focus on six of seven units; pink or purple cast | Differences between the seven cameras |
-| 14 | ww-hardware | WILD-SIFK triggers about twice as often as the other units | Differences between the seven cameras |
+| Repository | Issue | Report section |
+|---|---|---|
+| ww-mobile-app | [731](https://github.com/wildlifeai/ww-mobile-app/issues/731): two cameras reset at deployment start; one left an extra 10-second deployment | Differences between the seven cameras |
+| ww-website | [776](https://github.com/wildlifeai/ww-website/issues/776): camera rat result stored as a species record; blank-species detections; people labelled animal | Cloud AI, False positives |
+| ww-website | [777](https://github.com/wildlifeai/ww-website/issues/777): flag a flooding camera from its LoRaWAN photo count | What to change |
+| ww-website | [768](https://github.com/wildlifeai/ww-website/issues/768) (comment): photos missing after upload | Card copy and upload |
+
+Covered by existing issues: day and night switching (#326), colour lens focus (#309), colour cast (#172), card corruption (#333), Gemini in the results step (ww-website 721, 531), near-black frames (ww-website 164).
 
 ## Files
 

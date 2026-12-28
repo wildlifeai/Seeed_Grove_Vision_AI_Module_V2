@@ -5,7 +5,7 @@
 **Status:** Phase 2 Implemented (see notes added to sections 5.2/5.3)
 
 > **Update, 20 December 2026:** `OP_PARAMETER_AE_DARK_THRESHOLD` (op 23), described throughout this document, has no
-> effect at present. Dark or bright is now decided on analog gain, with a limit fixed in `lightSensor.c`
+> effect at present. Dark or bright is now decided on the light level (exposure time x gains), with limits fixed in `lightSensor.c`
 > (`AE_DECISION_GAIN_BASED`). Op 23 is kept until [#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204)
 > decides what replaces it.
 

@@ -62,8 +62,9 @@ separately, only as a running maximum, and used solely to compute a `gainRailed`
 of gain.
 
 > **Steps 5 to 7, and section 2b, describe the original mean-AE decision, which is compiled out.** The firmware now
-> makes one reading and says dark if analog gain is above 2 (`DARK_ANALOG_GAIN_THRESHOLD`) or auto-exposure has not
-> settled (`AE_DECISION_GAIN_BASED`, `lightSensor.c`). `OP_PARAMETER_AE_DARK_THRESHOLD` (op 23) therefore has no effect
+> makes one reading of the light level, integration x 2^analog gain x digital gain / 64 (higher is darker). Above 12000
+> is dark, below 4000 is bright, and in between the last decision is kept without confirming it
+> (`AE_DECISION_GAIN_BASED`, `LIGHT_LEVEL_DARK` and `LIGHT_LEVEL_BRIGHT`, `lightSensor.c`). `OP_PARAMETER_AE_DARK_THRESHOLD` (op 23) therefore has no effect
 > at present ([#204](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/204)).
 
 7. The data from the previous step is passed to `ledFlashNewAEStats()` which is to

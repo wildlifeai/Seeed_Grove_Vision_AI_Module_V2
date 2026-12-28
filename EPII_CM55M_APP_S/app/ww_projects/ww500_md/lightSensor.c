@@ -48,18 +48,21 @@
 #define AE_HYSTERESIS 0
 
 // Selects the dark/bright decision algorithm. Defined (the default): the new,
-// simpler algorithm below - dark if AE has not converged, or analog gain
-// exceeds DARK_ANALOG_GAIN_THRESHOLD. No hysteresis, no averaging - one
+// simpler algorithm below - the light level (see lightLevel()) against two
+// limits, LIGHT_LEVEL_DARK and LIGHT_LEVEL_BRIGHT. No averaging - one
 // register read. Undefine to revert to the original mean-AE/threshold/
 // hysteresis algorithm (sampleAeStats()/decideDarkBright(), still present
 // below, unchanged) for comparison.
 #define AE_DECISION_GAIN_BASED
 
 #ifdef AE_DECISION_GAIN_BASED
-// Analog gain (HM0360_GAIN_T.analogGain units) above which the scene is
-// judged dark - the AE loop has run out of exposure/digital gain to spend
-// and is compensating with analog gain instead.
-#define DARK_ANALOG_GAIN_THRESHOLD 2
+// Limits on the light level (lightLevel(): the exposure the HM0360's AE loop is
+// using, so a higher level is a darker scene). Above LIGHT_LEVEL_DARK is dark,
+// below LIGHT_LEVEL_BRIGHT is bright, and in between the last decision is kept.
+// Chosen by replaying field photos of 14 to 20 December 2026 and from closet
+// readings of 28 December 2026 (#204). The highest level seen at night is 18048.
+#define LIGHT_LEVEL_DARK	12000
+#define LIGHT_LEVEL_BRIGHT	4000
 #endif // AE_DECISION_GAIN_BASED
 
 /*********************************************** Local Types ************************************************/
@@ -95,6 +98,7 @@ static char msgToMaster[MSGTOMASTERLEN];
 /*********************************************** Local Function Declarations *********************************/
 
 #ifdef AE_DECISION_GAIN_BASED
+static uint32_t lightLevel(const HM0360_GAIN_T *gain);
 static void decideDarkBrightGainBased(void);
 #else
 static bool sampleAeStats(LightSensorStats_t *stats);
@@ -106,12 +110,38 @@ static void decideDarkBright(const LightSensorStats_t *stats);
 #ifdef AE_DECISION_GAIN_BASED
 
 /**
- * @brief Dark/bright decision from a single AE/gain register read: dark if
- * AE has not converged, or analog gain exceeds DARK_ANALOG_GAIN_THRESHOLD.
- * No hysteresis and no averaging - unlike decideDarkBright(), this is a
- * fresh decision each call, not filtered by the previous one. The decision
- * is still persisted (OP_PARAMETER_AE_FLASH_STATE) so it is available to the
- * next image before this function runs again.
+ * @brief The total exposure the HM0360's AE loop is using: integration time x
+ * analog gain x digital gain. The darker the scene, the higher the level.
+ *
+ * Analog gain is a register code, each step doubling the gain. Digital gain is
+ * in units of 1/64 (64 = 1.0x). hm0360_md_getGainRegs() limits them to 0-7 and
+ * 0-255, so the product (at most 65535 x 128 x 255) fits in 32 bits.
+ *
+ * @return the level, or 0 if the registers do not hold a real reading.
+ */
+static uint32_t lightLevel(const HM0360_GAIN_T *gain) {
+	uint32_t level;
+
+	if ((gain->integration == 0) || (gain->digitalGain == 0)) {
+		return 0;
+	}
+
+	level = (((uint32_t)gain->integration << gain->analogGain) * gain->digitalGain) / 64;
+	return (level == 0) ? 1 : level;	// 0 is kept for 'no reading'
+}
+
+/**
+ * @brief Dark/bright decision from a single AE/gain register read: dark if the
+ * light level is above LIGHT_LEVEL_DARK, bright if below LIGHT_LEVEL_BRIGHT.
+ * In between, the previous decision is kept, but the reading does not confirm
+ * it (lightSensor_decisionConfirmed()), so one odd reading followed by a
+ * middling one cannot switch the camera.
+ *
+ * AE convergence is reported but not used: in daylight an AE loop that is still
+ * settling was read as dark and switched cameras to the night image (#204).
+ *
+ * The decision is persisted (OP_PARAMETER_AE_FLASH_STATE) so it is available
+ * to the next image before this function runs again.
  *
  * Wakes the HM0360 into streaming first if it was asleep, and restores its
  * prior mode afterward - same as sampleAeStats(), just around one read
@@ -134,6 +164,8 @@ static void decideDarkBrightGainBased(void) {
 	bool gotPriorStrobe;
 	bool wasDark;
 	bool dark;
+	bool inBand;
+	uint32_t level;
 
 	// If the HM0360 strobe is enabled, then disable it.
 	gotPriorStrobe = (hm0360_md_getStrobe(&priorStrobeEnabled) == HX_CIS_NO_ERROR);
@@ -174,15 +206,24 @@ static void decideDarkBrightGainBased(void) {
 	}
 
 	wasDark = (fatfs_getOperationalParameter(OP_PARAMETER_AE_FLASH_STATE) == 1);
-	dark = (!gain.aeConverged) || (gain.analogGain > DARK_ANALOG_GAIN_THRESHOLD);
+	level = lightLevel(&gain);
+	if (level == 0) {
+		// An integration time or digital gain of 0 is not a real reading. Leave
+		// the decision as it was, and unconfirmed.
+		XP_CYAN xprintf("[LS] AE light check: no valid reading, decision unchanged\n"); XP_WHITE
+		return;
+	}
+
+	inBand = (level >= LIGHT_LEVEL_BRIGHT) && (level <= LIGHT_LEVEL_DARK);
+	dark = inBand ? wasDark : (level > LIGHT_LEVEL_DARK);
 
 	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, dark ? 1 : 0);
-	decisionConfirmed = (dark == wasDark);
+	decisionConfirmed = (!inBand) && (dark == wasDark);
 
 	// NOTE: not too long! message must fit in MSGTOMASTERLEN
 	snprintf(msgToMaster, MSGTOMASTERLEN,
-			"AE light check: AGain = %d, conv=%s -> %s%s",
-			gain.analogGain, gain.aeConverged ? "Y" : "N",
+			"AE light check: AGain = %d, conv=%s, level = %u -> %s%s",
+			gain.analogGain, gain.aeConverged ? "Y" : "N", (unsigned int)level,
 			dark ? "DARK" : "BRIGHT",
 			(dark == wasDark) ? "" : " (change)");
 

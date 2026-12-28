@@ -36,3 +36,4 @@ Also, as an experiment, I will start naming branches with the date I create them
 | 15 Dec 2026  | 261215_tidyUpA      | Tidy-up PR A after the production release, no behaviour change: #160 (debug print), #168, #162 (decode script and its doc), #248 item 1 (CI builds `ww500_minimal`), #250 (console buffer) |
 | 15 Dec 2026  | 261215_docsB        | Docs PR B after the production release: #163, #180 (FreeRTOS.h first), #184 item 5, #250 (docs) |
 | 21 Dec 2026  | 261221_devCatalogueNote | Docs only: agent note on uploading a branch's images to the dev firmware database by hand, and that the next upload replaces them |
+| 29 Dec 2026  | 261229_dayNightBench | Docs only: bench test of `261220_DayNightSwitching` (#326) and the suggested light rule for #204 |

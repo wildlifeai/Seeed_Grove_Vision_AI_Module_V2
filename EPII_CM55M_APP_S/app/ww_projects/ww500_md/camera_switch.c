@@ -216,8 +216,8 @@ bool cameraSwitch_alignDecisionToImage(void) {
  * sleep (the same graceful mechanism as the 'switchslot' command).
  *
  * Stability: two light decisions in a row must agree before a switch
- * (lightSensor_decisionConfirmed(), #326), as the gain-based decision has no
- * hysteresis of its own (#204); the decision persists across the reboot, so
+ * (lightSensor_decisionConfirmed(), #326), and a light level between the two
+ * limits never counts as agreeing (#204); the decision persists across the reboot, so
  * the newly booted image sees decision == its own variant and stays put; and
  * a scheduled switch is latched so repeated checks before the sleep cannot
  * fire twice.

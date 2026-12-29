@@ -212,7 +212,8 @@ const char *cliTaskEventString[APP_MSG_CLITASK_LAST - APP_MSG_CLITASK_FIRST] = {
 	"Disk Read Complete"
 };
 
-static char cliInBuffer[CLI_CMD_LINE_BUF_SIZE];	  /* Buffer for input */
+// One byte more than the longest line, for the terminating NUL written when Enter arrives (#250)
+static char cliInBuffer[CLI_CMD_LINE_BUF_SIZE + 1];	/* Buffer for input */
 static char cliOutBuffer[WW130_MAX_PAYLOAD_SIZE]; /* Buffer for output */
 
 static bool processingWW130Command;

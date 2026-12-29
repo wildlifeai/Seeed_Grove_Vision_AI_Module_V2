@@ -440,6 +440,22 @@ static bool consoleQuiet(void) {
 }
 
 /**
+ * Save the inactivity period and raise it to at least FILERX_SESSION_INACTIVITY_MS for a file receive session,
+ * so the device does not go to sleep between packets. restoreInactivityPeriod() undoes it.
+ *
+ * Called when a FILE_START is accepted. Does nothing if an extension is already in force.
+ */
+static void adjustInactivityPeriod(void) {
+	if (!inactivityExtended) {
+		savedInactivityPeriod = inactivity_getPeriod();
+		inactivityExtended    = true;
+		if (savedInactivityPeriod < FILERX_SESSION_INACTIVITY_MS) {
+			inactivity_setPeriod(FILERX_SESSION_INACTIVITY_MS);
+		}
+	}
+}
+
+/**
  * Restore the inactivity period saved when the file receive session started, but no less than
  * FILERX_AFTER_SESSION_INACTIVITY_MS, so the app's next file does not meet a device going to sleep (#305).
  *
@@ -759,14 +775,8 @@ static void i2cRxDataReady(void) {
 		}
 
 		// Session accepted: hold off DPD between packets (restored when the
-		// session closes — see restoreInactivityPeriod())
-		if (!inactivityExtended) {
-			savedInactivityPeriod = inactivity_getPeriod();
-			inactivityExtended    = true;
-			if (savedInactivityPeriod < FILERX_SESSION_INACTIVITY_MS) {
-				inactivity_setPeriod(FILERX_SESSION_INACTIVITY_MS);
-			}
-		}
+		// session closes, see restoreInactivityPeriod())
+		adjustInactivityPeriod();
 
 		// g_fileRxActive (suppresses the high-volume per-packet console logging,
 		// restored in restoreInactivityPeriod()) is deliberately NOT set here.

@@ -123,6 +123,19 @@ now logs every failure path to the console and retries the flash write once
 unlabelled slot (safe: `xip_switch_slot()` refuses slots without a valid secure-boot image, and
 the switch itself re-labels the slot at boot).
 
+## Single-camera deployments
+
+A WW500 can run with one camera image only, HM0360-only or RP3-only (#184). This is a
+supported configuration, not a fault:
+
+- Leave op 26 (`OP_PARAMETER_SLOT_SWITCH`) at 0, its default, so there is no automatic
+  switching. The other slot can be empty, unlabelled or hold the same variant.
+- `slots` then reports the other slot as `'unknown'` if it holds no labelled image. That is
+  expected here.
+- With op 26 = 1 and no image of the other variant, the light checks find nothing to switch
+  to (`Auto camera switch: ... - staying`), but the device still wakes every op 24 minutes
+  for them, which costs battery for nothing. Set op 26 to 0.
+
 ## The rest of the flash
 
 | Physical address | Contents |

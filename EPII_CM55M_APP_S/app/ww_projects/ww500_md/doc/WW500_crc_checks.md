@@ -256,18 +256,20 @@ static BaseType_t prvFirmwareCommand(char *pcWriteBuffer, size_t xWriteBufferLen
 
         if (actual_crc != expected_crc) {
             cli_append(&pcWriteBuffer, &xWriteBufferLen,
-                       "Error: CRC mismatch — file 0x%04X, expected 0x%04X. "
-                       "Flash NOT modified.",
-                       (unsigned)actual_crc, (unsigned)expected_crc);
+                       "Error: CRC mismatch - file 0x%04X, expected 0x%04X. Flash NOT modified.",
+                       actual_crc, expected_crc);
             return pdFALSE;
         }
-        /* CRC matched — fall through to update */
+        else {
+            cli_append(&pcWriteBuffer, &xWriteBufferLen,
+                       "Firmware CRC 0x%04X matched. ", expected_crc);
+        }
     }
 
     result = xip_update_firmware_from_sd(filename);
     if (result == 0) {
         cli_append(&pcWriteBuffer, &xWriteBufferLen,
-                   "Firmware update OK. Type 'reset' to boot the new image.");
+                   "Firmware update OK. Executes at next reset.");
     } else {
         cli_append(&pcWriteBuffer, &xWriteBufferLen,
                    "Firmware update FAILED (error %d). Existing firmware unchanged.", result);

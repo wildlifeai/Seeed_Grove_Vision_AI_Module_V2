@@ -28,6 +28,15 @@ settled, and no GitHub issues have been filed.
 
 No GitHub issues filed yet (ask Charles before filing).
 
+*Update 15 December 2026 (#250): issues filed or work done since.* Field fault:
+[#229](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/229). `savedMessage`:
+[#243](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/243). Self test bit 14:
+[#246](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/246). Op 17:
+[#247](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/247). GPIOTE port: done
+([wildlifeai/ww-hardware#49](https://github.com/wildlifeai/ww-hardware/issues/49)). Test on a board with a BLE processor:
+done (bench 29 and 30 September 2026,
+[#244](https://github.com/wildlifeai/Seeed_Grove_Vision_AI_Module_V2/issues/244)).
+
 - Find the cause of the field fault. Charles's captures of 19 September (`ai_log_1.txt`, `ble_log_1.txt`,
   `teraterm_ble*.txt`, `teraterm_himax*.txt`) and his commit `26214bb` ("Added debug messages to diagnose unresponsive BLE
   processor", `ww-hardware`, `charles_fileTxFix`) have not been reviewed by Claude.

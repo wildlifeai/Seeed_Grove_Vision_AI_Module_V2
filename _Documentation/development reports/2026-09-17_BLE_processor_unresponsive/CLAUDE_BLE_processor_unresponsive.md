@@ -17,7 +17,7 @@ I still keep on seeing the himax processor caught in a never-ending cycle.
 ```
 
 Victor provided the log file from the AI processor: [teraterm160926.txt](teraterm160926.txt).
-Then later logs from both [teraterm_ble.txt](teraterm_ble.txt) and [teraterm_ai.txt](teraterm_ai.txt) taken simultatnespusly - these will have timestamps to see
+Then later logs from both [teraterm_ble.txt](teraterm_ble.txt) and [teraterm_himax.txt](teraterm_himax.txt) taken simultatnespusly - these will have timestamps to see
 what the BLE processor is doing while the AI processor times out.
 
 I then ran a cold boot sequence on my desktop unit to produce [ble_log_1.txt](ble_log_1.txt) and [ai_log_1.txt](ai_log_1.txt)
@@ -51,9 +51,9 @@ In  [ble_log_1.txt](ble_log_1.txt) and [ai_log_1.txt](ai_log_1.txt):
 1. AI processor asserts its first interrupt to BLE processor at `10:44:00.250` (the pin chnages before the message is printed).
 2. BLE processor receives this at `10:44:00.197` - therefore OK.
 
-#### Incorrect behaviour (teraterm_ble.txt and teraterm_ai.txt)
+#### Incorrect behaviour (teraterm_ble.txt and teraterm_himax.txt)
 
-In [teraterm_ble.txt](teraterm_ble.txt) and [teraterm_ai.txt](teraterm_ai.txt)
+In [teraterm_ble.txt](teraterm_ble.txt) and [teraterm_himax.txt](teraterm_himax.txt)
 1. AI processor asserts its first interrupt to BLE processor at `17:25:04.290` (the pin chnages before the message is printed).
 2. BLE processor does not see this: no console output between `17:25:03.316` and `17:25:14.388`
 3. AI processor sends several more messages to the BLE processor which are not acted upon, until the 5th 
@@ -91,7 +91,7 @@ The other possibility is that  executeI2cRead() is not scheduled, or fails to pe
 I added lots of diagnostic messages in the BLE code and sent the BLE inage to Victor and asked fro a second set 
 of log files. For some reason this did not work and he returned a second set of logs with the same code:
 
-#### Incorrect behaviour (teraterm_ble_2.txt and teraterm_ai_2.txt)
+#### Incorrect behaviour (teraterm_ble_2.txt and teraterm_himax_2.txt)
 
 In [teraterm_ble_2.txt](teraterm_ble_2.txt) and [teraterm_himax_2.txt](teraterm_himax_2.txt) the logs show
 similar behaviour with one important difference:

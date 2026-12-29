@@ -110,6 +110,13 @@ Rules:
 
 ## Grouping rules
 
+- **Includes**: `FreeRTOS.h` (and the other FreeRTOS headers, such as `task.h`
+  and `queue.h`) come first, before the project and SDK headers. `ww500_minimal`
+  found that this order matters (the reason is not known); `FreeRTOSConfig.h`
+  includes `WE2_device.h` itself, so the device definitions are not lost. See
+  `ww500_minimal/doc/README.md`, "Changes to transfer to ww500_md", item 3 (#180).
+  Moving includes can change a build, so build both camera variants after
+  reordering them. `ww500_md` follows this since #252.
 - **Defines**: all `#define`s live in the `Local Defines` / `Global Defines`
   section — none scattered next to the code that uses them, unless a value
   is genuinely local to one function (e.g. a magic number used once), in

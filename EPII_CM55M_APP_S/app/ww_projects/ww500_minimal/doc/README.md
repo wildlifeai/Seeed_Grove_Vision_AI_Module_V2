@@ -290,7 +290,7 @@ SD card code: absent (WW500_MINIMAL_NO_FATFS)
 | `WW500_MINIMAL_RUN_TIME_COLD_MS` | 3000 | Blinking time after a cold boot |
 | `WW500_MINIMAL_RUN_TIME_WARM_MS` | 10000 | Blinking time after a wake |
 | `WW500_MINIMAL_TIME_PRINT_PERIOD_MS` | 1000 | How often the time is printed while blinking |
-| `WW500_MINIMAL_INACTIVITY_MS` | 1000 | Idle time before DPD |
+| `WW500_MINIMAL_INACTIVITY_MS` | 5000 | Idle time before DPD |
 | `WW500_MINIMAL_INACTIVITY_CLI_MS` | 60000 | Idle time before DPD once a character has been typed |
 | `WW500_MINIMAL_DEFAULT_TIME` | `2024-01-01T00:00:00Z` | RTC time set at cold boot |
 | `WW500_MINIMAL_SYNC_RTC_AFTER_DPD` | 0 | 1 = the first RTC read after DPD waits about 1 s to synchronise, so "Woke at" is correct, at the cost of 1 s more awake time |

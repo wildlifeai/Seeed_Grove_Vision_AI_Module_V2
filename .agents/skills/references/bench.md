@@ -131,6 +131,12 @@ the fact is not enough, the timing has to be built in.
   the Engineer Console, the second sending a follow-up command a set time after the first.
 * **The app's Motion Detection test leaves op9 (LED brightness) and op13 (flash LED) at the
   test's values** (ww-mobile-app #387). Check `AI getop -1` after it and put them back.
+* **Shared consoles (23 Dec 2026)**: `_Tools/console.py` holds a COM port, logs it with PC
+  timestamps into the thread's `logs` folder, and serves it on TCP (4000 + the COM number), so
+  Charles watches in Tera Term while Claude sends with `_Tools/console_send.py` and reads the log.
+  `--board ai` types 30 ms per character. Typing extends the AI processor's time before sleep to
+  60 s, so `reset` needs `dpd` after it. Ports, the image-loading sequence and Tera Term set-up:
+  `_Tools/console_automation.md`.
 * **Bench drivers**: `_Tools/bench_daemon.py` holds both consoles open, logs them with
   timestamps and runs a command file (type, catch the next boot, flash both images, wait for a
   regex). The 2 Oct 2026 copy in `2026-10-02_todo_rebench/` misses the second reset above.

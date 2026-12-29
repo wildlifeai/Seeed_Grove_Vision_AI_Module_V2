@@ -36,3 +36,4 @@ Also, as an experiment, I will start naming branches with the date I create them
 | 15 Dec 2026  | 261215_tidyUpA      | Tidy-up PR A after the production release, no behaviour change: #160 (debug print), #168, #162 (decode script and its doc), #248 item 1 (CI builds `ww500_minimal`), #250 (console buffer) |
 | 15 Dec 2026  | 261215_docsB        | Docs PR B after the production release: #163, #180 (FreeRTOS.h first), #184 item 5, #250 (docs) |
 | 21 Dec 2026  | 261221_devCatalogueNote | Docs only: agent note on uploading a branch's images to the dev firmware database by hand, and that the next upload replaces them |
+| 30 Dec 2026  | 261230_sharedBench | Tools and docs only: the shared console logger on `dev`, with a typing guard, reconnect, the live viewer through it, `ww_bench.py` and the rules for every bench test |

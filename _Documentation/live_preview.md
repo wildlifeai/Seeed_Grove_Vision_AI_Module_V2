@@ -11,7 +11,10 @@ HM0360).
 
 ## Quick start
 
-Close TeraTerm or any other terminal first: only one program can use the COM port.
+If the shared logger (`_Tools/console.py`) is running, use its port instead of the COM port, for
+example `--tcp 4004` for COM4: the log keeps running and Tera Term can stay connected. See
+[`console_automation.md`](../_Tools/console_automation.md). Otherwise close TeraTerm or any other
+terminal first: only one program can use the COM port.
 
 The first time only, install the two Python packages it needs:
 
@@ -116,7 +119,7 @@ streams Himax's own sensor init instead.
 py _Tools\live_view.py --port COM4 --wake 10
 ```
 
-Options: `--port` (default COM14), `--baud` (default 921600), `--wake SECONDS` (timelapse
+Options: `--tcp PORT` (the shared logger, instead of `--port`), `--port` (default COM14), `--baud` (default 921600), `--wake SECONDS` (timelapse
 wake after a cold boot), `--save-dir DIR` (where Save frame writes), `--interval MS`
 (free-run frame interval, 20 ms minimum). The default is 20 ms on the HM0360 and 100 ms on
 the RP3. With **Motion detection** on, the HM0360 uses op 11, the MD frame interval (read
@@ -148,7 +151,10 @@ sent **while watching**.
 
 The status panel shows the mode: free run, stopped, busy, one image or cold boot.
 
-Close TeraTerm first - Windows COM ports are exclusive.
+The viewer types nothing while the camera is asleep or starting (since 30 Dec 2026): typing then
+left the camera in the bootloader's update menu.
+
+With `--port`, close TeraTerm first - Windows COM ports are exclusive.
 
 ## Motion grid overlay
 

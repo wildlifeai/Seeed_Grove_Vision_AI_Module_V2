@@ -3,6 +3,11 @@
 How to reproduce on real hardware rather than reasoning about it, and the traps in the
 instrumentation itself.
 
+**Start here: `_Tools/console_automation.md`.** Every bench test goes through the shared logger
+(`_Tools/console.py`), and its section 8 has the rules for every test: who is using the camera, recording
+its settings, marking physical actions, putting it back. `_Tools/ww_bench.py` already has the steps below
+(wait for a start, send, set and restore op params, load both images): use it, do not write them again.
+
 # 5. Driving the bench from a script
 
 Section 4 is what the hardware does; this is what your script must do about it. Each of
@@ -131,7 +136,17 @@ the fact is not enough, the timing has to be built in.
   the Engineer Console, the second sending a follow-up command a set time after the first.
 * **The app's Motion Detection test leaves op9 (LED brightness) and op13 (flash LED) at the
   test's values** (ww-mobile-app #387). Check `AI getop -1` after it and put them back.
-* **Bench drivers**: `_Tools/bench_daemon.py` holds both consoles open, logs them with
+* **Shared consoles (23 Dec 2026)**: `_Tools/console.py` holds a COM port, logs it with PC
+  timestamps into the thread's `logs` folder, and serves it on TCP (4000 + the COM number), so
+  Charles watches in Tera Term while Claude sends with `_Tools/console_send.py` and reads the log.
+  `--board ai` types 30 ms per character. Typing extends the AI processor's time before sleep to
+  60 s, so `reset` needs `dpd` after it. Since 30 Dec 2026 it also refuses to type while the
+  camera sleeps or starts, reconnects when the COM port comes back, and serves `live_view.py`
+  (`--tcp`). Never take a boot banner as a reply: on 30 Dec the viewer took `WW500` in the boot banner
+  as the reply to its `ver`, and typed into the second start of a RESET press. Ports, the image-loading sequence and Tera Term set-up:
+  `_Tools/console_automation.md`.
+* **Older bench driver**: `_Tools/bench_daemon.py`, replaced by the shared logger and `ww_bench.py`
+  for new tests, because nobody can watch or type while it runs. It holds both consoles open, logs them with
   timestamps and runs a command file (type, catch the next boot, flash both images, wait for a
   regex). The 2 Oct 2026 copy in `2026-10-02_todo_rebench/` misses the second reset above.
   `merge3.py` there merges the Himax, nRF and app logs into one timeline. Each carries its own

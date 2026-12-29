@@ -13,6 +13,8 @@ number (COM13 -> 4013). Only the AI processor's console takes commands.
     python.exe _Tools/console_send.py --tcp 4013 --newlog step3
     python.exe _Tools/console_send.py --tcp 4013 --listen 60       (just print what arrives for 60 s)
     python.exe _Tools/console_send.py --tcp 4013 --wait "Reset by watchdog" --timeout 120
+    python.exe _Tools/console_send.py --tcp 4013 --status          (awake, asleep, starting, menu?)
+    python.exe _Tools/console_send.py --tcp 4013 --leave-menu      (out of the update menu)
 
 The AI processor never wakes on serial input: a command reaches it only while it is awake (after a
 boot or a wake, until it sleeps). --after waits for a line that shows it is awake, then types at
@@ -23,7 +25,7 @@ preceded by Ctrl-C, which clears stray characters, and ends with \\r\\n: the CLI
 Prints every line received (colour codes and blank lines removed) until the pattern given by
 --until matches, or --quiet seconds pass with nothing received, or --timeout. Exit status: 0 if
 --until (or --wait) matched, or none was given; 1 if it timed out; 2 if console.py could not be
-reached.
+reached; 3 if console.py refused to type the command, because the camera is asleep or starting.
 """
 
 import argparse
@@ -32,6 +34,7 @@ import socket
 import sys
 import time
 
+PC_LINE = re.compile(r"^\[PC \d\d:\d\d:\d\d\] ")     # a line from console.py, not from the camera
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 CLEAR = b"\x03"        # Ctrl-C before each command
 CLEAR_MS = 100
@@ -89,9 +92,20 @@ def main():
     p.add_argument("--listen", type=float, help="send nothing; print what arrives for N seconds")
     p.add_argument("--mark", help="write a marker line into the log")
     p.add_argument("--newlog", help="start a new log file with this name")
+    p.add_argument("--status", action="store_true", help="print the camera's state and the log's path")
+    p.add_argument("--unlock", action="store_true",
+                   help="allow typing now: only if you know the camera's console is up")
+    p.add_argument("--leave-menu", action="store_true",
+                   help="get the camera out of the bootloader's update menu (it reboots)")
     args = p.parse_args()
 
     try:
+        for wanted, line in ((args.status, "status"), (args.unlock, "unlock"), (args.leave_menu, "leavemenu")):
+            if wanted:
+                reply = control(args.tcp + 100, line)
+                print(reply)
+                if reply.startswith("error"):
+                    return 1
         if args.mark:
             print(control(args.tcp + 100, "mark " + args.mark))
         if args.newlog:
@@ -117,7 +131,7 @@ def main():
         pattern = re.compile(gate)
         matched = False
         for line in reader.lines(remaining()):
-            if line is not None and pattern.search(line):
+            if line is not None and not PC_LINE.match(line) and pattern.search(line):
                 matched = True
                 break
         if not matched:
@@ -140,7 +154,11 @@ def main():
     pattern = re.compile(args.until) if args.until else None
     sent_at = time.time()
     for line in reader.lines(remaining()):
-        if line is not None:
+        if line is not None and PC_LINE.match(line):
+            if args.command and "NOT TYPED" in line:
+                s.close()
+                return 3
+        elif line is not None:
             if pattern and pattern.search(line):
                 s.close()
                 return 0

@@ -6,7 +6,8 @@ usable at the same time, so settings can be changed while watching the
 picture. User guide: _Documentation/live_preview.md
 
 Quick start (Windows):
-    py live_view.py --port COM4 --wake 10
+    py live_view.py --tcp 4004 --wake 10      through the shared logger (console.py)
+    py live_view.py --port COM4 --wake 10     on the COM port itself
 
 Window:
   Free run           bursts of 30 frames, repeated until Stop. The firmware
@@ -40,7 +41,10 @@ are saved to CONFIG.TXT. The MD settings are left as they are.
 If the device is asleep the close cannot reach it, and the log says what was
 not sent.
 
-Close TeraTerm first: Windows COM ports are exclusive.
+With --tcp the console log keeps running, Tera Term can stay connected, and the
+logger blocks anything typed while the camera is asleep or starting. See
+_Tools/console_automation.md. With --port, close Tera Term and the logger first:
+Windows COM ports are exclusive.
 """
 
 import argparse
@@ -280,6 +284,20 @@ KEEPALIVE_S = 20.0
 # Their replies set the camera, the op 11 default interval and the MD controls.
 STATUS_QUERIES = ("camera", "getop 10", "getop 11", "getop 17", "getop 33")
 
+# Typing while the camera starts leaves it in the bootloader's update menu (seen 30 Dec 2026), so
+# type nothing between any of these lines and the console's own start.
+CONSOLE_DOWN_RE = re.compile(r"1st BL Modem Build|waiting input key|Reset by watchdog|>>> Entering DPD"
+                             r"|\[1\] Xmodem download and burn")
+CONSOLE_UP = "Starting CLI Task"
+
+
+def open_console(port, baud, tcp=None):
+    """The console: a COM port, or the shared logger's TCP port."""
+    if tcp:
+        return serial.serial_for_url(f"socket://127.0.0.1:{tcp}", timeout=0.05)
+    return serial.Serial(port, baud, timeout=0.05)
+
+
 COLD_BOOT_HINT = ("[viewer] cold boot: the firmware refuses captures until it has slept once, "
                   "so letting it sleep. It needs something to wake it: run the viewer with "
                   "--wake 10 (timelapse wake 10 s after it sleeps), or wave at the lens if MD "
@@ -300,7 +318,7 @@ class SerialWorker(threading.Thread):
     refuse captures until it has slept.
     """
 
-    def __init__(self, port, baud, frame_q, log_q, wake_s=0, interval_ms=None):
+    def __init__(self, port, baud, frame_q, log_q, wake_s=0, interval_ms=None, tcp=None):
         super().__init__(daemon=True)
         self.frame_q = frame_q
         self.log_q = log_q
@@ -338,7 +356,8 @@ class SerialWorker(threading.Thread):
         self.free_run = True        # auto-armed on connect
         self.single_pending = False
         self.running = True
-        self.ser = serial.Serial(port, baud, timeout=0.05)
+        self.console_up = True      # False while the camera is asleep or starting: type nothing
+        self.ser = open_console(port, baud, tcp)
 
     # ---- command sending -------------------------------------------------
 
@@ -417,7 +436,7 @@ class SerialWorker(threading.Thread):
         link is quiet. Not in the cold-boot period (the device must sleep),
         nor after a 'dpd'. Not logged, to keep the log readable."""
         now = time.monotonic()
-        if (not self.keepalive or self.cold_boot or self.dpd_pending
+        if (not self.keepalive or not self.console_up or self.cold_boot or self.dpd_pending
                 or self.sleep_at is not None or self.seq
                 or now - self.last_tx_ts < KEEPALIVE_S
                 or now - self.last_frame_ts < 3.0):
@@ -432,7 +451,7 @@ class SerialWorker(threading.Thread):
     def _pump_seq(self, force=False):
         """Send/resend the head of the queue. Called from the reader loop
         (when the port is quiet) and right after each frame (the safe gap)."""
-        if not self.seq:
+        if not self.seq or not self.console_up:
             return
         now = time.monotonic()
         if not force and (now - self.seq_last_send) < SEND_RETRY_S:
@@ -527,6 +546,10 @@ class SerialWorker(threading.Thread):
         line = ANSI_RE.sub("", raw.decode("utf-8", "replace")).strip("\r\n \t")
         if not line:
             return
+        if CONSOLE_UP in line:
+            self.console_up = True
+        elif CONSOLE_DOWN_RE.search(line):
+            self.console_up = False
         if FRAME_MARKER in line:
             start = line.find('{"type"')
             if start >= 0:
@@ -1256,6 +1279,9 @@ def build_parser():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", default="COM14")
     ap.add_argument("--baud", type=int, default=921600)
+    ap.add_argument("--tcp", type=int, default=None, metavar="PORT",
+                    help="use the shared logger (console.py) instead of --port: "
+                         "4000 + the COM number, for example 4006 for COM6")
     ap.add_argument("--save-dir", default=SAVE_DIR_DEFAULT, metavar="DIR",
                     help="folder for 'Save frame' (default: live_frames beside this script)")
     ap.add_argument("--wake", type=int, default=0, metavar="SECONDS",
@@ -1277,8 +1303,11 @@ def main():
     try:
         worker = SerialWorker(args.port, args.baud, frame_q, log_q, wake_s=args.wake,
                               interval_ms=(None if args.interval is None
-                                           else max(INTERVAL_MIN_MS, args.interval)))
+                                           else max(INTERVAL_MIN_MS, args.interval)), tcp=args.tcp)
     except serial.SerialException as e:
+        if args.tcp:
+            print(f"Cannot reach console.py on port {args.tcp}: {e}", file=sys.stderr)
+            return 2
         print(f"Cannot open {args.port}: {e}", file=sys.stderr)
         print("Is TeraTerm (or another terminal) still holding the port?", file=sys.stderr)
         return 2

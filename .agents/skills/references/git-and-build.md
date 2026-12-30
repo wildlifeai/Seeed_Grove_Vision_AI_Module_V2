@@ -23,6 +23,13 @@ wrong here goes wrong before any code is compiled.
   production). A change to a string the nRF or the app parses needs the matching nRF in that
   database first: on 8 Oct 2026 #260's `Motion` wake reached it while the database still held
   an nRF that only knew `MD `.
+* **A branch can reach the dev firmware database without merging.** Run
+  `build_and_upload_firmware.yml` by hand from the branch with `environment: dev`, which has no
+  approval gate. It builds both images from the branch head in CI, so their versions are known
+  to the catalogue, unlike a hand-built image. The app offers each camera the newest build in
+  the catalogue, so **the next upload from anywhere replaces it**, including any merge into
+  `dev` that lacks the branch's change. Used on 18 Dec 2026 to put the closed #325 on trial
+  cameras before review.
 * **Check whether the clone is shallow before any branch analysis.** A shallow clone makes
   `git merge-base` return *empty* rather than fail, so ahead/behind counts, fork points and
   overlap tables come out confidently wrong, and a trial merge dies with `refusing to merge

@@ -317,7 +317,7 @@ static bool aeCheckRequired = false;
 // the exact same real (throwaway) single-frame capture mechanics.
 static bool aeCheckCliTriggered = false;
 
-// The flash state (0/1/2 = off/visible/IR, per ledFlashIsActive()) actually
+// The flash state (0/1/2 = off/visible/IR, per ledFlashCaptureLed()) actually
 // used to arm THIS frame's capture, snapshotted at APP_MSG_IMAGETASK_FRAME_READY
 // before the post-capture light check (if any) can overwrite ledFlashIsActive()
 // with the decision for the NEXT capture. prepareJpegFile() reads this - not a
@@ -989,7 +989,8 @@ static APP_MSG_DEST_T handleEventForCapturing(APP_MSG_T img_recv_msg) {
         // - before the light check below (if it runs) calls ledFlash_setActive()
         // and overwrites ledFlashIsActive() with the decision for the NEXT
         // capture. See lastCaptureFlashState's declaration.
-        lastCaptureFlashState = ledFlashIsActive();
+        // ledFlashCaptureLed(), not ledFlashIsActive(): the RP3 build never fires the IR LED for a capture (#326)
+        lastCaptureFlashState = ledFlashCaptureLed();
 
         // measure time for the frame capture just completed
         // That is, the time since event APP_MSG_IMAGETASK_STARTCAPTURE in handleEventForInit()
@@ -1246,7 +1247,7 @@ static APP_MSG_DEST_T handleEventForCapturing(APP_MSG_T img_recv_msg) {
         				(uint8_t)fatfs_getOperationalParameter(OP_PARAMETER_CAM_WB_MODE),
         				(uint16_t)fatfs_getOperationalParameter(OP_PARAMETER_WB_RED_GAIN),
         				(uint16_t)fatfs_getOperationalParameter(OP_PARAMETER_WB_BLUE_GAIN),
-        				ledFlashIsActive());
+        				ledFlashCaptureLed());
         	}
 #endif // USE_RP2 || USE_RP3
         }
@@ -1263,7 +1264,7 @@ static APP_MSG_DEST_T handleEventForCapturing(APP_MSG_T img_recv_msg) {
         			(uint8_t)fatfs_getOperationalParameter(OP_PARAMETER_CAM_WB_MODE),
         			(uint16_t)fatfs_getOperationalParameter(OP_PARAMETER_WB_RED_GAIN),
         			(uint16_t)fatfs_getOperationalParameter(OP_PARAMETER_WB_BLUE_GAIN),
-        			ledFlashIsActive());
+        			ledFlashCaptureLed());
 #endif // USE_RP2 || USE_RP3
 
 #ifdef INVESTIGATE_BMP
@@ -2035,6 +2036,11 @@ static void vImageTask(void *pvParameters) {
 
     if (woken == APP_WAKE_REASON_COLD) {
     	cameraSwitch_labelBootSlot();
+    	// A 'switchslot', a firmware update or a power-up can leave the stored
+    	// light decision (op 25) disagreeing with this image, so that one reading
+    	// would switch the camera. Start it from this image (camera_switch.c).
+    	// Before configure_image_sensor() below, so the flash uses the new value.
+    	cameraSwitch_alignDecisionToImage();
         // For the record: Verbose AI generated comment follows:
 
         // Record this image's camera variant against the active firmware slot, so
@@ -2105,7 +2111,8 @@ static void vImageTask(void *pvParameters) {
 
     // Whether this wake needs to be repeated periodically even with no motion/
     // BLE activity: a fresh light-level reading (the AE-driven flash, op13, or
-    // automatic day/night camera switching, op26 - lightSensor_isRequired()),
+    // automatic day/night camera switching when a switch is possible, op26 -
+    // lightSensor_isRequired()),
     // or FLASH_MODE_TIME_OF_DAY needing to notice the window has closed.
     // lightSensor.c only knows about the light-sensing half of this - the
     // time-of-day half is a ledFlash/mode concern, added here instead.

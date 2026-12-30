@@ -275,7 +275,7 @@ Some of these messages are documented un the table below.
 | Capture failed |                          | ```Capture failed after 1 of 3 images: EDM WDT2 timeout``` | Sent by AI processor when a sequence of image captures is abandoned. `Captured` is not sent. The text after the colon is the reason. |
 | HM0360 AE regs | multi-line               | ```HM0360 AE regs:```<br>```  Integration time = 376 lines```<br>```  Analog gain = 4```<br>```  Digital gain = 192```<br>```  AE Mean = 12```<br>```  AEConverged?: N``` | Raw auto-exposure registers, sent after each capture and after each light check. The app already parses these. |
 | HM0360 motion |                           | ```HM0360 woken by motion in 7 blocks:```<br>```00 00 1c 00 ...``` (32 hex bytes)<br>```HM0360 motion in 5 blocks:```<br>```00 00 08 00 ...``` | The HM0360 motion-detection grid (16 x 16 cells, one bit per cell). `woken by motion` (added 26 October 2026) is sent once after a motion wake, after the first image: the cells that woke the device. `motion in` follows each image from the second of a burst (since 26 October 2026; the first image's grid is always empty, as there is no earlier frame to compare with). |
-| AE light check |                          | ```AE light check: AGain = 2, conv=Y -> BRIGHT (change)``` | The **decision** and its inputs, in one line. Sent after every light check: always for `AI light` and the op24 timer wake, and after a capture only when something consumes the decision (op13 selects a LED, or op26 = 1). Otherwise a capture sends the regs block and no decision line. Two wordings depending on the build; see the note below. |
+| AE light check |                          | ```AE light check: AGain = 2, conv=Y, level = 1504 -> BRIGHT (change)``` | The **decision** and its inputs, in one line. Sent after every light check: always for `AI light` and the op24 timer wake, and after a capture only when something consumes the decision (op13 selects a LED, or op26 = 1). Otherwise a capture sends the regs block and no decision line. Two wordings depending on the build; see the note below. |
 
 
 The Wake and Sleep messages are intended to allow the BLE processor to follow the state of the AI processor. 
@@ -293,13 +293,14 @@ the #202 and #203 fix) the firmware is built gain-based (`AE_DECISION_GAIN_BASED
 is short:
 
 ```
-AE light check: AGain = 2, conv=Y -> BRIGHT (change)
+AE light check: AGain = 2, conv=Y, level = 1504 -> BRIGHT (change)
 ```
 
 | Field | Meaning |
 |---|---|
-| `AGain` | Analog gain on the sampled frame. Dark when above `DARK_ANALOG_GAIN_THRESHOLD` (2) |
-| `conv` | `Y` or `N`, whether the AE loop had converged. `N` on its own means dark: the sensor is railed |
+| `level` | The light level the decision is made on: integration x 2^AGain x digital gain / 64. Higher is darker: dark above 12000, bright below 4000, in between the last decision is kept. Not sent by builds before 29 December 2026 |
+| `AGain` | Analog gain on the sampled frame. For information: it is part of `level` |
+| `conv` | `Y` or `N`, whether the AE loop had converged. For information: not used in the decision |
 | `-> DARK` / `-> BRIGHT` | The decision, persisted to op25 |
 | `(change)` | Present only when this reading flipped the decision |
 

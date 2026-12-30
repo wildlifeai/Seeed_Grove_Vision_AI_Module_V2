@@ -29,7 +29,8 @@ With neither set, captures still run but the device only logs the raw
 
 lightSensor.c has two dark/bright algorithms selected by its AE_DECISION_GAIN_BASED
 #define. The gain-based algorithm has no mean-AE/threshold concept at all - its
-line is just "AE light check: AGain = N, conv=Y|N -> DARK|BRIGHT". When AE_RE
+line is just "AE light check: AGain = N, conv=Y|N, level = N -> DARK|BRIGHT" (no level
+before 29 December 2026). When AE_RE
 matches that shorter line, 'AE=.../thr.../RAILED/bar' below are not available
 and the script prints a leaner line instead - see READING THE OUTPUT.
 
@@ -39,10 +40,11 @@ AE_DECISION_GAIN_BASED algorithm:
     [19:25:35] #2   flash ON  aGain=4 conv=N integ= 376 aGain= 2 dGain= 65
 
     flash     the firmware's decision (lightSensor.c's
-              decideDarkBrightGainBased()): dark if AE hasn't converged, or
-              analog gain exceeds DARK_ANALOG_GAIN_THRESHOLD. No hysteresis.
-    aGain/conv  the analog gain and AE_CONVERGED values the decision above was
-              actually based on (from the light check line itself).
+              decideDarkBrightGainBased()): dark if the light level
+              (integration x gains) is above LIGHT_LEVEL_DARK, bright if below
+              LIGHT_LEVEL_BRIGHT, otherwise the last decision is kept.
+    aGain/conv  the analog gain and AE_CONVERGED values of the same reading
+              (from the light check line itself). conv is not used to decide.
     integ/aGain/dGain  same telemetry as below, from the separate 'HM0360 AE
               regs' dump - see that entry for the one-reading-behind caveat.
 

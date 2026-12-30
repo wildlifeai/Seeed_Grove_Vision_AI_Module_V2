@@ -20,6 +20,7 @@
 #include "fatfs_task.h"
 #include "ww500_md.h"	// app_getElapsedMs()
 #include "image_task.h"	// sendMsgToMaster()
+#include "camera_switch.h"	// cameraSwitch_isPossible()
 #include "xprintf.h"
 #include "printf_x.h"	// Print colours
 
@@ -41,22 +42,27 @@
 // entered below OP_PARAMETER_AE_DARK_THRESHOLD, but only left once brightness
 // rises above (threshold + AE_HYSTERESIS), so the decision does not chatter
 // when the light sits near the boundary.
+// Neither this nor OP_PARAMETER_AE_DARK_THRESHOLD (op 23) has any effect while
+// AE_DECISION_GAIN_BASED is defined, as it is below (#204).
 //#define AE_HYSTERESIS 12
 #define AE_HYSTERESIS 0
 
 // Selects the dark/bright decision algorithm. Defined (the default): the new,
-// simpler algorithm below - dark if AE has not converged, or analog gain
-// exceeds DARK_ANALOG_GAIN_THRESHOLD. No hysteresis, no averaging - one
+// simpler algorithm below - the light level (see lightLevel()) against two
+// limits, LIGHT_LEVEL_DARK and LIGHT_LEVEL_BRIGHT. No averaging - one
 // register read. Undefine to revert to the original mean-AE/threshold/
 // hysteresis algorithm (sampleAeStats()/decideDarkBright(), still present
 // below, unchanged) for comparison.
 #define AE_DECISION_GAIN_BASED
 
 #ifdef AE_DECISION_GAIN_BASED
-// Analog gain (HM0360_GAIN_T.analogGain units) above which the scene is
-// judged dark - the AE loop has run out of exposure/digital gain to spend
-// and is compensating with analog gain instead.
-#define DARK_ANALOG_GAIN_THRESHOLD 2
+// Limits on the light level (lightLevel(): the exposure the HM0360's AE loop is
+// using, so a higher level is a darker scene). Above LIGHT_LEVEL_DARK is dark,
+// below LIGHT_LEVEL_BRIGHT is bright, and in between the last decision is kept.
+// Chosen by replaying field photos of 14 to 20 December 2026 and from closet
+// readings of 28 December 2026 (#204). The highest level seen at night is 18048.
+#define LIGHT_LEVEL_DARK	12000
+#define LIGHT_LEVEL_BRIGHT	4000
 #endif // AE_DECISION_GAIN_BASED
 
 /*********************************************** Local Types ************************************************/
@@ -79,6 +85,12 @@ typedef struct {
 
 static uint16_t lastReading = 0;
 
+// True when this wake's latest dark/bright decision agrees with the decision
+// before it (the persisted OP_PARAMETER_AE_FLASH_STATE it replaced). Cleared at
+// the start of every reading, so a failed reading never counts as agreeing.
+// See lightSensor_decisionConfirmed().
+static bool decisionConfirmed = false;
+
 // Buffer for messages to be sent via I2C to the BLE processor
 // TODO could make it extern and share with image_task.c
 static char msgToMaster[MSGTOMASTERLEN];
@@ -86,6 +98,7 @@ static char msgToMaster[MSGTOMASTERLEN];
 /*********************************************** Local Function Declarations *********************************/
 
 #ifdef AE_DECISION_GAIN_BASED
+static uint32_t lightLevel(const HM0360_GAIN_T *gain);
 static void decideDarkBrightGainBased(void);
 #else
 static bool sampleAeStats(LightSensorStats_t *stats);
@@ -97,12 +110,38 @@ static void decideDarkBright(const LightSensorStats_t *stats);
 #ifdef AE_DECISION_GAIN_BASED
 
 /**
- * @brief Dark/bright decision from a single AE/gain register read: dark if
- * AE has not converged, or analog gain exceeds DARK_ANALOG_GAIN_THRESHOLD.
- * No hysteresis and no averaging - unlike decideDarkBright(), this is a
- * fresh decision each call, not filtered by the previous one. The decision
- * is still persisted (OP_PARAMETER_AE_FLASH_STATE) so it is available to the
- * next image before this function runs again.
+ * @brief The total exposure the HM0360's AE loop is using: integration time x
+ * analog gain x digital gain. The darker the scene, the higher the level.
+ *
+ * Analog gain is a register code, each step doubling the gain. Digital gain is
+ * in units of 1/64 (64 = 1.0x). hm0360_md_getGainRegs() limits them to 0-7 and
+ * 0-255, so the product (at most 65535 x 128 x 255) fits in 32 bits.
+ *
+ * @return the level, or 0 if the registers do not hold a real reading.
+ */
+static uint32_t lightLevel(const HM0360_GAIN_T *gain) {
+	uint32_t level;
+
+	if ((gain->integration == 0) || (gain->digitalGain == 0)) {
+		return 0;
+	}
+
+	level = (((uint32_t)gain->integration << gain->analogGain) * gain->digitalGain) / 64;
+	return (level == 0) ? 1 : level;	// 0 is kept for 'no reading'
+}
+
+/**
+ * @brief Dark/bright decision from a single AE/gain register read: dark if the
+ * light level is above LIGHT_LEVEL_DARK, bright if below LIGHT_LEVEL_BRIGHT.
+ * In between, the previous decision is kept, but the reading does not confirm
+ * it (lightSensor_decisionConfirmed()), so one odd reading followed by a
+ * middling one cannot switch the camera.
+ *
+ * AE convergence is reported but not used: in daylight an AE loop that is still
+ * settling was read as dark and switched cameras to the night image (#204).
+ *
+ * The decision is persisted (OP_PARAMETER_AE_FLASH_STATE) so it is available
+ * to the next image before this function runs again.
  *
  * Wakes the HM0360 into streaming first if it was asleep, and restores its
  * prior mode afterward - same as sampleAeStats(), just around one read
@@ -125,6 +164,8 @@ static void decideDarkBrightGainBased(void) {
 	bool gotPriorStrobe;
 	bool wasDark;
 	bool dark;
+	bool inBand;
+	uint32_t level;
 
 	// If the HM0360 strobe is enabled, then disable it.
 	gotPriorStrobe = (hm0360_md_getStrobe(&priorStrobeEnabled) == HX_CIS_NO_ERROR);
@@ -165,14 +206,24 @@ static void decideDarkBrightGainBased(void) {
 	}
 
 	wasDark = (fatfs_getOperationalParameter(OP_PARAMETER_AE_FLASH_STATE) == 1);
-	dark = (!gain.aeConverged) || (gain.analogGain > DARK_ANALOG_GAIN_THRESHOLD);
+	level = lightLevel(&gain);
+	if (level == 0) {
+		// An integration time or digital gain of 0 is not a real reading. Leave
+		// the decision as it was, and unconfirmed.
+		XP_CYAN xprintf("[LS] AE light check: no valid reading, decision unchanged\n"); XP_WHITE
+		return;
+	}
+
+	inBand = (level >= LIGHT_LEVEL_BRIGHT) && (level <= LIGHT_LEVEL_DARK);
+	dark = inBand ? wasDark : (level > LIGHT_LEVEL_DARK);
 
 	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, dark ? 1 : 0);
+	decisionConfirmed = (!inBand) && (dark == wasDark);
 
 	// NOTE: not too long! message must fit in MSGTOMASTERLEN
 	snprintf(msgToMaster, MSGTOMASTERLEN,
-			"AE light check: AGain = %d, conv=%s -> %s%s",
-			gain.analogGain, gain.aeConverged ? "Y" : "N",
+			"AE light check: AGain = %d, conv=%s, level = %u -> %s%s",
+			gain.analogGain, gain.aeConverged ? "Y" : "N", (unsigned int)level,
 			dark ? "DARK" : "BRIGHT",
 			(dark == wasDark) ? "" : " (change)");
 
@@ -326,6 +377,7 @@ static void decideDarkBright(const LightSensorStats_t *stats) {
 	// else: within the hysteresis band - keep the previous decision
 
 	fatfs_setOperationalParameter(OP_PARAMETER_AE_FLASH_STATE, dark ? 1 : 0);
+	decisionConfirmed = (dark == wasDark);
 
 	// Built once so the console and the app see the same wording - '[LS]' is
 	// added only for the console print, as a marker for humans scanning the
@@ -351,8 +403,11 @@ static void decideDarkBright(const LightSensorStats_t *stats) {
 /*********************************************** Global Function Definitions *********************************/
 
 bool lightSensor_isRequired(void) {
+	// Switching counts only when it can happen: op 26 = 1 and the other slot
+	// holds the opposite camera. So a single-camera device with op 26 = 1 takes
+	// no readings and no timed wakes for it (#326, #184 item 2).
 	return (ledFlashGetFlashMode() == FLASH_MODE_AE)
-			|| (fatfs_getOperationalParameter(OP_PARAMETER_SLOT_SWITCH) == 1);
+			|| cameraSwitch_isPossible();
 }
 
 void lightSensor_takeReading(void) {
@@ -364,6 +419,8 @@ void lightSensor_takeReading(void) {
 }
 
 void lightSensor_takeReadingForced(void) {
+	decisionConfirmed = false;	// until this reading agrees with the one before
+
 #ifdef AE_DECISION_GAIN_BASED
 	decideDarkBrightGainBased();
 #else
@@ -401,4 +458,19 @@ uint16_t lightSensor_getReading(void) {
 
 bool lightSensor_isDark(void) {
 	return (fatfs_getOperationalParameter(OP_PARAMETER_AE_FLASH_STATE) == 1);
+}
+
+/**
+ * @brief Whether the latest light decision agrees with the one before it.
+ *
+ * Automatic camera switching waits for this (cameraSwitch_autoSwitchCheck()),
+ * so a single odd reading cannot switch the camera (#326). The decision before
+ * is the persisted OP_PARAMETER_AE_FLASH_STATE, so the two readings can be in
+ * different wakes. A 'light' command's reading counts as one of them.
+ *
+ * @return true if a reading was made this wake and its decision matches the
+ * decision it replaced; false if not, or if no reading succeeded this wake.
+ */
+bool lightSensor_decisionConfirmed(void) {
+	return decisionConfirmed;
 }

@@ -2644,6 +2644,13 @@ static BaseType_t prvSetOpParam(char *pcWriteBuffer, size_t xWriteBufferLen, con
 	// Parameters are valid
 	fatfs_setOperationalParameter(index, value);
 
+	// Turning on automatic camera switching: start the stored light decision
+	// (op 25) from the running image, so a switch needs two readings (#326).
+	// The app writes op 26 last when it deploys, after op 25.
+	if (index == OP_PARAMETER_SLOT_SWITCH) {
+		cameraSwitch_alignDecisionToImage();
+	}
+
 #if defined(USE_HM0360) || defined(USE_HM0360_MD)
 	// The MD settings take effect on the HM0360 at once, not only at the next sleep,
 	// so a viewer (or the app) sees the effect of the change straight away

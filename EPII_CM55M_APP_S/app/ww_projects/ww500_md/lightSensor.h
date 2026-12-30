@@ -34,8 +34,8 @@
 
 /*********************************************** Global Function Declarations *********************************/
 
-// True if something (the AE-driven flash or automatic camera switching)
-// actually needs a light-level reading this wake.
+// True if something (the AE-driven flash, or automatic camera switching when
+// a switch is possible) actually needs a light-level reading this wake.
 bool lightSensor_isRequired(void);
 
 // Take a fresh light-level reading and update the dark/bright decision.
@@ -57,5 +57,8 @@ uint16_t lightSensor_getReading(void);
 // The current hysteresis-filtered dark/bright decision. Persists across DPD
 // sleep, so it is valid even before lightSensor_takeReading() is called.
 bool lightSensor_isDark(void);
+
+// True if this wake's latest reading agrees with the decision before it (#326).
+bool lightSensor_decisionConfirmed(void);
 
 #endif /* LIGHTSENSOR_H_ */

@@ -26,7 +26,7 @@
 21 2
 # 22: MD illumination brightness (percent)
 22 5
-# 23: AE dark threshold (below this AE Mean = dark)
+# 23: no effect at present (was AE dark threshold)
 23 65
 # 24: flash re-eval interval (min, 0=disable)
 24 15

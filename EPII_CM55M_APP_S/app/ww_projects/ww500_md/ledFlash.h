@@ -65,6 +65,9 @@ void ledFlashActivate(void);
 // return 0 if flash is inactive. Otherwise return  1 (visible) or 2 (IR)
 uint8_t ledFlashIsActive(void);
 
+// The LEDs that light the next capture: ledFlashIsActive() without the IR LED in the RP3 build (#326)
+uint8_t ledFlashCaptureLed(void);
+
 // Setter for flashMode
 void ledFlashSetFlashMode(FlashLedMode_t mode);
 
